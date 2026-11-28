@@ -1059,6 +1059,97 @@ inline equal_equity_and_index_end_of_day_summary_message(equity_and_index_end_of
   skip
 }
 
+/* ---- Control Message: 9 bytes ------------------------------------------------ */
+
+/* Control message */
+typedef ControlMessage {
+  byte message_indicator;
+  byte transaction_id[4];
+  byte participant_reference_number[4]
+};
+
+int control_message_at;
+
+/* every byte of Control Message set to one value */
+inline fill_control_message(control_message_record, control_message_value) {
+  control_message_record.message_indicator = control_message_value;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.transaction_id[control_message_at] = control_message_value; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.participant_reference_number[control_message_at] = control_message_value; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Control Message set to where it lies, so a field read out of place says so */
+inline ramp_control_message(control_message_record, control_message_base) {
+  control_message_record.message_indicator = (control_message_base + 0 + 1) % 256;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.transaction_id[control_message_at] = (control_message_base + 1 + control_message_at + 1) % 256; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.participant_reference_number[control_message_at] = (control_message_base + 5 + control_message_at + 1) % 256; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Control Message to the wire, 9 bytes from where the cursor stands */
+inline encode_control_message(control_message_record) {
+  wire[at] = control_message_record.message_indicator; at = at + 1;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> wire[at] = control_message_record.transaction_id[control_message_at]; at = at + 1; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> wire[at] = control_message_record.participant_reference_number[control_message_at]; at = at + 1; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Control Message off the wire, 9 bytes from where the cursor stands */
+inline decode_control_message(control_message_record) {
+  control_message_record.message_indicator = wire[at]; at = at + 1;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.transaction_id[control_message_at] = wire[at]; at = at + 1; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> control_message_record.participant_reference_number[control_message_at] = wire[at]; at = at + 1; control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Control Message is what was written, byte for byte */
+inline equal_control_message(control_message_read, control_message_written) {
+  assert(control_message_read.message_indicator == control_message_written.message_indicator);
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> assert(control_message_read.transaction_id[control_message_at] == control_message_written.transaction_id[control_message_at]); control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  control_message_at = 0;
+  do
+  :: control_message_at < 4 -> assert(control_message_read.participant_reference_number[control_message_at] == control_message_written.participant_reference_number[control_message_at]); control_message_at = control_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Underlying Value Last Sale Message: 24 bytes ---------------------------- */
 
 /* Underlying Value last sale Message */
@@ -1578,6 +1669,37 @@ proctype check_equity_and_index_end_of_day_summary_message() {
   }
 }
 
+/* Control Message: encoded, read back, and compared */
+proctype check_control_message() {
+  ControlMessage control_message_sent;
+  ControlMessage control_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_control_message(control_message_sent, 0)
+  :: pattern == 1 -> fill_control_message(control_message_sent, 32)
+  :: pattern == 2 -> fill_control_message(control_message_sent, 255)
+  :: else -> ramp_control_message(control_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_control_message(control_message_sent);
+    assert(at == 9);
+    at = 0;
+    decode_control_message(control_message_got);
+    assert(at == 9);
+    equal_control_message(control_message_got, control_message_sent)
+  }
+}
+
 /* Underlying Value Last Sale Message: encoded, read back, and compared */
 proctype check_underlying_value_last_sale_message() {
   UnderlyingValueLastSaleMessage underlying_value_last_sale_message_sent;
@@ -1648,6 +1770,7 @@ init {
   :: run check_equity_and_index_last_sale_message()
   :: run check_open_interest_message()
   :: run check_equity_and_index_end_of_day_summary_message()
+  :: run check_control_message()
   :: run check_underlying_value_last_sale_message()
   :: run check_underlying_value_bid_and_offer_message()
   fi

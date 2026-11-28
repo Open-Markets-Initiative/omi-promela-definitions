@@ -18,7 +18,7 @@
  *   - a Integrity rule
  *   - a Composite rule
  *   - a field read in bits
- *   - the dispatch that chooses a message by its type
+ *   - a Conversion rule
  *
  * License: MIT No Attribution
  */

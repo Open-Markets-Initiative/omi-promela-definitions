@@ -21,6 +21,7 @@
  *   - a field read in bits
  *   - a length prefix framing what follows
  *   - a run of a stated number of entries
+ *   - a Conversion rule
  *
  * License: MIT No Attribution
  */

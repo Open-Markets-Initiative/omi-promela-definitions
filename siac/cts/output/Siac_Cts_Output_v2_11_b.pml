@@ -3585,7 +3585,7 @@ inline equal_prior_day_trade_cancel_error_message(prior_day_trade_cancel_error_m
   skip
 }
 
-/* ---- Fractional Prior Day Trade Correction Message: 67 bytes ----------------- */
+/* ---- Fractional Prior Day Trade Correction Message: 99 bytes ----------------- */
 
 /* Used to correct a transaction originally reported on a trading day earlier than the current trading day. Volume is represented as a fractional value */
 typedef FractionalPriorDayTradeCorrectionMessage {
@@ -3596,15 +3596,23 @@ typedef FractionalPriorDayTradeCorrectionMessage {
   byte participant_reference_number[8];
   byte security_symbol[11];
   byte instrument_type;
-  SaleCondition4 sale_condition_4;
-  byte trade_price[8];
-  byte fractional_trade_volume[8];
-  byte sellers_sale_days;
-  byte stop_stock_indicator;
-  byte trade_through_exempt_indicator;
-  byte short_sale_restriction_indicator;
+  byte corrected_sale_condition[4];
+  byte corrected_trade_price[8];
+  byte corrected_fractional_trade_volume[8];
+  byte corrected_sellers_sale_days;
+  byte corrected_stop_stock_indicator;
+  byte corrected_trade_through_exempt_indicator;
+  byte corrected_short_sale_restriction_indicator;
+  CorrectedPriorDayTradeDateAndTime corrected_prior_d_4u6u6a;
   byte trade_reporting_facility_id;
-  PriorDayTradeDateAndTime prior_day_trade_d_3r4jde
+  byte original_sale_condition[4];
+  byte original_trade_price[8];
+  byte original_fractional_trade_volume[8];
+  byte original_sellers_sale_days;
+  byte original_stop_stock_indicator;
+  byte original_trade_through_exempt_indicator;
+  byte original_short_sale_restriction_indicator;
+  OriginalPriorDayTradeDateAndTime original_prior_da_b4iazc
 };
 
 int fractional_prior_day_trade_correction_message_at;
@@ -3630,23 +3638,47 @@ inline fill_fractional_prior_day_trade_correction_message(fractional_prior_day_t
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_record.instrument_type = fractional_prior_day_trade_correction_message_value;
-  fill_sale_condition4(fractional_prior_day_trade_correction_message_record.sale_condition_4, fractional_prior_day_trade_correction_message_value);
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.trade_price[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.corrected_sale_condition[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_trade_price[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
-  fractional_prior_day_trade_correction_message_record.sellers_sale_days = fractional_prior_day_trade_correction_message_value;
-  fractional_prior_day_trade_correction_message_record.stop_stock_indicator = fractional_prior_day_trade_correction_message_value;
-  fractional_prior_day_trade_correction_message_record.trade_through_exempt_indicator = fractional_prior_day_trade_correction_message_value;
-  fractional_prior_day_trade_correction_message_record.short_sale_restriction_indicator = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.corrected_sellers_sale_days = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.corrected_stop_stock_indicator = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.corrected_trade_through_exempt_indicator = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.corrected_short_sale_restriction_indicator = fractional_prior_day_trade_correction_message_value;
+  fill_corrected_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.corrected_prior_d_4u6u6a, fractional_prior_day_trade_correction_message_value);
   fractional_prior_day_trade_correction_message_record.trade_reporting_facility_id = fractional_prior_day_trade_correction_message_value;
-  fill_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.prior_day_trade_d_3r4jde, fractional_prior_day_trade_correction_message_value);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.original_sale_condition[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_trade_price[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = fractional_prior_day_trade_correction_message_value; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.original_sellers_sale_days = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.original_stop_stock_indicator = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.original_trade_through_exempt_indicator = fractional_prior_day_trade_correction_message_value;
+  fractional_prior_day_trade_correction_message_record.original_short_sale_restriction_indicator = fractional_prior_day_trade_correction_message_value;
+  fill_original_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.original_prior_da_b4iazc, fractional_prior_day_trade_correction_message_value);
   skip
 }
 
@@ -3671,27 +3703,51 @@ inline ramp_fractional_prior_day_trade_correction_message(fractional_prior_day_t
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_record.instrument_type = (fractional_prior_day_trade_correction_message_base + 33 + 1) % 256;
-  ramp_sale_condition4(fractional_prior_day_trade_correction_message_record.sale_condition_4, fractional_prior_day_trade_correction_message_base + 34);
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.trade_price[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 38 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.corrected_sale_condition[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 34 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 46 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_trade_price[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 38 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
-  fractional_prior_day_trade_correction_message_record.sellers_sale_days = (fractional_prior_day_trade_correction_message_base + 54 + 1) % 256;
-  fractional_prior_day_trade_correction_message_record.stop_stock_indicator = (fractional_prior_day_trade_correction_message_base + 55 + 1) % 256;
-  fractional_prior_day_trade_correction_message_record.trade_through_exempt_indicator = (fractional_prior_day_trade_correction_message_base + 56 + 1) % 256;
-  fractional_prior_day_trade_correction_message_record.short_sale_restriction_indicator = (fractional_prior_day_trade_correction_message_base + 57 + 1) % 256;
-  fractional_prior_day_trade_correction_message_record.trade_reporting_facility_id = (fractional_prior_day_trade_correction_message_base + 58 + 1) % 256;
-  ramp_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.prior_day_trade_d_3r4jde, fractional_prior_day_trade_correction_message_base + 59);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 46 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.corrected_sellers_sale_days = (fractional_prior_day_trade_correction_message_base + 54 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.corrected_stop_stock_indicator = (fractional_prior_day_trade_correction_message_base + 55 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.corrected_trade_through_exempt_indicator = (fractional_prior_day_trade_correction_message_base + 56 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.corrected_short_sale_restriction_indicator = (fractional_prior_day_trade_correction_message_base + 57 + 1) % 256;
+  ramp_corrected_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.corrected_prior_d_4u6u6a, fractional_prior_day_trade_correction_message_base + 58);
+  fractional_prior_day_trade_correction_message_record.trade_reporting_facility_id = (fractional_prior_day_trade_correction_message_base + 66 + 1) % 256;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.original_sale_condition[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 67 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_trade_price[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 71 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = (fractional_prior_day_trade_correction_message_base + 79 + fractional_prior_day_trade_correction_message_at + 1) % 256; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.original_sellers_sale_days = (fractional_prior_day_trade_correction_message_base + 87 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.original_stop_stock_indicator = (fractional_prior_day_trade_correction_message_base + 88 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.original_trade_through_exempt_indicator = (fractional_prior_day_trade_correction_message_base + 89 + 1) % 256;
+  fractional_prior_day_trade_correction_message_record.original_short_sale_restriction_indicator = (fractional_prior_day_trade_correction_message_base + 90 + 1) % 256;
+  ramp_original_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.original_prior_da_b4iazc, fractional_prior_day_trade_correction_message_base + 91);
   skip
 }
 
-/* Fractional Prior Day Trade Correction Message to the wire, 67 bytes from where the cursor stands */
+/* Fractional Prior Day Trade Correction Message to the wire, 99 bytes from where the cursor stands */
 inline encode_fractional_prior_day_trade_correction_message(fractional_prior_day_trade_correction_message_record) {
   wire[at] = fractional_prior_day_trade_correction_message_record.participant_id; at = at + 1;
   encode_timestamp1(fractional_prior_day_trade_correction_message_record.timestamp_1);
@@ -3712,27 +3768,51 @@ inline encode_fractional_prior_day_trade_correction_message(fractional_prior_day
   :: else -> break
   od;
   wire[at] = fractional_prior_day_trade_correction_message_record.instrument_type; at = at + 1;
-  encode_sale_condition4(fractional_prior_day_trade_correction_message_record.sale_condition_4);
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.trade_price[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 4 -> wire[at] = fractional_prior_day_trade_correction_message_record.corrected_sale_condition[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.fractional_trade_volume[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.corrected_trade_price[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
-  wire[at] = fractional_prior_day_trade_correction_message_record.sellers_sale_days; at = at + 1;
-  wire[at] = fractional_prior_day_trade_correction_message_record.stop_stock_indicator; at = at + 1;
-  wire[at] = fractional_prior_day_trade_correction_message_record.trade_through_exempt_indicator; at = at + 1;
-  wire[at] = fractional_prior_day_trade_correction_message_record.short_sale_restriction_indicator; at = at + 1;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = fractional_prior_day_trade_correction_message_record.corrected_sellers_sale_days; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.corrected_stop_stock_indicator; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.corrected_trade_through_exempt_indicator; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.corrected_short_sale_restriction_indicator; at = at + 1;
+  encode_corrected_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.corrected_prior_d_4u6u6a);
   wire[at] = fractional_prior_day_trade_correction_message_record.trade_reporting_facility_id; at = at + 1;
-  encode_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.prior_day_trade_d_3r4jde);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 4 -> wire[at] = fractional_prior_day_trade_correction_message_record.original_sale_condition[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.original_trade_price[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> wire[at] = fractional_prior_day_trade_correction_message_record.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = fractional_prior_day_trade_correction_message_record.original_sellers_sale_days; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.original_stop_stock_indicator; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.original_trade_through_exempt_indicator; at = at + 1;
+  wire[at] = fractional_prior_day_trade_correction_message_record.original_short_sale_restriction_indicator; at = at + 1;
+  encode_original_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.original_prior_da_b4iazc);
   skip
 }
 
-/* Fractional Prior Day Trade Correction Message off the wire, 67 bytes from where the cursor stands */
+/* Fractional Prior Day Trade Correction Message off the wire, 99 bytes from where the cursor stands */
 inline decode_fractional_prior_day_trade_correction_message(fractional_prior_day_trade_correction_message_record) {
   fractional_prior_day_trade_correction_message_record.participant_id = wire[at]; at = at + 1;
   decode_timestamp1(fractional_prior_day_trade_correction_message_record.timestamp_1);
@@ -3753,23 +3833,47 @@ inline decode_fractional_prior_day_trade_correction_message(fractional_prior_day
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_record.instrument_type = wire[at]; at = at + 1;
-  decode_sale_condition4(fractional_prior_day_trade_correction_message_record.sale_condition_4);
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.trade_price[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.corrected_sale_condition[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_trade_price[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
-  fractional_prior_day_trade_correction_message_record.sellers_sale_days = wire[at]; at = at + 1;
-  fractional_prior_day_trade_correction_message_record.stop_stock_indicator = wire[at]; at = at + 1;
-  fractional_prior_day_trade_correction_message_record.trade_through_exempt_indicator = wire[at]; at = at + 1;
-  fractional_prior_day_trade_correction_message_record.short_sale_restriction_indicator = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.corrected_sellers_sale_days = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.corrected_stop_stock_indicator = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.corrected_trade_through_exempt_indicator = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.corrected_short_sale_restriction_indicator = wire[at]; at = at + 1;
+  decode_corrected_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.corrected_prior_d_4u6u6a);
   fractional_prior_day_trade_correction_message_record.trade_reporting_facility_id = wire[at]; at = at + 1;
-  decode_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.prior_day_trade_d_3r4jde);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 4 -> fractional_prior_day_trade_correction_message_record.original_sale_condition[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_trade_price[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> fractional_prior_day_trade_correction_message_record.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] = wire[at]; at = at + 1; fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_record.original_sellers_sale_days = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.original_stop_stock_indicator = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.original_trade_through_exempt_indicator = wire[at]; at = at + 1;
+  fractional_prior_day_trade_correction_message_record.original_short_sale_restriction_indicator = wire[at]; at = at + 1;
+  decode_original_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_record.original_prior_da_b4iazc);
   skip
 }
 
@@ -3794,23 +3898,47 @@ inline equal_fractional_prior_day_trade_correction_message(fractional_prior_day_
   :: else -> break
   od;
   assert(fractional_prior_day_trade_correction_message_read.instrument_type == fractional_prior_day_trade_correction_message_written.instrument_type);
-  equal_sale_condition4(fractional_prior_day_trade_correction_message_read.sale_condition_4, fractional_prior_day_trade_correction_message_written.sale_condition_4);
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.trade_price[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.trade_price[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 4 -> assert(fractional_prior_day_trade_correction_message_read.corrected_sale_condition[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.corrected_sale_condition[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
   fractional_prior_day_trade_correction_message_at = 0;
   do
-  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.fractional_trade_volume[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.fractional_trade_volume[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.corrected_trade_price[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.corrected_trade_price[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
   :: else -> break
   od;
-  assert(fractional_prior_day_trade_correction_message_read.sellers_sale_days == fractional_prior_day_trade_correction_message_written.sellers_sale_days);
-  assert(fractional_prior_day_trade_correction_message_read.stop_stock_indicator == fractional_prior_day_trade_correction_message_written.stop_stock_indicator);
-  assert(fractional_prior_day_trade_correction_message_read.trade_through_exempt_indicator == fractional_prior_day_trade_correction_message_written.trade_through_exempt_indicator);
-  assert(fractional_prior_day_trade_correction_message_read.short_sale_restriction_indicator == fractional_prior_day_trade_correction_message_written.short_sale_restriction_indicator);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.corrected_fractional_trade_volume[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  assert(fractional_prior_day_trade_correction_message_read.corrected_sellers_sale_days == fractional_prior_day_trade_correction_message_written.corrected_sellers_sale_days);
+  assert(fractional_prior_day_trade_correction_message_read.corrected_stop_stock_indicator == fractional_prior_day_trade_correction_message_written.corrected_stop_stock_indicator);
+  assert(fractional_prior_day_trade_correction_message_read.corrected_trade_through_exempt_indicator == fractional_prior_day_trade_correction_message_written.corrected_trade_through_exempt_indicator);
+  assert(fractional_prior_day_trade_correction_message_read.corrected_short_sale_restriction_indicator == fractional_prior_day_trade_correction_message_written.corrected_short_sale_restriction_indicator);
+  equal_corrected_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_read.corrected_prior_d_4u6u6a, fractional_prior_day_trade_correction_message_written.corrected_prior_d_4u6u6a);
   assert(fractional_prior_day_trade_correction_message_read.trade_reporting_facility_id == fractional_prior_day_trade_correction_message_written.trade_reporting_facility_id);
-  equal_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_read.prior_day_trade_d_3r4jde, fractional_prior_day_trade_correction_message_written.prior_day_trade_d_3r4jde);
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 4 -> assert(fractional_prior_day_trade_correction_message_read.original_sale_condition[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.original_sale_condition[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.original_trade_price[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.original_trade_price[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  fractional_prior_day_trade_correction_message_at = 0;
+  do
+  :: fractional_prior_day_trade_correction_message_at < 8 -> assert(fractional_prior_day_trade_correction_message_read.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at] == fractional_prior_day_trade_correction_message_written.original_fractional_trade_volume[fractional_prior_day_trade_correction_message_at]); fractional_prior_day_trade_correction_message_at = fractional_prior_day_trade_correction_message_at + 1
+  :: else -> break
+  od;
+  assert(fractional_prior_day_trade_correction_message_read.original_sellers_sale_days == fractional_prior_day_trade_correction_message_written.original_sellers_sale_days);
+  assert(fractional_prior_day_trade_correction_message_read.original_stop_stock_indicator == fractional_prior_day_trade_correction_message_written.original_stop_stock_indicator);
+  assert(fractional_prior_day_trade_correction_message_read.original_trade_through_exempt_indicator == fractional_prior_day_trade_correction_message_written.original_trade_through_exempt_indicator);
+  assert(fractional_prior_day_trade_correction_message_read.original_short_sale_restriction_indicator == fractional_prior_day_trade_correction_message_written.original_short_sale_restriction_indicator);
+  equal_original_prior_day_trade_date_and_time(fractional_prior_day_trade_correction_message_read.original_prior_da_b4iazc, fractional_prior_day_trade_correction_message_written.original_prior_da_b4iazc);
   skip
 }
 
@@ -10813,10 +10941,10 @@ proctype check_fractional_prior_day_trade_correction_message() {
   atomic {
     at = 0;
     encode_fractional_prior_day_trade_correction_message(fractional_prior_day_trade_correction_message_sent);
-    assert(at == 67);
+    assert(at == 99);
     at = 0;
     decode_fractional_prior_day_trade_correction_message(fractional_prior_day_trade_correction_message_got);
-    assert(at == 67);
+    assert(at == 99);
     equal_fractional_prior_day_trade_correction_message(fractional_prior_day_trade_correction_message_got, fractional_prior_day_trade_correction_message_sent)
   }
 }

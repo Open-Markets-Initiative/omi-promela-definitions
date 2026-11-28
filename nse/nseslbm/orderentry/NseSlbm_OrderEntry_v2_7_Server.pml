@@ -20,6 +20,7 @@
  *   - a Composite rule
  *   - a field read in bits
  *   - a length prefix framing what follows
+ *   - a Conversion rule
  *
  * License: MIT No Attribution
  */
@@ -1927,7 +1928,7 @@ typedef GatewayRouterResponseMessage {
   byte port[4];
   byte session_key[8];
   byte cryptographic_key[32];
-  byte cryptographic_iv_initialization_vector[16]
+  byte cryptographic_iv[16]
 };
 
 int gateway_router_response_message_at;
@@ -1967,7 +1968,7 @@ inline fill_gateway_router_response_message(gateway_router_response_message_reco
   od;
   gateway_router_response_message_at = 0;
   do
-  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv_initialization_vector[gateway_router_response_message_at] = gateway_router_response_message_value; gateway_router_response_message_at = gateway_router_response_message_at + 1
+  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv[gateway_router_response_message_at] = gateway_router_response_message_value; gateway_router_response_message_at = gateway_router_response_message_at + 1
   :: else -> break
   od;
   skip
@@ -2008,7 +2009,7 @@ inline ramp_gateway_router_response_message(gateway_router_response_message_reco
   od;
   gateway_router_response_message_at = 0;
   do
-  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv_initialization_vector[gateway_router_response_message_at] = (gateway_router_response_message_base + 68 + gateway_router_response_message_at + 1) % 256; gateway_router_response_message_at = gateway_router_response_message_at + 1
+  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv[gateway_router_response_message_at] = (gateway_router_response_message_base + 68 + gateway_router_response_message_at + 1) % 256; gateway_router_response_message_at = gateway_router_response_message_at + 1
   :: else -> break
   od;
   skip
@@ -2049,7 +2050,7 @@ inline encode_gateway_router_response_message(gateway_router_response_message_re
   od;
   gateway_router_response_message_at = 0;
   do
-  :: gateway_router_response_message_at < 16 -> wire[at] = gateway_router_response_message_record.cryptographic_iv_initialization_vector[gateway_router_response_message_at]; at = at + 1; gateway_router_response_message_at = gateway_router_response_message_at + 1
+  :: gateway_router_response_message_at < 16 -> wire[at] = gateway_router_response_message_record.cryptographic_iv[gateway_router_response_message_at]; at = at + 1; gateway_router_response_message_at = gateway_router_response_message_at + 1
   :: else -> break
   od;
   skip
@@ -2090,7 +2091,7 @@ inline decode_gateway_router_response_message(gateway_router_response_message_re
   od;
   gateway_router_response_message_at = 0;
   do
-  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv_initialization_vector[gateway_router_response_message_at] = wire[at]; at = at + 1; gateway_router_response_message_at = gateway_router_response_message_at + 1
+  :: gateway_router_response_message_at < 16 -> gateway_router_response_message_record.cryptographic_iv[gateway_router_response_message_at] = wire[at]; at = at + 1; gateway_router_response_message_at = gateway_router_response_message_at + 1
   :: else -> break
   od;
   skip
@@ -2131,7 +2132,7 @@ inline equal_gateway_router_response_message(gateway_router_response_message_rea
   od;
   gateway_router_response_message_at = 0;
   do
-  :: gateway_router_response_message_at < 16 -> assert(gateway_router_response_message_read.cryptographic_iv_initialization_vector[gateway_router_response_message_at] == gateway_router_response_message_written.cryptographic_iv_initialization_vector[gateway_router_response_message_at]); gateway_router_response_message_at = gateway_router_response_message_at + 1
+  :: gateway_router_response_message_at < 16 -> assert(gateway_router_response_message_read.cryptographic_iv[gateway_router_response_message_at] == gateway_router_response_message_written.cryptographic_iv[gateway_router_response_message_at]); gateway_router_response_message_at = gateway_router_response_message_at + 1
   :: else -> break
   od;
   skip

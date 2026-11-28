@@ -531,9 +531,10 @@ typedef SymbolIndexMappingMessage {
   byte prev_close_volume[4];
   byte price_resolution;
   byte round_lot;
-  byte reserved_2[2];
-  byte second_reserved_2[2];
-  byte third_reserved_2[2]
+  byte mpv[2];
+  byte unit_of_trade[2];
+  byte late_close_eligible;
+  byte eth_eligible
 };
 
 int symbol_index_mapping_message_at;
@@ -579,19 +580,16 @@ inline fill_symbol_index_mapping_message(symbol_index_mapping_message_record, sy
   symbol_index_mapping_message_record.round_lot = symbol_index_mapping_message_value;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.reserved_2[symbol_index_mapping_message_at] = symbol_index_mapping_message_value; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.mpv[symbol_index_mapping_message_at] = symbol_index_mapping_message_value; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.second_reserved_2[symbol_index_mapping_message_at] = symbol_index_mapping_message_value; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.unit_of_trade[symbol_index_mapping_message_at] = symbol_index_mapping_message_value; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
-  symbol_index_mapping_message_at = 0;
-  do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.third_reserved_2[symbol_index_mapping_message_at] = symbol_index_mapping_message_value; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
-  :: else -> break
-  od;
+  symbol_index_mapping_message_record.late_close_eligible = symbol_index_mapping_message_value;
+  symbol_index_mapping_message_record.eth_eligible = symbol_index_mapping_message_value;
   skip
 }
 
@@ -636,19 +634,16 @@ inline ramp_symbol_index_mapping_message(symbol_index_mapping_message_record, sy
   symbol_index_mapping_message_record.round_lot = (symbol_index_mapping_message_base + 33 + 1) % 256;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.reserved_2[symbol_index_mapping_message_at] = (symbol_index_mapping_message_base + 34 + symbol_index_mapping_message_at + 1) % 256; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.mpv[symbol_index_mapping_message_at] = (symbol_index_mapping_message_base + 34 + symbol_index_mapping_message_at + 1) % 256; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.second_reserved_2[symbol_index_mapping_message_at] = (symbol_index_mapping_message_base + 36 + symbol_index_mapping_message_at + 1) % 256; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.unit_of_trade[symbol_index_mapping_message_at] = (symbol_index_mapping_message_base + 36 + symbol_index_mapping_message_at + 1) % 256; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
-  symbol_index_mapping_message_at = 0;
-  do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.third_reserved_2[symbol_index_mapping_message_at] = (symbol_index_mapping_message_base + 38 + symbol_index_mapping_message_at + 1) % 256; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
-  :: else -> break
-  od;
+  symbol_index_mapping_message_record.late_close_eligible = (symbol_index_mapping_message_base + 38 + 1) % 256;
+  symbol_index_mapping_message_record.eth_eligible = (symbol_index_mapping_message_base + 39 + 1) % 256;
   skip
 }
 
@@ -693,19 +688,16 @@ inline encode_symbol_index_mapping_message(symbol_index_mapping_message_record) 
   wire[at] = symbol_index_mapping_message_record.round_lot; at = at + 1;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> wire[at] = symbol_index_mapping_message_record.reserved_2[symbol_index_mapping_message_at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> wire[at] = symbol_index_mapping_message_record.mpv[symbol_index_mapping_message_at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> wire[at] = symbol_index_mapping_message_record.second_reserved_2[symbol_index_mapping_message_at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> wire[at] = symbol_index_mapping_message_record.unit_of_trade[symbol_index_mapping_message_at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
-  symbol_index_mapping_message_at = 0;
-  do
-  :: symbol_index_mapping_message_at < 2 -> wire[at] = symbol_index_mapping_message_record.third_reserved_2[symbol_index_mapping_message_at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
-  :: else -> break
-  od;
+  wire[at] = symbol_index_mapping_message_record.late_close_eligible; at = at + 1;
+  wire[at] = symbol_index_mapping_message_record.eth_eligible; at = at + 1;
   skip
 }
 
@@ -750,19 +742,16 @@ inline decode_symbol_index_mapping_message(symbol_index_mapping_message_record) 
   symbol_index_mapping_message_record.round_lot = wire[at]; at = at + 1;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.reserved_2[symbol_index_mapping_message_at] = wire[at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.mpv[symbol_index_mapping_message_at] = wire[at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.second_reserved_2[symbol_index_mapping_message_at] = wire[at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.unit_of_trade[symbol_index_mapping_message_at] = wire[at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
-  symbol_index_mapping_message_at = 0;
-  do
-  :: symbol_index_mapping_message_at < 2 -> symbol_index_mapping_message_record.third_reserved_2[symbol_index_mapping_message_at] = wire[at]; at = at + 1; symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
-  :: else -> break
-  od;
+  symbol_index_mapping_message_record.late_close_eligible = wire[at]; at = at + 1;
+  symbol_index_mapping_message_record.eth_eligible = wire[at]; at = at + 1;
   skip
 }
 
@@ -807,19 +796,16 @@ inline equal_symbol_index_mapping_message(symbol_index_mapping_message_read, sym
   assert(symbol_index_mapping_message_read.round_lot == symbol_index_mapping_message_written.round_lot);
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> assert(symbol_index_mapping_message_read.reserved_2[symbol_index_mapping_message_at] == symbol_index_mapping_message_written.reserved_2[symbol_index_mapping_message_at]); symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> assert(symbol_index_mapping_message_read.mpv[symbol_index_mapping_message_at] == symbol_index_mapping_message_written.mpv[symbol_index_mapping_message_at]); symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
   symbol_index_mapping_message_at = 0;
   do
-  :: symbol_index_mapping_message_at < 2 -> assert(symbol_index_mapping_message_read.second_reserved_2[symbol_index_mapping_message_at] == symbol_index_mapping_message_written.second_reserved_2[symbol_index_mapping_message_at]); symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
+  :: symbol_index_mapping_message_at < 2 -> assert(symbol_index_mapping_message_read.unit_of_trade[symbol_index_mapping_message_at] == symbol_index_mapping_message_written.unit_of_trade[symbol_index_mapping_message_at]); symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
   :: else -> break
   od;
-  symbol_index_mapping_message_at = 0;
-  do
-  :: symbol_index_mapping_message_at < 2 -> assert(symbol_index_mapping_message_read.third_reserved_2[symbol_index_mapping_message_at] == symbol_index_mapping_message_written.third_reserved_2[symbol_index_mapping_message_at]); symbol_index_mapping_message_at = symbol_index_mapping_message_at + 1
-  :: else -> break
-  od;
+  assert(symbol_index_mapping_message_read.late_close_eligible == symbol_index_mapping_message_written.late_close_eligible);
+  assert(symbol_index_mapping_message_read.eth_eligible == symbol_index_mapping_message_written.eth_eligible);
   skip
 }
 
@@ -1549,7 +1535,7 @@ typedef OptionsStatusMessage {
   byte series_index[4];
   byte series_seq_num[4];
   byte series_status;
-  byte market_state;
+  byte options_status_market_state;
   byte options_status_halt_condition
 };
 
@@ -1578,7 +1564,7 @@ inline fill_options_status_message(options_status_message_record, options_status
   :: else -> break
   od;
   options_status_message_record.series_status = options_status_message_value;
-  options_status_message_record.market_state = options_status_message_value;
+  options_status_message_record.options_status_market_state = options_status_message_value;
   options_status_message_record.options_status_halt_condition = options_status_message_value;
   skip
 }
@@ -1606,7 +1592,7 @@ inline ramp_options_status_message(options_status_message_record, options_status
   :: else -> break
   od;
   options_status_message_record.series_status = (options_status_message_base + 16 + 1) % 256;
-  options_status_message_record.market_state = (options_status_message_base + 17 + 1) % 256;
+  options_status_message_record.options_status_market_state = (options_status_message_base + 17 + 1) % 256;
   options_status_message_record.options_status_halt_condition = (options_status_message_base + 18 + 1) % 256;
   skip
 }
@@ -1634,7 +1620,7 @@ inline encode_options_status_message(options_status_message_record) {
   :: else -> break
   od;
   wire[at] = options_status_message_record.series_status; at = at + 1;
-  wire[at] = options_status_message_record.market_state; at = at + 1;
+  wire[at] = options_status_message_record.options_status_market_state; at = at + 1;
   wire[at] = options_status_message_record.options_status_halt_condition; at = at + 1;
   skip
 }
@@ -1662,7 +1648,7 @@ inline decode_options_status_message(options_status_message_record) {
   :: else -> break
   od;
   options_status_message_record.series_status = wire[at]; at = at + 1;
-  options_status_message_record.market_state = wire[at]; at = at + 1;
+  options_status_message_record.options_status_market_state = wire[at]; at = at + 1;
   options_status_message_record.options_status_halt_condition = wire[at]; at = at + 1;
   skip
 }
@@ -1690,7 +1676,7 @@ inline equal_options_status_message(options_status_message_read, options_status_
   :: else -> break
   od;
   assert(options_status_message_read.series_status == options_status_message_written.series_status);
-  assert(options_status_message_read.market_state == options_status_message_written.market_state);
+  assert(options_status_message_read.options_status_market_state == options_status_message_written.options_status_market_state);
   assert(options_status_message_read.options_status_halt_condition == options_status_message_written.options_status_halt_condition);
   skip
 }
