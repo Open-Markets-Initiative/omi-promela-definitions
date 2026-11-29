@@ -19,6 +19,7 @@
  *   - a field read in bits
  *   - the dispatch that chooses a message by its type
  *   - a length prefix framing what follows
+ *   - a run counted by a field
  *   - a run of a stated number of entries
  *
  * License: MIT No Attribution
@@ -1615,6 +1616,436 @@ inline equal_download_header(download_header_read, download_header_written) {
   download_header_at = 0;
   do
   :: download_header_at < 2 -> assert(download_header_read.inner_message_length[download_header_at] == download_header_written.inner_message_length[download_header_at]); download_header_at = download_header_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Sec Info: 30 bytes ------------------------------------------------------ */
+
+/* SEC_INFO */
+typedef SecInfo {
+  byte instrument_name[6];
+  byte symbol[10];
+  byte series[2];
+  byte expiry_date[4];
+  byte strike_price[4];
+  byte option_type[2];
+  byte ca_level[2]
+};
+
+int sec_info_at;
+
+/* every byte of Sec Info set to one value */
+inline fill_sec_info(sec_info_record, sec_info_value) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Sec Info set to where it lies, so a field read out of place says so */
+inline ramp_sec_info(sec_info_record, sec_info_base) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = (sec_info_base + 0 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = (sec_info_base + 6 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = (sec_info_base + 16 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = (sec_info_base + 18 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = (sec_info_base + 22 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = (sec_info_base + 26 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = (sec_info_base + 28 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info to the wire, 30 bytes from where the cursor stands */
+inline encode_sec_info(sec_info_record) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> wire[at] = sec_info_record.instrument_name[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> wire[at] = sec_info_record.symbol[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.series[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> wire[at] = sec_info_record.expiry_date[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> wire[at] = sec_info_record.strike_price[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.option_type[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.ca_level[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info off the wire, 30 bytes from where the cursor stands */
+inline decode_sec_info(sec_info_record) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Sec Info is what was written, byte for byte */
+inline equal_sec_info(sec_info_read, sec_info_written) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> assert(sec_info_read.instrument_name[sec_info_at] == sec_info_written.instrument_name[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> assert(sec_info_read.symbol[sec_info_at] == sec_info_written.symbol[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.series[sec_info_at] == sec_info_written.series[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> assert(sec_info_read.expiry_date[sec_info_at] == sec_info_written.expiry_date[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> assert(sec_info_read.strike_price[sec_info_at] == sec_info_written.strike_price[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.option_type[sec_info_at] == sec_info_written.option_type[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.ca_level[sec_info_at] == sec_info_written.ca_level[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Reference Price Contract: 30 bytes -------------------------------------- */
+
+/* SEC_INFO: instrument name, symbol, series, expiry date, strike price, option type and corporate action level of the contract */
+typedef ReferencePriceContract {
+  byte reference_price_instrument_name[6];
+  byte reference_price_symbol[10];
+  byte reference_price_series[2];
+  byte reference_price_expiry_date[4];
+  byte reference_price_strike_price[4];
+  byte reference_price_option_type[2];
+  byte reference_price_ca_level[2]
+};
+
+int reference_price_contract_at;
+
+/* every byte of Reference Price Contract set to one value */
+inline fill_reference_price_contract(reference_price_contract_record, reference_price_contract_value) {
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 6 -> reference_price_contract_record.reference_price_instrument_name[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 10 -> reference_price_contract_record.reference_price_symbol[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_series[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_expiry_date[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_strike_price[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_option_type[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_ca_level[reference_price_contract_at] = reference_price_contract_value; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Reference Price Contract set to where it lies, so a field read out of place says so */
+inline ramp_reference_price_contract(reference_price_contract_record, reference_price_contract_base) {
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 6 -> reference_price_contract_record.reference_price_instrument_name[reference_price_contract_at] = (reference_price_contract_base + 0 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 10 -> reference_price_contract_record.reference_price_symbol[reference_price_contract_at] = (reference_price_contract_base + 6 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_series[reference_price_contract_at] = (reference_price_contract_base + 16 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_expiry_date[reference_price_contract_at] = (reference_price_contract_base + 18 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_strike_price[reference_price_contract_at] = (reference_price_contract_base + 22 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_option_type[reference_price_contract_at] = (reference_price_contract_base + 26 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_ca_level[reference_price_contract_at] = (reference_price_contract_base + 28 + reference_price_contract_at + 1) % 256; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Reference Price Contract to the wire, 30 bytes from where the cursor stands */
+inline encode_reference_price_contract(reference_price_contract_record) {
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 6 -> wire[at] = reference_price_contract_record.reference_price_instrument_name[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 10 -> wire[at] = reference_price_contract_record.reference_price_symbol[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> wire[at] = reference_price_contract_record.reference_price_series[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> wire[at] = reference_price_contract_record.reference_price_expiry_date[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> wire[at] = reference_price_contract_record.reference_price_strike_price[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> wire[at] = reference_price_contract_record.reference_price_option_type[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> wire[at] = reference_price_contract_record.reference_price_ca_level[reference_price_contract_at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Reference Price Contract off the wire, 30 bytes from where the cursor stands */
+inline decode_reference_price_contract(reference_price_contract_record) {
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 6 -> reference_price_contract_record.reference_price_instrument_name[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 10 -> reference_price_contract_record.reference_price_symbol[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_series[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_expiry_date[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> reference_price_contract_record.reference_price_strike_price[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_option_type[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> reference_price_contract_record.reference_price_ca_level[reference_price_contract_at] = wire[at]; at = at + 1; reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Reference Price Contract is what was written, byte for byte */
+inline equal_reference_price_contract(reference_price_contract_read, reference_price_contract_written) {
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 6 -> assert(reference_price_contract_read.reference_price_instrument_name[reference_price_contract_at] == reference_price_contract_written.reference_price_instrument_name[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 10 -> assert(reference_price_contract_read.reference_price_symbol[reference_price_contract_at] == reference_price_contract_written.reference_price_symbol[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> assert(reference_price_contract_read.reference_price_series[reference_price_contract_at] == reference_price_contract_written.reference_price_series[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> assert(reference_price_contract_read.reference_price_expiry_date[reference_price_contract_at] == reference_price_contract_written.reference_price_expiry_date[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 4 -> assert(reference_price_contract_read.reference_price_strike_price[reference_price_contract_at] == reference_price_contract_written.reference_price_strike_price[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> assert(reference_price_contract_read.reference_price_option_type[reference_price_contract_at] == reference_price_contract_written.reference_price_option_type[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
+  :: else -> break
+  od;
+  reference_price_contract_at = 0;
+  do
+  :: reference_price_contract_at < 2 -> assert(reference_price_contract_read.reference_price_ca_level[reference_price_contract_at] == reference_price_contract_written.reference_price_ca_level[reference_price_contract_at]); reference_price_contract_at = reference_price_contract_at + 1
   :: else -> break
   od;
   skip
@@ -3900,6 +4331,68 @@ proctype check_download_header() {
   }
 }
 
+/* Sec Info: encoded, read back, and compared */
+proctype check_sec_info() {
+  SecInfo sec_info_sent;
+  SecInfo sec_info_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_sec_info(sec_info_sent, 0)
+  :: pattern == 1 -> fill_sec_info(sec_info_sent, 32)
+  :: pattern == 2 -> fill_sec_info(sec_info_sent, 255)
+  :: else -> ramp_sec_info(sec_info_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_sec_info(sec_info_sent);
+    assert(at == 30);
+    at = 0;
+    decode_sec_info(sec_info_got);
+    assert(at == 30);
+    equal_sec_info(sec_info_got, sec_info_sent)
+  }
+}
+
+/* Reference Price Contract: encoded, read back, and compared */
+proctype check_reference_price_contract() {
+  ReferencePriceContract reference_price_contract_sent;
+  ReferencePriceContract reference_price_contract_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_reference_price_contract(reference_price_contract_sent, 0)
+  :: pattern == 1 -> fill_reference_price_contract(reference_price_contract_sent, 32)
+  :: pattern == 2 -> fill_reference_price_contract(reference_price_contract_sent, 255)
+  :: else -> ramp_reference_price_contract(reference_price_contract_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_reference_price_contract(reference_price_contract_sent);
+    assert(at == 30);
+    at = 0;
+    decode_reference_price_contract(reference_price_contract_got);
+    assert(at == 30);
+    equal_reference_price_contract(reference_price_contract_got, reference_price_contract_sent)
+  }
+}
+
 /* Contract Desc: encoded, read back, and compared */
 proctype check_contract_desc() {
   ContractDesc contract_desc_sent;
@@ -4379,6 +4872,8 @@ init {
   :: run check_update_local_database_trailer_message()
   :: run check_inner_header()
   :: run check_download_header()
+  :: run check_sec_info()
+  :: run check_reference_price_contract()
   :: run check_contract_desc()
   :: run check_control_message_to_trader_message()
   :: run check_report_header_body()
