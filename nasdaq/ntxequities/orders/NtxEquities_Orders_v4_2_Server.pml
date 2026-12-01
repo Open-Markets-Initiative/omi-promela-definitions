@@ -1040,177 +1040,183 @@ inline equal_canceled_message(canceled_message_read, canceled_message_written) {
   skip
 }
 
-/* ---- Aiq Canceled Message: 36 bytes ------------------------------------------ */
+/* ---- Aiq Cancelled Message: 37 bytes ----------------------------------------- */
 
-typedef AiqCanceledMessage {
+typedef AiqCancelledMessage {
   byte timestamp[8];
   byte order_token[14];
   byte decrement_shares[4];
   byte aiq_canceled_reason;
   byte quantity_prevented_from_trading[4];
   byte execution_price[4];
-  byte liquidity_flag
+  byte liquidity_flag;
+  byte aiq_strategy
 };
 
-int aiq_canceled_message_at;
+int aiq_cancelled_message_at;
 
-/* every byte of Aiq Canceled Message set to one value */
-inline fill_aiq_canceled_message(aiq_canceled_message_record, aiq_canceled_message_value) {
-  aiq_canceled_message_at = 0;
+/* every byte of Aiq Cancelled Message set to one value */
+inline fill_aiq_cancelled_message(aiq_cancelled_message_record, aiq_cancelled_message_value) {
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 8 -> aiq_canceled_message_record.timestamp[aiq_canceled_message_at] = aiq_canceled_message_value; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 8 -> aiq_cancelled_message_record.timestamp[aiq_cancelled_message_at] = aiq_cancelled_message_value; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 14 -> aiq_canceled_message_record.order_token[aiq_canceled_message_at] = aiq_canceled_message_value; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 14 -> aiq_cancelled_message_record.order_token[aiq_cancelled_message_at] = aiq_cancelled_message_value; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.decrement_shares[aiq_canceled_message_at] = aiq_canceled_message_value; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.decrement_shares[aiq_cancelled_message_at] = aiq_cancelled_message_value; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.aiq_canceled_reason = aiq_canceled_message_value;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_record.aiq_canceled_reason = aiq_cancelled_message_value;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.quantity_prevented_from_trading[aiq_canceled_message_at] = aiq_canceled_message_value; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.quantity_prevented_from_trading[aiq_cancelled_message_at] = aiq_cancelled_message_value; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.execution_price[aiq_canceled_message_at] = aiq_canceled_message_value; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.execution_price[aiq_cancelled_message_at] = aiq_cancelled_message_value; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.liquidity_flag = aiq_canceled_message_value;
+  aiq_cancelled_message_record.liquidity_flag = aiq_cancelled_message_value;
+  aiq_cancelled_message_record.aiq_strategy = aiq_cancelled_message_value;
   skip
 }
 
-/* each byte of Aiq Canceled Message set to where it lies, so a field read out of place says so */
-inline ramp_aiq_canceled_message(aiq_canceled_message_record, aiq_canceled_message_base) {
-  aiq_canceled_message_at = 0;
+/* each byte of Aiq Cancelled Message set to where it lies, so a field read out of place says so */
+inline ramp_aiq_cancelled_message(aiq_cancelled_message_record, aiq_cancelled_message_base) {
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 8 -> aiq_canceled_message_record.timestamp[aiq_canceled_message_at] = (aiq_canceled_message_base + 0 + aiq_canceled_message_at + 1) % 256; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 8 -> aiq_cancelled_message_record.timestamp[aiq_cancelled_message_at] = (aiq_cancelled_message_base + 0 + aiq_cancelled_message_at + 1) % 256; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 14 -> aiq_canceled_message_record.order_token[aiq_canceled_message_at] = (aiq_canceled_message_base + 8 + aiq_canceled_message_at + 1) % 256; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 14 -> aiq_cancelled_message_record.order_token[aiq_cancelled_message_at] = (aiq_cancelled_message_base + 8 + aiq_cancelled_message_at + 1) % 256; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.decrement_shares[aiq_canceled_message_at] = (aiq_canceled_message_base + 22 + aiq_canceled_message_at + 1) % 256; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.decrement_shares[aiq_cancelled_message_at] = (aiq_cancelled_message_base + 22 + aiq_cancelled_message_at + 1) % 256; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.aiq_canceled_reason = (aiq_canceled_message_base + 26 + 1) % 256;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_record.aiq_canceled_reason = (aiq_cancelled_message_base + 26 + 1) % 256;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.quantity_prevented_from_trading[aiq_canceled_message_at] = (aiq_canceled_message_base + 27 + aiq_canceled_message_at + 1) % 256; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.quantity_prevented_from_trading[aiq_cancelled_message_at] = (aiq_cancelled_message_base + 27 + aiq_cancelled_message_at + 1) % 256; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.execution_price[aiq_canceled_message_at] = (aiq_canceled_message_base + 31 + aiq_canceled_message_at + 1) % 256; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.execution_price[aiq_cancelled_message_at] = (aiq_cancelled_message_base + 31 + aiq_cancelled_message_at + 1) % 256; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.liquidity_flag = (aiq_canceled_message_base + 35 + 1) % 256;
+  aiq_cancelled_message_record.liquidity_flag = (aiq_cancelled_message_base + 35 + 1) % 256;
+  aiq_cancelled_message_record.aiq_strategy = (aiq_cancelled_message_base + 36 + 1) % 256;
   skip
 }
 
-/* Aiq Canceled Message to the wire, 36 bytes from where the cursor stands */
-inline encode_aiq_canceled_message(aiq_canceled_message_record) {
-  aiq_canceled_message_at = 0;
+/* Aiq Cancelled Message to the wire, 37 bytes from where the cursor stands */
+inline encode_aiq_cancelled_message(aiq_cancelled_message_record) {
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 8 -> wire[at] = aiq_canceled_message_record.timestamp[aiq_canceled_message_at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 8 -> wire[at] = aiq_cancelled_message_record.timestamp[aiq_cancelled_message_at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 14 -> wire[at] = aiq_canceled_message_record.order_token[aiq_canceled_message_at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 14 -> wire[at] = aiq_cancelled_message_record.order_token[aiq_cancelled_message_at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> wire[at] = aiq_canceled_message_record.decrement_shares[aiq_canceled_message_at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> wire[at] = aiq_cancelled_message_record.decrement_shares[aiq_cancelled_message_at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  wire[at] = aiq_canceled_message_record.aiq_canceled_reason; at = at + 1;
-  aiq_canceled_message_at = 0;
+  wire[at] = aiq_cancelled_message_record.aiq_canceled_reason; at = at + 1;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> wire[at] = aiq_canceled_message_record.quantity_prevented_from_trading[aiq_canceled_message_at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> wire[at] = aiq_cancelled_message_record.quantity_prevented_from_trading[aiq_cancelled_message_at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> wire[at] = aiq_canceled_message_record.execution_price[aiq_canceled_message_at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> wire[at] = aiq_cancelled_message_record.execution_price[aiq_cancelled_message_at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  wire[at] = aiq_canceled_message_record.liquidity_flag; at = at + 1;
+  wire[at] = aiq_cancelled_message_record.liquidity_flag; at = at + 1;
+  wire[at] = aiq_cancelled_message_record.aiq_strategy; at = at + 1;
   skip
 }
 
-/* Aiq Canceled Message off the wire, 36 bytes from where the cursor stands */
-inline decode_aiq_canceled_message(aiq_canceled_message_record) {
-  aiq_canceled_message_at = 0;
+/* Aiq Cancelled Message off the wire, 37 bytes from where the cursor stands */
+inline decode_aiq_cancelled_message(aiq_cancelled_message_record) {
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 8 -> aiq_canceled_message_record.timestamp[aiq_canceled_message_at] = wire[at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 8 -> aiq_cancelled_message_record.timestamp[aiq_cancelled_message_at] = wire[at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 14 -> aiq_canceled_message_record.order_token[aiq_canceled_message_at] = wire[at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 14 -> aiq_cancelled_message_record.order_token[aiq_cancelled_message_at] = wire[at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.decrement_shares[aiq_canceled_message_at] = wire[at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.decrement_shares[aiq_cancelled_message_at] = wire[at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.aiq_canceled_reason = wire[at]; at = at + 1;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_record.aiq_canceled_reason = wire[at]; at = at + 1;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.quantity_prevented_from_trading[aiq_canceled_message_at] = wire[at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.quantity_prevented_from_trading[aiq_cancelled_message_at] = wire[at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> aiq_canceled_message_record.execution_price[aiq_canceled_message_at] = wire[at]; at = at + 1; aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> aiq_cancelled_message_record.execution_price[aiq_cancelled_message_at] = wire[at]; at = at + 1; aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_record.liquidity_flag = wire[at]; at = at + 1;
+  aiq_cancelled_message_record.liquidity_flag = wire[at]; at = at + 1;
+  aiq_cancelled_message_record.aiq_strategy = wire[at]; at = at + 1;
   skip
 }
 
-/* what was read of Aiq Canceled Message is what was written, byte for byte */
-inline equal_aiq_canceled_message(aiq_canceled_message_read, aiq_canceled_message_written) {
-  aiq_canceled_message_at = 0;
+/* what was read of Aiq Cancelled Message is what was written, byte for byte */
+inline equal_aiq_cancelled_message(aiq_cancelled_message_read, aiq_cancelled_message_written) {
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 8 -> assert(aiq_canceled_message_read.timestamp[aiq_canceled_message_at] == aiq_canceled_message_written.timestamp[aiq_canceled_message_at]); aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 8 -> assert(aiq_cancelled_message_read.timestamp[aiq_cancelled_message_at] == aiq_cancelled_message_written.timestamp[aiq_cancelled_message_at]); aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 14 -> assert(aiq_canceled_message_read.order_token[aiq_canceled_message_at] == aiq_canceled_message_written.order_token[aiq_canceled_message_at]); aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 14 -> assert(aiq_cancelled_message_read.order_token[aiq_cancelled_message_at] == aiq_cancelled_message_written.order_token[aiq_cancelled_message_at]); aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> assert(aiq_canceled_message_read.decrement_shares[aiq_canceled_message_at] == aiq_canceled_message_written.decrement_shares[aiq_canceled_message_at]); aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> assert(aiq_cancelled_message_read.decrement_shares[aiq_cancelled_message_at] == aiq_cancelled_message_written.decrement_shares[aiq_cancelled_message_at]); aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  assert(aiq_canceled_message_read.aiq_canceled_reason == aiq_canceled_message_written.aiq_canceled_reason);
-  aiq_canceled_message_at = 0;
+  assert(aiq_cancelled_message_read.aiq_canceled_reason == aiq_cancelled_message_written.aiq_canceled_reason);
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> assert(aiq_canceled_message_read.quantity_prevented_from_trading[aiq_canceled_message_at] == aiq_canceled_message_written.quantity_prevented_from_trading[aiq_canceled_message_at]); aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> assert(aiq_cancelled_message_read.quantity_prevented_from_trading[aiq_cancelled_message_at] == aiq_cancelled_message_written.quantity_prevented_from_trading[aiq_cancelled_message_at]); aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  aiq_canceled_message_at = 0;
+  aiq_cancelled_message_at = 0;
   do
-  :: aiq_canceled_message_at < 4 -> assert(aiq_canceled_message_read.execution_price[aiq_canceled_message_at] == aiq_canceled_message_written.execution_price[aiq_canceled_message_at]); aiq_canceled_message_at = aiq_canceled_message_at + 1
+  :: aiq_cancelled_message_at < 4 -> assert(aiq_cancelled_message_read.execution_price[aiq_cancelled_message_at] == aiq_cancelled_message_written.execution_price[aiq_cancelled_message_at]); aiq_cancelled_message_at = aiq_cancelled_message_at + 1
   :: else -> break
   od;
-  assert(aiq_canceled_message_read.liquidity_flag == aiq_canceled_message_written.liquidity_flag);
+  assert(aiq_cancelled_message_read.liquidity_flag == aiq_cancelled_message_written.liquidity_flag);
+  assert(aiq_cancelled_message_read.aiq_strategy == aiq_cancelled_message_written.aiq_strategy);
   skip
 }
 
@@ -2233,10 +2239,10 @@ proctype check_canceled_message() {
   }
 }
 
-/* Aiq Canceled Message: encoded, read back, and compared */
-proctype check_aiq_canceled_message() {
-  AiqCanceledMessage aiq_canceled_message_sent;
-  AiqCanceledMessage aiq_canceled_message_got;
+/* Aiq Cancelled Message: encoded, read back, and compared */
+proctype check_aiq_cancelled_message() {
+  AiqCancelledMessage aiq_cancelled_message_sent;
+  AiqCancelledMessage aiq_cancelled_message_got;
   int pattern;
 
   if
@@ -2247,20 +2253,20 @@ proctype check_aiq_canceled_message() {
   fi;
 
   if
-  :: pattern == 0 -> fill_aiq_canceled_message(aiq_canceled_message_sent, 0)
-  :: pattern == 1 -> fill_aiq_canceled_message(aiq_canceled_message_sent, 32)
-  :: pattern == 2 -> fill_aiq_canceled_message(aiq_canceled_message_sent, 255)
-  :: else -> ramp_aiq_canceled_message(aiq_canceled_message_sent, 0)
+  :: pattern == 0 -> fill_aiq_cancelled_message(aiq_cancelled_message_sent, 0)
+  :: pattern == 1 -> fill_aiq_cancelled_message(aiq_cancelled_message_sent, 32)
+  :: pattern == 2 -> fill_aiq_cancelled_message(aiq_cancelled_message_sent, 255)
+  :: else -> ramp_aiq_cancelled_message(aiq_cancelled_message_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_aiq_canceled_message(aiq_canceled_message_sent);
-    assert(at == 36);
+    encode_aiq_cancelled_message(aiq_cancelled_message_sent);
+    assert(at == 37);
     at = 0;
-    decode_aiq_canceled_message(aiq_canceled_message_got);
-    assert(at == 36);
-    equal_aiq_canceled_message(aiq_canceled_message_got, aiq_canceled_message_sent)
+    decode_aiq_cancelled_message(aiq_cancelled_message_got);
+    assert(at == 37);
+    equal_aiq_cancelled_message(aiq_cancelled_message_got, aiq_cancelled_message_sent)
   }
 }
 
@@ -2491,7 +2497,7 @@ init {
   :: run check_accepted_message()
   :: run check_replaced_message()
   :: run check_canceled_message()
-  :: run check_aiq_canceled_message()
+  :: run check_aiq_cancelled_message()
   :: run check_executed_message()
   :: run check_broken_trade_message()
   :: run check_rejected_message()

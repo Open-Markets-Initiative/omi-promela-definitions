@@ -639,7 +639,7 @@ inline equal_system_state_message(system_state_message_read, system_state_messag
   skip
 }
 
-/* ---- Compact Complex Top Of Market Bid Message: 13 bytes --------------------- */
+/* ---- Compact Complex Top Of Market Bid Message: 15 bytes --------------------- */
 
 /* This is the message format that will be used to disseminate each side of the MIAX Complex Top of Market for options with low Net Price and small aggregate MIAX Best Bid or Offer (MBBO) size */
 typedef CompactComplexTopOfMarketBidMessage {
@@ -647,6 +647,7 @@ typedef CompactComplexTopOfMarketBidMessage {
   byte strategy_id[4];
   byte compact_price[2];
   byte compact_size[2];
+  byte reserved_2[2];
   byte top_of_market_quote_condition
 };
 
@@ -672,6 +673,11 @@ inline fill_compact_complex_top_of_market_bid_message(compact_complex_top_of_mar
   compact_complex_top_of_market_bid_message_at = 0;
   do
   :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.compact_size[compact_complex_top_of_market_bid_message_at] = compact_complex_top_of_market_bid_message_value; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
+  :: else -> break
+  od;
+  compact_complex_top_of_market_bid_message_at = 0;
+  do
+  :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.reserved_2[compact_complex_top_of_market_bid_message_at] = compact_complex_top_of_market_bid_message_value; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
   :: else -> break
   od;
   compact_complex_top_of_market_bid_message_record.top_of_market_quote_condition = compact_complex_top_of_market_bid_message_value;
@@ -700,11 +706,16 @@ inline ramp_compact_complex_top_of_market_bid_message(compact_complex_top_of_mar
   :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.compact_size[compact_complex_top_of_market_bid_message_at] = (compact_complex_top_of_market_bid_message_base + 10 + compact_complex_top_of_market_bid_message_at + 1) % 256; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
   :: else -> break
   od;
-  compact_complex_top_of_market_bid_message_record.top_of_market_quote_condition = (compact_complex_top_of_market_bid_message_base + 12 + 1) % 256;
+  compact_complex_top_of_market_bid_message_at = 0;
+  do
+  :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.reserved_2[compact_complex_top_of_market_bid_message_at] = (compact_complex_top_of_market_bid_message_base + 12 + compact_complex_top_of_market_bid_message_at + 1) % 256; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
+  :: else -> break
+  od;
+  compact_complex_top_of_market_bid_message_record.top_of_market_quote_condition = (compact_complex_top_of_market_bid_message_base + 14 + 1) % 256;
   skip
 }
 
-/* Compact Complex Top Of Market Bid Message to the wire, 13 bytes from where the cursor stands */
+/* Compact Complex Top Of Market Bid Message to the wire, 15 bytes from where the cursor stands */
 inline encode_compact_complex_top_of_market_bid_message(compact_complex_top_of_market_bid_message_record) {
   compact_complex_top_of_market_bid_message_at = 0;
   do
@@ -726,11 +737,16 @@ inline encode_compact_complex_top_of_market_bid_message(compact_complex_top_of_m
   :: compact_complex_top_of_market_bid_message_at < 2 -> wire[at] = compact_complex_top_of_market_bid_message_record.compact_size[compact_complex_top_of_market_bid_message_at]; at = at + 1; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
   :: else -> break
   od;
+  compact_complex_top_of_market_bid_message_at = 0;
+  do
+  :: compact_complex_top_of_market_bid_message_at < 2 -> wire[at] = compact_complex_top_of_market_bid_message_record.reserved_2[compact_complex_top_of_market_bid_message_at]; at = at + 1; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
+  :: else -> break
+  od;
   wire[at] = compact_complex_top_of_market_bid_message_record.top_of_market_quote_condition; at = at + 1;
   skip
 }
 
-/* Compact Complex Top Of Market Bid Message off the wire, 13 bytes from where the cursor stands */
+/* Compact Complex Top Of Market Bid Message off the wire, 15 bytes from where the cursor stands */
 inline decode_compact_complex_top_of_market_bid_message(compact_complex_top_of_market_bid_message_record) {
   compact_complex_top_of_market_bid_message_at = 0;
   do
@@ -750,6 +766,11 @@ inline decode_compact_complex_top_of_market_bid_message(compact_complex_top_of_m
   compact_complex_top_of_market_bid_message_at = 0;
   do
   :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.compact_size[compact_complex_top_of_market_bid_message_at] = wire[at]; at = at + 1; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
+  :: else -> break
+  od;
+  compact_complex_top_of_market_bid_message_at = 0;
+  do
+  :: compact_complex_top_of_market_bid_message_at < 2 -> compact_complex_top_of_market_bid_message_record.reserved_2[compact_complex_top_of_market_bid_message_at] = wire[at]; at = at + 1; compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
   :: else -> break
   od;
   compact_complex_top_of_market_bid_message_record.top_of_market_quote_condition = wire[at]; at = at + 1;
@@ -776,6 +797,11 @@ inline equal_compact_complex_top_of_market_bid_message(compact_complex_top_of_ma
   compact_complex_top_of_market_bid_message_at = 0;
   do
   :: compact_complex_top_of_market_bid_message_at < 2 -> assert(compact_complex_top_of_market_bid_message_read.compact_size[compact_complex_top_of_market_bid_message_at] == compact_complex_top_of_market_bid_message_written.compact_size[compact_complex_top_of_market_bid_message_at]); compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
+  :: else -> break
+  od;
+  compact_complex_top_of_market_bid_message_at = 0;
+  do
+  :: compact_complex_top_of_market_bid_message_at < 2 -> assert(compact_complex_top_of_market_bid_message_read.reserved_2[compact_complex_top_of_market_bid_message_at] == compact_complex_top_of_market_bid_message_written.reserved_2[compact_complex_top_of_market_bid_message_at]); compact_complex_top_of_market_bid_message_at = compact_complex_top_of_market_bid_message_at + 1
   :: else -> break
   od;
   assert(compact_complex_top_of_market_bid_message_read.top_of_market_quote_condition == compact_complex_top_of_market_bid_message_written.top_of_market_quote_condition);
@@ -2444,10 +2470,10 @@ proctype check_compact_complex_top_of_market_bid_message() {
   atomic {
     at = 0;
     encode_compact_complex_top_of_market_bid_message(compact_complex_top_of_market_bid_message_sent);
-    assert(at == 13);
+    assert(at == 15);
     at = 0;
     decode_compact_complex_top_of_market_bid_message(compact_complex_top_of_market_bid_message_got);
-    assert(at == 13);
+    assert(at == 15);
     equal_compact_complex_top_of_market_bid_message(compact_complex_top_of_market_bid_message_got, compact_complex_top_of_market_bid_message_sent)
   }
 }

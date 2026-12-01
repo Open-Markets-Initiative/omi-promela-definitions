@@ -24,7 +24,7 @@
 /* ---- The wire ---------------------------------------------------------------- */
 
 /* the widest record this protocol states, which is the most a check writes at once */
-#define WIRE 57
+#define WIRE 61
 
 /* the bytes a record is written to and read back from */
 byte wire[WIRE];
@@ -2859,20 +2859,32 @@ inline equal_options_delete_order_message(options_delete_order_message_read, opt
   skip
 }
 
-/* ---- Options Order Execution Message: 17 bytes ------------------------------- */
+/* ---- Options Order Execution Message: 38 bytes ------------------------------- */
 
 /* An Options Order Execution message is sent when an order is partially or fully executed. */
 typedef OptionsOrderExecutionMessage {
+  byte source_time_ns[4];
   byte series_index[4];
   byte series_seq_num[4];
   byte order_id[8];
-  byte reserved_1
+  byte trade_id[4];
+  byte price[4];
+  byte volume[4];
+  byte printable_flag;
+  byte reserved_1;
+  byte trade_cond_1;
+  byte reserved_3[3]
 };
 
 int options_order_execution_message_at;
 
 /* every byte of Options Order Execution Message set to one value */
 inline fill_options_order_execution_message(options_order_execution_message_record, options_order_execution_message_value) {
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.source_time_ns[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   options_order_execution_message_at = 0;
   do
   :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_index[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
@@ -2888,7 +2900,29 @@ inline fill_options_order_execution_message(options_order_execution_message_reco
   :: options_order_execution_message_at < 8 -> options_order_execution_message_record.order_id[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.trade_id[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.price[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.volume[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_record.printable_flag = options_order_execution_message_value;
   options_order_execution_message_record.reserved_1 = options_order_execution_message_value;
+  options_order_execution_message_record.trade_cond_1 = options_order_execution_message_value;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 3 -> options_order_execution_message_record.reserved_3[options_order_execution_message_at] = options_order_execution_message_value; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -2896,25 +2930,57 @@ inline fill_options_order_execution_message(options_order_execution_message_reco
 inline ramp_options_order_execution_message(options_order_execution_message_record, options_order_execution_message_base) {
   options_order_execution_message_at = 0;
   do
-  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_index[options_order_execution_message_at] = (options_order_execution_message_base + 0 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.source_time_ns[options_order_execution_message_at] = (options_order_execution_message_base + 0 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
   options_order_execution_message_at = 0;
   do
-  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_seq_num[options_order_execution_message_at] = (options_order_execution_message_base + 4 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_index[options_order_execution_message_at] = (options_order_execution_message_base + 4 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
   options_order_execution_message_at = 0;
   do
-  :: options_order_execution_message_at < 8 -> options_order_execution_message_record.order_id[options_order_execution_message_at] = (options_order_execution_message_base + 8 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_seq_num[options_order_execution_message_at] = (options_order_execution_message_base + 8 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
-  options_order_execution_message_record.reserved_1 = (options_order_execution_message_base + 16 + 1) % 256;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 8 -> options_order_execution_message_record.order_id[options_order_execution_message_at] = (options_order_execution_message_base + 12 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.trade_id[options_order_execution_message_at] = (options_order_execution_message_base + 20 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.price[options_order_execution_message_at] = (options_order_execution_message_base + 24 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.volume[options_order_execution_message_at] = (options_order_execution_message_base + 28 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_record.printable_flag = (options_order_execution_message_base + 32 + 1) % 256;
+  options_order_execution_message_record.reserved_1 = (options_order_execution_message_base + 33 + 1) % 256;
+  options_order_execution_message_record.trade_cond_1 = (options_order_execution_message_base + 34 + 1) % 256;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 3 -> options_order_execution_message_record.reserved_3[options_order_execution_message_at] = (options_order_execution_message_base + 35 + options_order_execution_message_at + 1) % 256; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
-/* Options Order Execution Message to the wire, 17 bytes from where the cursor stands */
+/* Options Order Execution Message to the wire, 38 bytes from where the cursor stands */
 inline encode_options_order_execution_message(options_order_execution_message_record) {
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> wire[at] = options_order_execution_message_record.source_time_ns[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   options_order_execution_message_at = 0;
   do
   :: options_order_execution_message_at < 4 -> wire[at] = options_order_execution_message_record.series_index[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
@@ -2930,12 +2996,39 @@ inline encode_options_order_execution_message(options_order_execution_message_re
   :: options_order_execution_message_at < 8 -> wire[at] = options_order_execution_message_record.order_id[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> wire[at] = options_order_execution_message_record.trade_id[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> wire[at] = options_order_execution_message_record.price[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> wire[at] = options_order_execution_message_record.volume[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = options_order_execution_message_record.printable_flag; at = at + 1;
   wire[at] = options_order_execution_message_record.reserved_1; at = at + 1;
+  wire[at] = options_order_execution_message_record.trade_cond_1; at = at + 1;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 3 -> wire[at] = options_order_execution_message_record.reserved_3[options_order_execution_message_at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
-/* Options Order Execution Message off the wire, 17 bytes from where the cursor stands */
+/* Options Order Execution Message off the wire, 38 bytes from where the cursor stands */
 inline decode_options_order_execution_message(options_order_execution_message_record) {
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.source_time_ns[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   options_order_execution_message_at = 0;
   do
   :: options_order_execution_message_at < 4 -> options_order_execution_message_record.series_index[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
@@ -2951,12 +3044,39 @@ inline decode_options_order_execution_message(options_order_execution_message_re
   :: options_order_execution_message_at < 8 -> options_order_execution_message_record.order_id[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.trade_id[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.price[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> options_order_execution_message_record.volume[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_record.printable_flag = wire[at]; at = at + 1;
   options_order_execution_message_record.reserved_1 = wire[at]; at = at + 1;
+  options_order_execution_message_record.trade_cond_1 = wire[at]; at = at + 1;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 3 -> options_order_execution_message_record.reserved_3[options_order_execution_message_at] = wire[at]; at = at + 1; options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
 /* what was read of Options Order Execution Message is what was written, byte for byte */
 inline equal_options_order_execution_message(options_order_execution_message_read, options_order_execution_message_written) {
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> assert(options_order_execution_message_read.source_time_ns[options_order_execution_message_at] == options_order_execution_message_written.source_time_ns[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   options_order_execution_message_at = 0;
   do
   :: options_order_execution_message_at < 4 -> assert(options_order_execution_message_read.series_index[options_order_execution_message_at] == options_order_execution_message_written.series_index[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
@@ -2972,7 +3092,29 @@ inline equal_options_order_execution_message(options_order_execution_message_rea
   :: options_order_execution_message_at < 8 -> assert(options_order_execution_message_read.order_id[options_order_execution_message_at] == options_order_execution_message_written.order_id[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
   :: else -> break
   od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> assert(options_order_execution_message_read.trade_id[options_order_execution_message_at] == options_order_execution_message_written.trade_id[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> assert(options_order_execution_message_read.price[options_order_execution_message_at] == options_order_execution_message_written.price[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 4 -> assert(options_order_execution_message_read.volume[options_order_execution_message_at] == options_order_execution_message_written.volume[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
+  assert(options_order_execution_message_read.printable_flag == options_order_execution_message_written.printable_flag);
   assert(options_order_execution_message_read.reserved_1 == options_order_execution_message_written.reserved_1);
+  assert(options_order_execution_message_read.trade_cond_1 == options_order_execution_message_written.trade_cond_1);
+  options_order_execution_message_at = 0;
+  do
+  :: options_order_execution_message_at < 3 -> assert(options_order_execution_message_read.reserved_3[options_order_execution_message_at] == options_order_execution_message_written.reserved_3[options_order_execution_message_at]); options_order_execution_message_at = options_order_execution_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -3209,10 +3351,11 @@ inline equal_options_replace_order_message(options_replace_order_message_read, o
   skip
 }
 
-/* ---- Options Imbalance Message: 57 bytes ------------------------------------- */
+/* ---- Options Imbalance Message: 61 bytes ------------------------------------- */
 
 /* Options Imbalance messages are published once a second during opening and re-opening auctions to update price and volume information. */
 typedef OptionsImbalanceMessage {
+  byte source_time[4];
   byte source_time_ns[4];
   byte series_index[4];
   byte series_seq_num[4];
@@ -3236,6 +3379,11 @@ int options_imbalance_message_at;
 
 /* every byte of Options Imbalance Message set to one value */
 inline fill_options_imbalance_message(options_imbalance_message_record, options_imbalance_message_value) {
+  options_imbalance_message_at = 0;
+  do
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time[options_imbalance_message_at] = options_imbalance_message_value; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
   options_imbalance_message_at = 0;
   do
   :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time_ns[options_imbalance_message_at] = options_imbalance_message_value; options_imbalance_message_at = options_imbalance_message_at + 1
@@ -3316,82 +3464,92 @@ inline fill_options_imbalance_message(options_imbalance_message_record, options_
 inline ramp_options_imbalance_message(options_imbalance_message_record, options_imbalance_message_base) {
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time_ns[options_imbalance_message_at] = (options_imbalance_message_base + 0 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time[options_imbalance_message_at] = (options_imbalance_message_base + 0 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.series_index[options_imbalance_message_at] = (options_imbalance_message_base + 4 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time_ns[options_imbalance_message_at] = (options_imbalance_message_base + 4 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.series_seq_num[options_imbalance_message_at] = (options_imbalance_message_base + 8 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.series_index[options_imbalance_message_at] = (options_imbalance_message_base + 8 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.reserved_4[options_imbalance_message_at] = (options_imbalance_message_base + 12 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.series_seq_num[options_imbalance_message_at] = (options_imbalance_message_base + 12 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.paired_qty[options_imbalance_message_at] = (options_imbalance_message_base + 16 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.reserved_4[options_imbalance_message_at] = (options_imbalance_message_base + 16 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.total_imbalance_qty[options_imbalance_message_at] = (options_imbalance_message_base + 20 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.paired_qty[options_imbalance_message_at] = (options_imbalance_message_base + 20 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.market_imbalance_qty[options_imbalance_message_at] = (options_imbalance_message_base + 24 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.total_imbalance_qty[options_imbalance_message_at] = (options_imbalance_message_base + 24 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 2 -> options_imbalance_message_record.reserved_2[options_imbalance_message_at] = (options_imbalance_message_base + 28 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
-  :: else -> break
-  od;
-  options_imbalance_message_record.auction_type = (options_imbalance_message_base + 30 + 1) % 256;
-  options_imbalance_message_record.imbalance_side = (options_imbalance_message_base + 31 + 1) % 256;
-  options_imbalance_message_at = 0;
-  do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.continuous_book_clearing_price[options_imbalance_message_at] = (options_imbalance_message_base + 32 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.market_imbalance_qty[options_imbalance_message_at] = (options_imbalance_message_base + 28 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.auction_interest_clearing_price[options_imbalance_message_at] = (options_imbalance_message_base + 36 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 2 -> options_imbalance_message_record.reserved_2[options_imbalance_message_at] = (options_imbalance_message_base + 32 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
+  options_imbalance_message_record.auction_type = (options_imbalance_message_base + 34 + 1) % 256;
+  options_imbalance_message_record.imbalance_side = (options_imbalance_message_base + 35 + 1) % 256;
+  options_imbalance_message_at = 0;
+  do
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.continuous_book_clearing_price[options_imbalance_message_at] = (options_imbalance_message_base + 36 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.second_reserved_4[options_imbalance_message_at] = (options_imbalance_message_base + 40 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.auction_interest_clearing_price[options_imbalance_message_at] = (options_imbalance_message_base + 40 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.indicative_match_price[options_imbalance_message_at] = (options_imbalance_message_base + 44 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.second_reserved_4[options_imbalance_message_at] = (options_imbalance_message_base + 44 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.upper_collar[options_imbalance_message_at] = (options_imbalance_message_base + 48 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.indicative_match_price[options_imbalance_message_at] = (options_imbalance_message_base + 48 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
   options_imbalance_message_at = 0;
   do
-  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.lower_collar[options_imbalance_message_at] = (options_imbalance_message_base + 52 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.upper_collar[options_imbalance_message_at] = (options_imbalance_message_base + 52 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
-  options_imbalance_message_record.auction_status = (options_imbalance_message_base + 56 + 1) % 256;
+  options_imbalance_message_at = 0;
+  do
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.lower_collar[options_imbalance_message_at] = (options_imbalance_message_base + 56 + options_imbalance_message_at + 1) % 256; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
+  options_imbalance_message_record.auction_status = (options_imbalance_message_base + 60 + 1) % 256;
   skip
 }
 
-/* Options Imbalance Message to the wire, 57 bytes from where the cursor stands */
+/* Options Imbalance Message to the wire, 61 bytes from where the cursor stands */
 inline encode_options_imbalance_message(options_imbalance_message_record) {
+  options_imbalance_message_at = 0;
+  do
+  :: options_imbalance_message_at < 4 -> wire[at] = options_imbalance_message_record.source_time[options_imbalance_message_at]; at = at + 1; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
   options_imbalance_message_at = 0;
   do
   :: options_imbalance_message_at < 4 -> wire[at] = options_imbalance_message_record.source_time_ns[options_imbalance_message_at]; at = at + 1; options_imbalance_message_at = options_imbalance_message_at + 1
@@ -3468,8 +3626,13 @@ inline encode_options_imbalance_message(options_imbalance_message_record) {
   skip
 }
 
-/* Options Imbalance Message off the wire, 57 bytes from where the cursor stands */
+/* Options Imbalance Message off the wire, 61 bytes from where the cursor stands */
 inline decode_options_imbalance_message(options_imbalance_message_record) {
+  options_imbalance_message_at = 0;
+  do
+  :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time[options_imbalance_message_at] = wire[at]; at = at + 1; options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
   options_imbalance_message_at = 0;
   do
   :: options_imbalance_message_at < 4 -> options_imbalance_message_record.source_time_ns[options_imbalance_message_at] = wire[at]; at = at + 1; options_imbalance_message_at = options_imbalance_message_at + 1
@@ -3550,6 +3713,11 @@ inline decode_options_imbalance_message(options_imbalance_message_record) {
 inline equal_options_imbalance_message(options_imbalance_message_read, options_imbalance_message_written) {
   options_imbalance_message_at = 0;
   do
+  :: options_imbalance_message_at < 4 -> assert(options_imbalance_message_read.source_time[options_imbalance_message_at] == options_imbalance_message_written.source_time[options_imbalance_message_at]); options_imbalance_message_at = options_imbalance_message_at + 1
+  :: else -> break
+  od;
+  options_imbalance_message_at = 0;
+  do
   :: options_imbalance_message_at < 4 -> assert(options_imbalance_message_read.source_time_ns[options_imbalance_message_at] == options_imbalance_message_written.source_time_ns[options_imbalance_message_at]); options_imbalance_message_at = options_imbalance_message_at + 1
   :: else -> break
   od;
@@ -3624,10 +3792,11 @@ inline equal_options_imbalance_message(options_imbalance_message_read, options_i
   skip
 }
 
-/* ---- Options Add Order Refresh Message: 36 bytes ----------------------------- */
+/* ---- Options Add Order Refresh Message: 40 bytes ----------------------------- */
 
 /* See the Pillar Common Client Specification for details on Time Reference and Symbol/Series Index Mapping messages, and Order ID and Price field formats. */
 typedef OptionsAddOrderRefreshMessage {
+  byte source_time[4];
   byte source_time_ns[4];
   byte series_index[4];
   byte series_seq_num[4];
@@ -3644,6 +3813,11 @@ int options_add_order_refresh_message_at;
 
 /* every byte of Options Add Order Refresh Message set to one value */
 inline fill_options_add_order_refresh_message(options_add_order_refresh_message_record, options_add_order_refresh_message_value) {
+  options_add_order_refresh_message_at = 0;
+  do
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time[options_add_order_refresh_message_at] = options_add_order_refresh_message_value; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: else -> break
+  od;
   options_add_order_refresh_message_at = 0;
   do
   :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time_ns[options_add_order_refresh_message_at] = options_add_order_refresh_message_value; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
@@ -3689,47 +3863,57 @@ inline fill_options_add_order_refresh_message(options_add_order_refresh_message_
 inline ramp_options_add_order_refresh_message(options_add_order_refresh_message_record, options_add_order_refresh_message_base) {
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time_ns[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 0 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 0 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.series_index[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 4 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time_ns[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 4 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.series_seq_num[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 8 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.series_index[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 8 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 8 -> options_add_order_refresh_message_record.order_id[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 12 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.series_seq_num[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 12 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.price[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 20 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 8 -> options_add_order_refresh_message_record.order_id[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 16 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.volume[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 24 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.price[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 24 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
-  options_add_order_refresh_message_record.side = (options_add_order_refresh_message_base + 28 + 1) % 256;
   options_add_order_refresh_message_at = 0;
   do
-  :: options_add_order_refresh_message_at < 5 -> options_add_order_refresh_message_record.firm_id[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 29 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.volume[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 28 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
-  options_add_order_refresh_message_record.reserved_1 = (options_add_order_refresh_message_base + 34 + 1) % 256;
-  options_add_order_refresh_message_record.cust_indicator = (options_add_order_refresh_message_base + 35 + 1) % 256;
+  options_add_order_refresh_message_record.side = (options_add_order_refresh_message_base + 32 + 1) % 256;
+  options_add_order_refresh_message_at = 0;
+  do
+  :: options_add_order_refresh_message_at < 5 -> options_add_order_refresh_message_record.firm_id[options_add_order_refresh_message_at] = (options_add_order_refresh_message_base + 33 + options_add_order_refresh_message_at + 1) % 256; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: else -> break
+  od;
+  options_add_order_refresh_message_record.reserved_1 = (options_add_order_refresh_message_base + 38 + 1) % 256;
+  options_add_order_refresh_message_record.cust_indicator = (options_add_order_refresh_message_base + 39 + 1) % 256;
   skip
 }
 
-/* Options Add Order Refresh Message to the wire, 36 bytes from where the cursor stands */
+/* Options Add Order Refresh Message to the wire, 40 bytes from where the cursor stands */
 inline encode_options_add_order_refresh_message(options_add_order_refresh_message_record) {
+  options_add_order_refresh_message_at = 0;
+  do
+  :: options_add_order_refresh_message_at < 4 -> wire[at] = options_add_order_refresh_message_record.source_time[options_add_order_refresh_message_at]; at = at + 1; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: else -> break
+  od;
   options_add_order_refresh_message_at = 0;
   do
   :: options_add_order_refresh_message_at < 4 -> wire[at] = options_add_order_refresh_message_record.source_time_ns[options_add_order_refresh_message_at]; at = at + 1; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
@@ -3771,8 +3955,13 @@ inline encode_options_add_order_refresh_message(options_add_order_refresh_messag
   skip
 }
 
-/* Options Add Order Refresh Message off the wire, 36 bytes from where the cursor stands */
+/* Options Add Order Refresh Message off the wire, 40 bytes from where the cursor stands */
 inline decode_options_add_order_refresh_message(options_add_order_refresh_message_record) {
+  options_add_order_refresh_message_at = 0;
+  do
+  :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time[options_add_order_refresh_message_at] = wire[at]; at = at + 1; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: else -> break
+  od;
   options_add_order_refresh_message_at = 0;
   do
   :: options_add_order_refresh_message_at < 4 -> options_add_order_refresh_message_record.source_time_ns[options_add_order_refresh_message_at] = wire[at]; at = at + 1; options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
@@ -3818,6 +4007,11 @@ inline decode_options_add_order_refresh_message(options_add_order_refresh_messag
 inline equal_options_add_order_refresh_message(options_add_order_refresh_message_read, options_add_order_refresh_message_written) {
   options_add_order_refresh_message_at = 0;
   do
+  :: options_add_order_refresh_message_at < 4 -> assert(options_add_order_refresh_message_read.source_time[options_add_order_refresh_message_at] == options_add_order_refresh_message_written.source_time[options_add_order_refresh_message_at]); options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
+  :: else -> break
+  od;
+  options_add_order_refresh_message_at = 0;
+  do
   :: options_add_order_refresh_message_at < 4 -> assert(options_add_order_refresh_message_read.source_time_ns[options_add_order_refresh_message_at] == options_add_order_refresh_message_written.source_time_ns[options_add_order_refresh_message_at]); options_add_order_refresh_message_at = options_add_order_refresh_message_at + 1
   :: else -> break
   od;
@@ -3857,10 +4051,11 @@ inline equal_options_add_order_refresh_message(options_add_order_refresh_message
   skip
 }
 
-/* ---- Options Series Rfq Message: 36 bytes ------------------------------------ */
+/* ---- Options Series Rfq Message: 40 bytes ------------------------------------ */
 
 /* The Request for outright series RFQ data is published for outright series. */
 typedef OptionsSeriesRfqMessage {
+  byte source_time[4];
   byte source_time_ns[4];
   byte series_index[4];
   byte series_seq_num[4];
@@ -3878,6 +4073,11 @@ int options_series_rfq_message_at;
 
 /* every byte of Options Series Rfq Message set to one value */
 inline fill_options_series_rfq_message(options_series_rfq_message_record, options_series_rfq_message_value) {
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time[options_series_rfq_message_at] = options_series_rfq_message_value; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
   options_series_rfq_message_at = 0;
   do
   :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time_ns[options_series_rfq_message_at] = options_series_rfq_message_value; options_series_rfq_message_at = options_series_rfq_message_at + 1
@@ -3924,48 +4124,58 @@ inline fill_options_series_rfq_message(options_series_rfq_message_record, option
 inline ramp_options_series_rfq_message(options_series_rfq_message_record, options_series_rfq_message_base) {
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time_ns[options_series_rfq_message_at] = (options_series_rfq_message_base + 0 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time[options_series_rfq_message_at] = (options_series_rfq_message_base + 0 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.series_index[options_series_rfq_message_at] = (options_series_rfq_message_base + 4 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time_ns[options_series_rfq_message_at] = (options_series_rfq_message_base + 4 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.series_seq_num[options_series_rfq_message_at] = (options_series_rfq_message_base + 8 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
-  :: else -> break
-  od;
-  options_series_rfq_message_record.side = (options_series_rfq_message_base + 12 + 1) % 256;
-  options_series_rfq_message_record.type = (options_series_rfq_message_base + 13 + 1) % 256;
-  options_series_rfq_message_record.capacity = (options_series_rfq_message_base + 14 + 1) % 256;
-  options_series_rfq_message_at = 0;
-  do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.total_quantity[options_series_rfq_message_at] = (options_series_rfq_message_base + 15 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.series_index[options_series_rfq_message_at] = (options_series_rfq_message_base + 8 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.working_price[options_series_rfq_message_at] = (options_series_rfq_message_base + 19 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.series_seq_num[options_series_rfq_message_at] = (options_series_rfq_message_base + 12 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
+  options_series_rfq_message_record.side = (options_series_rfq_message_base + 16 + 1) % 256;
+  options_series_rfq_message_record.type = (options_series_rfq_message_base + 17 + 1) % 256;
+  options_series_rfq_message_record.capacity = (options_series_rfq_message_base + 18 + 1) % 256;
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.total_quantity[options_series_rfq_message_at] = (options_series_rfq_message_base + 19 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.participant[options_series_rfq_message_at] = (options_series_rfq_message_base + 23 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.working_price[options_series_rfq_message_at] = (options_series_rfq_message_base + 23 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
   options_series_rfq_message_at = 0;
   do
-  :: options_series_rfq_message_at < 8 -> options_series_rfq_message_record.auction_id[options_series_rfq_message_at] = (options_series_rfq_message_base + 27 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.participant[options_series_rfq_message_at] = (options_series_rfq_message_base + 27 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
   :: else -> break
   od;
-  options_series_rfq_message_record.rfq_status = (options_series_rfq_message_base + 35 + 1) % 256;
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 8 -> options_series_rfq_message_record.auction_id[options_series_rfq_message_at] = (options_series_rfq_message_base + 31 + options_series_rfq_message_at + 1) % 256; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
+  options_series_rfq_message_record.rfq_status = (options_series_rfq_message_base + 39 + 1) % 256;
   skip
 }
 
-/* Options Series Rfq Message to the wire, 36 bytes from where the cursor stands */
+/* Options Series Rfq Message to the wire, 40 bytes from where the cursor stands */
 inline encode_options_series_rfq_message(options_series_rfq_message_record) {
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 4 -> wire[at] = options_series_rfq_message_record.source_time[options_series_rfq_message_at]; at = at + 1; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
   options_series_rfq_message_at = 0;
   do
   :: options_series_rfq_message_at < 4 -> wire[at] = options_series_rfq_message_record.source_time_ns[options_series_rfq_message_at]; at = at + 1; options_series_rfq_message_at = options_series_rfq_message_at + 1
@@ -4008,8 +4218,13 @@ inline encode_options_series_rfq_message(options_series_rfq_message_record) {
   skip
 }
 
-/* Options Series Rfq Message off the wire, 36 bytes from where the cursor stands */
+/* Options Series Rfq Message off the wire, 40 bytes from where the cursor stands */
 inline decode_options_series_rfq_message(options_series_rfq_message_record) {
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time[options_series_rfq_message_at] = wire[at]; at = at + 1; options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
   options_series_rfq_message_at = 0;
   do
   :: options_series_rfq_message_at < 4 -> options_series_rfq_message_record.source_time_ns[options_series_rfq_message_at] = wire[at]; at = at + 1; options_series_rfq_message_at = options_series_rfq_message_at + 1
@@ -4054,6 +4269,11 @@ inline decode_options_series_rfq_message(options_series_rfq_message_record) {
 
 /* what was read of Options Series Rfq Message is what was written, byte for byte */
 inline equal_options_series_rfq_message(options_series_rfq_message_read, options_series_rfq_message_written) {
+  options_series_rfq_message_at = 0;
+  do
+  :: options_series_rfq_message_at < 4 -> assert(options_series_rfq_message_read.source_time[options_series_rfq_message_at] == options_series_rfq_message_written.source_time[options_series_rfq_message_at]); options_series_rfq_message_at = options_series_rfq_message_at + 1
+  :: else -> break
+  od;
   options_series_rfq_message_at = 0;
   do
   :: options_series_rfq_message_at < 4 -> assert(options_series_rfq_message_read.source_time_ns[options_series_rfq_message_at] == options_series_rfq_message_written.source_time_ns[options_series_rfq_message_at]); options_series_rfq_message_at = options_series_rfq_message_at + 1
@@ -4661,10 +4881,11 @@ inline equal_options_trade_cancel_message(options_trade_cancel_message_read, opt
   skip
 }
 
-/* ---- Options Outright Series Summary Message: 28 bytes ----------------------- */
+/* ---- Options Outright Series Summary Message: 32 bytes ----------------------- */
 
 /* The outright series summary message is published every 60 seconds, on a separate multicast channel from the main feed. */
 typedef OptionsOutrightSeriesSummaryMessage {
+  byte source_time[4];
   byte source_time_ns[4];
   byte series_index[4];
   byte high_price[4];
@@ -4678,6 +4899,11 @@ int options_outright_series_summary_message_at;
 
 /* every byte of Options Outright Series Summary Message set to one value */
 inline fill_options_outright_series_summary_message(options_outright_series_summary_message_record, options_outright_series_summary_message_value) {
+  options_outright_series_summary_message_at = 0;
+  do
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time[options_outright_series_summary_message_at] = options_outright_series_summary_message_value; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: else -> break
+  od;
   options_outright_series_summary_message_at = 0;
   do
   :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time_ns[options_outright_series_summary_message_at] = options_outright_series_summary_message_value; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
@@ -4720,44 +4946,54 @@ inline fill_options_outright_series_summary_message(options_outright_series_summ
 inline ramp_options_outright_series_summary_message(options_outright_series_summary_message_record, options_outright_series_summary_message_base) {
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time_ns[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 0 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 0 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.series_index[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 4 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time_ns[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 4 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.high_price[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 8 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.series_index[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 8 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.low_price[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 12 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.high_price[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 12 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.open[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 16 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.low_price[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 16 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.close[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 20 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.open[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 20 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   options_outright_series_summary_message_at = 0;
   do
-  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.total_volume[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 24 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.close[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 24 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: else -> break
+  od;
+  options_outright_series_summary_message_at = 0;
+  do
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.total_volume[options_outright_series_summary_message_at] = (options_outright_series_summary_message_base + 28 + options_outright_series_summary_message_at + 1) % 256; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Options Outright Series Summary Message to the wire, 28 bytes from where the cursor stands */
+/* Options Outright Series Summary Message to the wire, 32 bytes from where the cursor stands */
 inline encode_options_outright_series_summary_message(options_outright_series_summary_message_record) {
+  options_outright_series_summary_message_at = 0;
+  do
+  :: options_outright_series_summary_message_at < 4 -> wire[at] = options_outright_series_summary_message_record.source_time[options_outright_series_summary_message_at]; at = at + 1; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: else -> break
+  od;
   options_outright_series_summary_message_at = 0;
   do
   :: options_outright_series_summary_message_at < 4 -> wire[at] = options_outright_series_summary_message_record.source_time_ns[options_outright_series_summary_message_at]; at = at + 1; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
@@ -4796,8 +5032,13 @@ inline encode_options_outright_series_summary_message(options_outright_series_su
   skip
 }
 
-/* Options Outright Series Summary Message off the wire, 28 bytes from where the cursor stands */
+/* Options Outright Series Summary Message off the wire, 32 bytes from where the cursor stands */
 inline decode_options_outright_series_summary_message(options_outright_series_summary_message_record) {
+  options_outright_series_summary_message_at = 0;
+  do
+  :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time[options_outright_series_summary_message_at] = wire[at]; at = at + 1; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: else -> break
+  od;
   options_outright_series_summary_message_at = 0;
   do
   :: options_outright_series_summary_message_at < 4 -> options_outright_series_summary_message_record.source_time_ns[options_outright_series_summary_message_at] = wire[at]; at = at + 1; options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
@@ -4838,6 +5079,11 @@ inline decode_options_outright_series_summary_message(options_outright_series_su
 
 /* what was read of Options Outright Series Summary Message is what was written, byte for byte */
 inline equal_options_outright_series_summary_message(options_outright_series_summary_message_read, options_outright_series_summary_message_written) {
+  options_outright_series_summary_message_at = 0;
+  do
+  :: options_outright_series_summary_message_at < 4 -> assert(options_outright_series_summary_message_read.source_time[options_outright_series_summary_message_at] == options_outright_series_summary_message_written.source_time[options_outright_series_summary_message_at]); options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
+  :: else -> break
+  od;
   options_outright_series_summary_message_at = 0;
   do
   :: options_outright_series_summary_message_at < 4 -> assert(options_outright_series_summary_message_read.source_time_ns[options_outright_series_summary_message_at] == options_outright_series_summary_message_written.source_time_ns[options_outright_series_summary_message_at]); options_outright_series_summary_message_at = options_outright_series_summary_message_at + 1
@@ -5490,10 +5736,10 @@ proctype check_options_order_execution_message() {
   atomic {
     at = 0;
     encode_options_order_execution_message(options_order_execution_message_sent);
-    assert(at == 17);
+    assert(at == 38);
     at = 0;
     decode_options_order_execution_message(options_order_execution_message_got);
-    assert(at == 17);
+    assert(at == 38);
     equal_options_order_execution_message(options_order_execution_message_got, options_order_execution_message_sent)
   }
 }
@@ -5552,10 +5798,10 @@ proctype check_options_imbalance_message() {
   atomic {
     at = 0;
     encode_options_imbalance_message(options_imbalance_message_sent);
-    assert(at == 57);
+    assert(at == 61);
     at = 0;
     decode_options_imbalance_message(options_imbalance_message_got);
-    assert(at == 57);
+    assert(at == 61);
     equal_options_imbalance_message(options_imbalance_message_got, options_imbalance_message_sent)
   }
 }
@@ -5583,10 +5829,10 @@ proctype check_options_add_order_refresh_message() {
   atomic {
     at = 0;
     encode_options_add_order_refresh_message(options_add_order_refresh_message_sent);
-    assert(at == 36);
+    assert(at == 40);
     at = 0;
     decode_options_add_order_refresh_message(options_add_order_refresh_message_got);
-    assert(at == 36);
+    assert(at == 40);
     equal_options_add_order_refresh_message(options_add_order_refresh_message_got, options_add_order_refresh_message_sent)
   }
 }
@@ -5614,10 +5860,10 @@ proctype check_options_series_rfq_message() {
   atomic {
     at = 0;
     encode_options_series_rfq_message(options_series_rfq_message_sent);
-    assert(at == 36);
+    assert(at == 40);
     at = 0;
     decode_options_series_rfq_message(options_series_rfq_message_got);
-    assert(at == 36);
+    assert(at == 40);
     equal_options_series_rfq_message(options_series_rfq_message_got, options_series_rfq_message_sent)
   }
 }
@@ -5738,10 +5984,10 @@ proctype check_options_outright_series_summary_message() {
   atomic {
     at = 0;
     encode_options_outright_series_summary_message(options_outright_series_summary_message_sent);
-    assert(at == 28);
+    assert(at == 32);
     at = 0;
     decode_options_outright_series_summary_message(options_outright_series_summary_message_got);
-    assert(at == 28);
+    assert(at == 32);
     equal_options_outright_series_summary_message(options_outright_series_summary_message_got, options_outright_series_summary_message_sent)
   }
 }

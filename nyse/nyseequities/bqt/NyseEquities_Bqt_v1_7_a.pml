@@ -15,6 +15,7 @@
  *
  * What this definition does not state, and the model does:
  *   - a run filling what frames it
+ *   - a field read in bits
  *   - a field present only on a condition
  *
  * License: MIT No Attribution
@@ -1500,175 +1501,6 @@ inline equal_consolidated_symbol_clear_message(consolidated_symbol_clear_message
   consolidated_symbol_clear_message_at = 0;
   do
   :: consolidated_symbol_clear_message_at < 2 -> assert(consolidated_symbol_clear_message_read.market_id[consolidated_symbol_clear_message_at] == consolidated_symbol_clear_message_written.market_id[consolidated_symbol_clear_message_at]); consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* ---- Consolidated Trading Session Change Message: 19 bytes ------------------- */
-
-/* This message is sent on both the BBO feed and the Trades feed from the Arca market only. */
-typedef ConsolidatedTradingSessionChangeMessage {
-  byte source_time[4];
-  byte source_time_ns[4];
-  byte symbol_index[4];
-  byte symbol_seq_num[4];
-  byte trade_session;
-  byte market_id[2]
-};
-
-int consolidated_trading_session_change_message_at;
-
-/* every byte of Consolidated Trading Session Change Message set to one value */
-inline fill_consolidated_trading_session_change_message(consolidated_trading_session_change_message_record, consolidated_trading_session_change_message_value) {
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time[consolidated_trading_session_change_message_at] = consolidated_trading_session_change_message_value; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time_ns[consolidated_trading_session_change_message_at] = consolidated_trading_session_change_message_value; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_index[consolidated_trading_session_change_message_at] = consolidated_trading_session_change_message_value; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_seq_num[consolidated_trading_session_change_message_at] = consolidated_trading_session_change_message_value; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_record.trade_session = consolidated_trading_session_change_message_value;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 2 -> consolidated_trading_session_change_message_record.market_id[consolidated_trading_session_change_message_at] = consolidated_trading_session_change_message_value; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Consolidated Trading Session Change Message set to where it lies, so a field read out of place says so */
-inline ramp_consolidated_trading_session_change_message(consolidated_trading_session_change_message_record, consolidated_trading_session_change_message_base) {
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time[consolidated_trading_session_change_message_at] = (consolidated_trading_session_change_message_base + 0 + consolidated_trading_session_change_message_at + 1) % 256; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time_ns[consolidated_trading_session_change_message_at] = (consolidated_trading_session_change_message_base + 4 + consolidated_trading_session_change_message_at + 1) % 256; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_index[consolidated_trading_session_change_message_at] = (consolidated_trading_session_change_message_base + 8 + consolidated_trading_session_change_message_at + 1) % 256; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_seq_num[consolidated_trading_session_change_message_at] = (consolidated_trading_session_change_message_base + 12 + consolidated_trading_session_change_message_at + 1) % 256; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_record.trade_session = (consolidated_trading_session_change_message_base + 16 + 1) % 256;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 2 -> consolidated_trading_session_change_message_record.market_id[consolidated_trading_session_change_message_at] = (consolidated_trading_session_change_message_base + 17 + consolidated_trading_session_change_message_at + 1) % 256; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Consolidated Trading Session Change Message to the wire, 19 bytes from where the cursor stands */
-inline encode_consolidated_trading_session_change_message(consolidated_trading_session_change_message_record) {
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> wire[at] = consolidated_trading_session_change_message_record.source_time[consolidated_trading_session_change_message_at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> wire[at] = consolidated_trading_session_change_message_record.source_time_ns[consolidated_trading_session_change_message_at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> wire[at] = consolidated_trading_session_change_message_record.symbol_index[consolidated_trading_session_change_message_at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> wire[at] = consolidated_trading_session_change_message_record.symbol_seq_num[consolidated_trading_session_change_message_at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = consolidated_trading_session_change_message_record.trade_session; at = at + 1;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 2 -> wire[at] = consolidated_trading_session_change_message_record.market_id[consolidated_trading_session_change_message_at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Consolidated Trading Session Change Message off the wire, 19 bytes from where the cursor stands */
-inline decode_consolidated_trading_session_change_message(consolidated_trading_session_change_message_record) {
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time[consolidated_trading_session_change_message_at] = wire[at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.source_time_ns[consolidated_trading_session_change_message_at] = wire[at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_index[consolidated_trading_session_change_message_at] = wire[at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> consolidated_trading_session_change_message_record.symbol_seq_num[consolidated_trading_session_change_message_at] = wire[at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_record.trade_session = wire[at]; at = at + 1;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 2 -> consolidated_trading_session_change_message_record.market_id[consolidated_trading_session_change_message_at] = wire[at]; at = at + 1; consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Consolidated Trading Session Change Message is what was written, byte for byte */
-inline equal_consolidated_trading_session_change_message(consolidated_trading_session_change_message_read, consolidated_trading_session_change_message_written) {
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> assert(consolidated_trading_session_change_message_read.source_time[consolidated_trading_session_change_message_at] == consolidated_trading_session_change_message_written.source_time[consolidated_trading_session_change_message_at]); consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> assert(consolidated_trading_session_change_message_read.source_time_ns[consolidated_trading_session_change_message_at] == consolidated_trading_session_change_message_written.source_time_ns[consolidated_trading_session_change_message_at]); consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> assert(consolidated_trading_session_change_message_read.symbol_index[consolidated_trading_session_change_message_at] == consolidated_trading_session_change_message_written.symbol_index[consolidated_trading_session_change_message_at]); consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 4 -> assert(consolidated_trading_session_change_message_read.symbol_seq_num[consolidated_trading_session_change_message_at] == consolidated_trading_session_change_message_written.symbol_seq_num[consolidated_trading_session_change_message_at]); consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
-  :: else -> break
-  od;
-  assert(consolidated_trading_session_change_message_read.trade_session == consolidated_trading_session_change_message_written.trade_session);
-  consolidated_trading_session_change_message_at = 0;
-  do
-  :: consolidated_trading_session_change_message_at < 2 -> assert(consolidated_trading_session_change_message_read.market_id[consolidated_trading_session_change_message_at] == consolidated_trading_session_change_message_written.market_id[consolidated_trading_session_change_message_at]); consolidated_trading_session_change_message_at = consolidated_trading_session_change_message_at + 1
   :: else -> break
   od;
   skip
@@ -4036,37 +3868,6 @@ proctype check_consolidated_symbol_clear_message() {
   }
 }
 
-/* Consolidated Trading Session Change Message: encoded, read back, and compared */
-proctype check_consolidated_trading_session_change_message() {
-  ConsolidatedTradingSessionChangeMessage consolidated_trading_session_change_message_sent;
-  ConsolidatedTradingSessionChangeMessage consolidated_trading_session_change_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_consolidated_trading_session_change_message(consolidated_trading_session_change_message_sent, 0)
-  :: pattern == 1 -> fill_consolidated_trading_session_change_message(consolidated_trading_session_change_message_sent, 32)
-  :: pattern == 2 -> fill_consolidated_trading_session_change_message(consolidated_trading_session_change_message_sent, 255)
-  :: else -> ramp_consolidated_trading_session_change_message(consolidated_trading_session_change_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_consolidated_trading_session_change_message(consolidated_trading_session_change_message_sent);
-    assert(at == 19);
-    at = 0;
-    decode_consolidated_trading_session_change_message(consolidated_trading_session_change_message_got);
-    assert(at == 19);
-    equal_consolidated_trading_session_change_message(consolidated_trading_session_change_message_got, consolidated_trading_session_change_message_sent)
-  }
-}
-
 /* Consolidated Security Status Message: encoded, read back, and compared */
 proctype check_consolidated_security_status_message() {
   ConsolidatedSecurityStatusMessage consolidated_security_status_message_sent;
@@ -4330,7 +4131,6 @@ init {
   :: run check_refresh_request_message()
   :: run check_message_unavailable_message()
   :: run check_consolidated_symbol_clear_message()
-  :: run check_consolidated_trading_session_change_message()
   :: run check_consolidated_security_status_message()
   :: run check_bqt_message()
   :: run check_consolidated_single_sided_quote_message()

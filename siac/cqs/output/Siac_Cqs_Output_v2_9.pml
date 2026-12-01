@@ -25,7 +25,7 @@
 /* ---- The wire ---------------------------------------------------------------- */
 
 /* the widest record this protocol states, which is the most a check writes at once */
-#define WIRE 63
+#define WIRE 124
 
 /* the bytes a record is written to and read back from */
 byte wire[WIRE];
@@ -1226,7 +1226,7 @@ inline equal_market_wide_circuit_breaker_status_message(market_wide_circuit_brea
   skip
 }
 
-/* ---- Auction Status Message: 63 bytes ---------------------------------------- */
+/* ---- Auction Status Message: 124 bytes --------------------------------------- */
 
 /* The Auction Status message is used when a Participant in a Cta eligible security */
 typedef AuctionStatusMessage {
@@ -1244,7 +1244,7 @@ typedef AuctionStatusMessage {
   byte short_sale_restriction_indicator;
   byte primary_listing_market_participant_id;
   byte financial_status_indicator;
-  byte future
+  byte reserved_62[62]
 };
 
 int auction_status_message_at;
@@ -1289,7 +1289,11 @@ inline fill_auction_status_message(auction_status_message_record, auction_status
   auction_status_message_record.short_sale_restriction_indicator = auction_status_message_value;
   auction_status_message_record.primary_listing_market_participant_id = auction_status_message_value;
   auction_status_message_record.financial_status_indicator = auction_status_message_value;
-  auction_status_message_record.future = auction_status_message_value;
+  auction_status_message_at = 0;
+  do
+  :: auction_status_message_at < 62 -> auction_status_message_record.reserved_62[auction_status_message_at] = auction_status_message_value; auction_status_message_at = auction_status_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -1333,11 +1337,15 @@ inline ramp_auction_status_message(auction_status_message_record, auction_status
   auction_status_message_record.short_sale_restriction_indicator = (auction_status_message_base + 59 + 1) % 256;
   auction_status_message_record.primary_listing_market_participant_id = (auction_status_message_base + 60 + 1) % 256;
   auction_status_message_record.financial_status_indicator = (auction_status_message_base + 61 + 1) % 256;
-  auction_status_message_record.future = (auction_status_message_base + 62 + 1) % 256;
+  auction_status_message_at = 0;
+  do
+  :: auction_status_message_at < 62 -> auction_status_message_record.reserved_62[auction_status_message_at] = (auction_status_message_base + 62 + auction_status_message_at + 1) % 256; auction_status_message_at = auction_status_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
-/* Auction Status Message to the wire, 63 bytes from where the cursor stands */
+/* Auction Status Message to the wire, 124 bytes from where the cursor stands */
 inline encode_auction_status_message(auction_status_message_record) {
   wire[at] = auction_status_message_record.participant_id; at = at + 1;
   encode_participant_timestamp(auction_status_message_record.participant_timestamp);
@@ -1377,11 +1385,15 @@ inline encode_auction_status_message(auction_status_message_record) {
   wire[at] = auction_status_message_record.short_sale_restriction_indicator; at = at + 1;
   wire[at] = auction_status_message_record.primary_listing_market_participant_id; at = at + 1;
   wire[at] = auction_status_message_record.financial_status_indicator; at = at + 1;
-  wire[at] = auction_status_message_record.future; at = at + 1;
+  auction_status_message_at = 0;
+  do
+  :: auction_status_message_at < 62 -> wire[at] = auction_status_message_record.reserved_62[auction_status_message_at]; at = at + 1; auction_status_message_at = auction_status_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
-/* Auction Status Message off the wire, 63 bytes from where the cursor stands */
+/* Auction Status Message off the wire, 124 bytes from where the cursor stands */
 inline decode_auction_status_message(auction_status_message_record) {
   auction_status_message_record.participant_id = wire[at]; at = at + 1;
   decode_participant_timestamp(auction_status_message_record.participant_timestamp);
@@ -1421,7 +1433,11 @@ inline decode_auction_status_message(auction_status_message_record) {
   auction_status_message_record.short_sale_restriction_indicator = wire[at]; at = at + 1;
   auction_status_message_record.primary_listing_market_participant_id = wire[at]; at = at + 1;
   auction_status_message_record.financial_status_indicator = wire[at]; at = at + 1;
-  auction_status_message_record.future = wire[at]; at = at + 1;
+  auction_status_message_at = 0;
+  do
+  :: auction_status_message_at < 62 -> auction_status_message_record.reserved_62[auction_status_message_at] = wire[at]; at = at + 1; auction_status_message_at = auction_status_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -1465,7 +1481,11 @@ inline equal_auction_status_message(auction_status_message_read, auction_status_
   assert(auction_status_message_read.short_sale_restriction_indicator == auction_status_message_written.short_sale_restriction_indicator);
   assert(auction_status_message_read.primary_listing_market_participant_id == auction_status_message_written.primary_listing_market_participant_id);
   assert(auction_status_message_read.financial_status_indicator == auction_status_message_written.financial_status_indicator);
-  assert(auction_status_message_read.future == auction_status_message_written.future);
+  auction_status_message_at = 0;
+  do
+  :: auction_status_message_at < 62 -> assert(auction_status_message_read.reserved_62[auction_status_message_at] == auction_status_message_written.reserved_62[auction_status_message_at]); auction_status_message_at = auction_status_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -1920,10 +1940,10 @@ proctype check_auction_status_message() {
   atomic {
     at = 0;
     encode_auction_status_message(auction_status_message_sent);
-    assert(at == 63);
+    assert(at == 124);
     at = 0;
     decode_auction_status_message(auction_status_message_got);
-    assert(at == 63);
+    assert(at == 124);
     equal_auction_status_message(auction_status_message_got, auction_status_message_sent)
   }
 }

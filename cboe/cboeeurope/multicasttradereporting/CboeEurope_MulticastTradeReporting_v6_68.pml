@@ -1025,7 +1025,7 @@ inline equal_order_executed_at_price_size_message(order_executed_at_price_size_m
 typedef ReduceSizeLongMessage {
   byte time_offset[4];
   byte order_id[8];
-  byte canceled_shares_long[4]
+  byte cancelled_shares_long[4]
 };
 
 int reduce_size_long_message_at;
@@ -1044,7 +1044,7 @@ inline fill_reduce_size_long_message(reduce_size_long_message_record, reduce_siz
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_shares_long[reduce_size_long_message_at] = reduce_size_long_message_value; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_shares_long[reduce_size_long_message_at] = reduce_size_long_message_value; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1064,7 +1064,7 @@ inline ramp_reduce_size_long_message(reduce_size_long_message_record, reduce_siz
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_shares_long[reduce_size_long_message_at] = (reduce_size_long_message_base + 12 + reduce_size_long_message_at + 1) % 256; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_shares_long[reduce_size_long_message_at] = (reduce_size_long_message_base + 12 + reduce_size_long_message_at + 1) % 256; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1084,7 +1084,7 @@ inline encode_reduce_size_long_message(reduce_size_long_message_record) {
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> wire[at] = reduce_size_long_message_record.canceled_shares_long[reduce_size_long_message_at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> wire[at] = reduce_size_long_message_record.cancelled_shares_long[reduce_size_long_message_at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1104,7 +1104,7 @@ inline decode_reduce_size_long_message(reduce_size_long_message_record) {
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_shares_long[reduce_size_long_message_at] = wire[at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_shares_long[reduce_size_long_message_at] = wire[at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1124,7 +1124,7 @@ inline equal_reduce_size_long_message(reduce_size_long_message_read, reduce_size
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> assert(reduce_size_long_message_read.canceled_shares_long[reduce_size_long_message_at] == reduce_size_long_message_written.canceled_shares_long[reduce_size_long_message_at]); reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> assert(reduce_size_long_message_read.cancelled_shares_long[reduce_size_long_message_at] == reduce_size_long_message_written.cancelled_shares_long[reduce_size_long_message_at]); reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1136,7 +1136,7 @@ inline equal_reduce_size_long_message(reduce_size_long_message_read, reduce_size
 typedef ReduceSizeShortMessage {
   byte time_offset[4];
   byte order_id[8];
-  byte canceled_shares_short[2]
+  byte cancelled_shares_short[2]
 };
 
 int reduce_size_short_message_at;
@@ -1155,7 +1155,7 @@ inline fill_reduce_size_short_message(reduce_size_short_message_record, reduce_s
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_shares_short[reduce_size_short_message_at] = reduce_size_short_message_value; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_shares_short[reduce_size_short_message_at] = reduce_size_short_message_value; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1175,7 +1175,7 @@ inline ramp_reduce_size_short_message(reduce_size_short_message_record, reduce_s
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_shares_short[reduce_size_short_message_at] = (reduce_size_short_message_base + 12 + reduce_size_short_message_at + 1) % 256; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_shares_short[reduce_size_short_message_at] = (reduce_size_short_message_base + 12 + reduce_size_short_message_at + 1) % 256; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1195,7 +1195,7 @@ inline encode_reduce_size_short_message(reduce_size_short_message_record) {
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> wire[at] = reduce_size_short_message_record.canceled_shares_short[reduce_size_short_message_at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> wire[at] = reduce_size_short_message_record.cancelled_shares_short[reduce_size_short_message_at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1215,7 +1215,7 @@ inline decode_reduce_size_short_message(reduce_size_short_message_record) {
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_shares_short[reduce_size_short_message_at] = wire[at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_shares_short[reduce_size_short_message_at] = wire[at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1235,7 +1235,7 @@ inline equal_reduce_size_short_message(reduce_size_short_message_read, reduce_si
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> assert(reduce_size_short_message_read.canceled_shares_short[reduce_size_short_message_at] == reduce_size_short_message_written.canceled_shares_short[reduce_size_short_message_at]); reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> assert(reduce_size_short_message_read.cancelled_shares_short[reduce_size_short_message_at] == reduce_size_short_message_written.cancelled_shares_short[reduce_size_short_message_at]); reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1517,7 +1517,7 @@ inline equal_modify_order_short_message(modify_order_short_message_read, modify_
 
 /* ---- Delete Order Message: 12 bytes ------------------------------------------ */
 
-/* The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message. */
+/* The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message. */
 typedef DeleteOrderMessage {
   byte time_offset[4];
   byte order_id[8]
@@ -2681,6 +2681,91 @@ inline equal_trade_unknown_symbol_message(trade_unknown_symbol_message_read, tra
   od;
   assert(trade_unknown_symbol_message_read.cboe_trade_flags == trade_unknown_symbol_message_written.cboe_trade_flags);
   equal_extended_trade_flags(trade_unknown_symbol_message_read.extended_trade_flags, trade_unknown_symbol_message_written.extended_trade_flags);
+  skip
+}
+
+/* ---- Trade Break Message: 12 bytes ------------------------------------------- */
+
+/* Trade Break. Laid out by the Trade Break message example (Appendix): 14 bytes, Time Offset then Execution Id */
+typedef TradeBreakMessage {
+  byte time_offset[4];
+  byte execution_id[8]
+};
+
+int trade_break_message_at;
+
+/* every byte of Trade Break Message set to one value */
+inline fill_trade_break_message(trade_break_message_record, trade_break_message_value) {
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 4 -> trade_break_message_record.time_offset[trade_break_message_at] = trade_break_message_value; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 8 -> trade_break_message_record.execution_id[trade_break_message_at] = trade_break_message_value; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Trade Break Message set to where it lies, so a field read out of place says so */
+inline ramp_trade_break_message(trade_break_message_record, trade_break_message_base) {
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 4 -> trade_break_message_record.time_offset[trade_break_message_at] = (trade_break_message_base + 0 + trade_break_message_at + 1) % 256; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 8 -> trade_break_message_record.execution_id[trade_break_message_at] = (trade_break_message_base + 4 + trade_break_message_at + 1) % 256; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Trade Break Message to the wire, 12 bytes from where the cursor stands */
+inline encode_trade_break_message(trade_break_message_record) {
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 4 -> wire[at] = trade_break_message_record.time_offset[trade_break_message_at]; at = at + 1; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 8 -> wire[at] = trade_break_message_record.execution_id[trade_break_message_at]; at = at + 1; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Trade Break Message off the wire, 12 bytes from where the cursor stands */
+inline decode_trade_break_message(trade_break_message_record) {
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 4 -> trade_break_message_record.time_offset[trade_break_message_at] = wire[at]; at = at + 1; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 8 -> trade_break_message_record.execution_id[trade_break_message_at] = wire[at]; at = at + 1; trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Trade Break Message is what was written, byte for byte */
+inline equal_trade_break_message(trade_break_message_read, trade_break_message_written) {
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 4 -> assert(trade_break_message_read.time_offset[trade_break_message_at] == trade_break_message_written.time_offset[trade_break_message_at]); trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
+  trade_break_message_at = 0;
+  do
+  :: trade_break_message_at < 8 -> assert(trade_break_message_read.execution_id[trade_break_message_at] == trade_break_message_written.execution_id[trade_break_message_at]); trade_break_message_at = trade_break_message_at + 1
+  :: else -> break
+  od;
   skip
 }
 
@@ -4275,6 +4360,37 @@ proctype check_trade_unknown_symbol_message() {
   }
 }
 
+/* Trade Break Message: encoded, read back, and compared */
+proctype check_trade_break_message() {
+  TradeBreakMessage trade_break_message_sent;
+  TradeBreakMessage trade_break_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_trade_break_message(trade_break_message_sent, 0)
+  :: pattern == 1 -> fill_trade_break_message(trade_break_message_sent, 32)
+  :: pattern == 2 -> fill_trade_break_message(trade_break_message_sent, 255)
+  :: else -> ramp_trade_break_message(trade_break_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_trade_break_message(trade_break_message_sent);
+    assert(at == 12);
+    at = 0;
+    decode_trade_break_message(trade_break_message_got);
+    assert(at == 12);
+    equal_trade_break_message(trade_break_message_got, trade_break_message_sent)
+  }
+}
+
 /* End Of Session: encoded, read back, and compared */
 proctype check_end_of_session() {
   EndOfSession end_of_session_sent;
@@ -4577,6 +4693,7 @@ init {
   :: run check_extended_trade_flags()
   :: run check_trade_extended_message()
   :: run check_trade_unknown_symbol_message()
+  :: run check_trade_break_message()
   :: run check_end_of_session()
   :: run check_transaction_begin_message()
   :: run check_transaction_end_message()

@@ -1631,7 +1631,7 @@ typedef TradeSummaryMessage {
   byte total_executed_quantity[8];
   byte total_hidden_executed_quantity[8];
   byte deleted_order_quantity[8];
-  byte side;
+  byte trade_summary_side;
   byte best_bid_size[8];
   byte best_bid_price[8];
   byte best_offer_size[8];
@@ -1682,7 +1682,7 @@ inline fill_trade_summary_message(trade_summary_message_record, trade_summary_me
   :: trade_summary_message_at < 8 -> trade_summary_message_record.deleted_order_quantity[trade_summary_message_at] = trade_summary_message_value; trade_summary_message_at = trade_summary_message_at + 1
   :: else -> break
   od;
-  trade_summary_message_record.side = trade_summary_message_value;
+  trade_summary_message_record.trade_summary_side = trade_summary_message_value;
   trade_summary_message_at = 0;
   do
   :: trade_summary_message_at < 8 -> trade_summary_message_record.best_bid_size[trade_summary_message_at] = trade_summary_message_value; trade_summary_message_at = trade_summary_message_at + 1
@@ -1748,7 +1748,7 @@ inline ramp_trade_summary_message(trade_summary_message_record, trade_summary_me
   :: trade_summary_message_at < 8 -> trade_summary_message_record.deleted_order_quantity[trade_summary_message_at] = (trade_summary_message_base + 50 + trade_summary_message_at + 1) % 256; trade_summary_message_at = trade_summary_message_at + 1
   :: else -> break
   od;
-  trade_summary_message_record.side = (trade_summary_message_base + 58 + 1) % 256;
+  trade_summary_message_record.trade_summary_side = (trade_summary_message_base + 58 + 1) % 256;
   trade_summary_message_at = 0;
   do
   :: trade_summary_message_at < 8 -> trade_summary_message_record.best_bid_size[trade_summary_message_at] = (trade_summary_message_base + 59 + trade_summary_message_at + 1) % 256; trade_summary_message_at = trade_summary_message_at + 1
@@ -1814,7 +1814,7 @@ inline encode_trade_summary_message(trade_summary_message_record) {
   :: trade_summary_message_at < 8 -> wire[at] = trade_summary_message_record.deleted_order_quantity[trade_summary_message_at]; at = at + 1; trade_summary_message_at = trade_summary_message_at + 1
   :: else -> break
   od;
-  wire[at] = trade_summary_message_record.side; at = at + 1;
+  wire[at] = trade_summary_message_record.trade_summary_side; at = at + 1;
   trade_summary_message_at = 0;
   do
   :: trade_summary_message_at < 8 -> wire[at] = trade_summary_message_record.best_bid_size[trade_summary_message_at]; at = at + 1; trade_summary_message_at = trade_summary_message_at + 1
@@ -1880,7 +1880,7 @@ inline decode_trade_summary_message(trade_summary_message_record) {
   :: trade_summary_message_at < 8 -> trade_summary_message_record.deleted_order_quantity[trade_summary_message_at] = wire[at]; at = at + 1; trade_summary_message_at = trade_summary_message_at + 1
   :: else -> break
   od;
-  trade_summary_message_record.side = wire[at]; at = at + 1;
+  trade_summary_message_record.trade_summary_side = wire[at]; at = at + 1;
   trade_summary_message_at = 0;
   do
   :: trade_summary_message_at < 8 -> trade_summary_message_record.best_bid_size[trade_summary_message_at] = wire[at]; at = at + 1; trade_summary_message_at = trade_summary_message_at + 1
@@ -1946,7 +1946,7 @@ inline equal_trade_summary_message(trade_summary_message_read, trade_summary_mes
   :: trade_summary_message_at < 8 -> assert(trade_summary_message_read.deleted_order_quantity[trade_summary_message_at] == trade_summary_message_written.deleted_order_quantity[trade_summary_message_at]); trade_summary_message_at = trade_summary_message_at + 1
   :: else -> break
   od;
-  assert(trade_summary_message_read.side == trade_summary_message_written.side);
+  assert(trade_summary_message_read.trade_summary_side == trade_summary_message_written.trade_summary_side);
   trade_summary_message_at = 0;
   do
   :: trade_summary_message_at < 8 -> assert(trade_summary_message_read.best_bid_size[trade_summary_message_at] == trade_summary_message_written.best_bid_size[trade_summary_message_at]); trade_summary_message_at = trade_summary_message_at + 1

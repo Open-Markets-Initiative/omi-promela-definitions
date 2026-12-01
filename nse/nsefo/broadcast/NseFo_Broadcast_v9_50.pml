@@ -19,7 +19,6 @@
  *   - a field read in bits
  *   - a Composite rule
  *   - a run of a stated number of entries
- *   - the dispatch that chooses a message by its type
  *
  * License: MIT No Attribution
  */
@@ -1361,6 +1360,884 @@ inline equal_turnover_limit_exceeded_body(turnover_limit_exceeded_body_read, tur
   skip
 }
 
+/* ---- Turnover Exceeded Message: 58 bytes ------------------------------------- */
+
+/* Broadcast when a broker's turnover limit is exceeded or the broker is reactivated */
+typedef TurnoverExceededMessage {
+  TurnoverLimitExceededBody turnover_limit_ex_0c1v5p
+};
+
+/* every byte of Turnover Exceeded Message set to one value */
+inline fill_turnover_exceeded_message(turnover_exceeded_message_record, turnover_exceeded_message_value) {
+  fill_turnover_limit_exceeded_body(turnover_exceeded_message_record.turnover_limit_ex_0c1v5p, turnover_exceeded_message_value);
+  skip
+}
+
+/* each byte of Turnover Exceeded Message set to where it lies, so a field read out of place says so */
+inline ramp_turnover_exceeded_message(turnover_exceeded_message_record, turnover_exceeded_message_base) {
+  ramp_turnover_limit_exceeded_body(turnover_exceeded_message_record.turnover_limit_ex_0c1v5p, turnover_exceeded_message_base + 0);
+  skip
+}
+
+/* Turnover Exceeded Message to the wire, 58 bytes from where the cursor stands */
+inline encode_turnover_exceeded_message(turnover_exceeded_message_record) {
+  encode_turnover_limit_exceeded_body(turnover_exceeded_message_record.turnover_limit_ex_0c1v5p);
+  skip
+}
+
+/* Turnover Exceeded Message off the wire, 58 bytes from where the cursor stands */
+inline decode_turnover_exceeded_message(turnover_exceeded_message_record) {
+  decode_turnover_limit_exceeded_body(turnover_exceeded_message_record.turnover_limit_ex_0c1v5p);
+  skip
+}
+
+/* what was read of Turnover Exceeded Message is what was written, byte for byte */
+inline equal_turnover_exceeded_message(turnover_exceeded_message_read, turnover_exceeded_message_written) {
+  equal_turnover_limit_exceeded_body(turnover_exceeded_message_read.turnover_limit_ex_0c1v5p, turnover_exceeded_message_written.turnover_limit_ex_0c1v5p);
+  skip
+}
+
+/* ---- Sec Info 1: 30 bytes ---------------------------------------------------- */
+
+/* SecInfo1 */
+typedef SecInfo1 {
+  byte instrument_name[6];
+  byte symbol[10];
+  byte series[2];
+  byte expiry_date[4];
+  byte strike_price[4];
+  byte option_type[2];
+  byte ca_level[2]
+};
+
+int sec_info1_at;
+
+/* every byte of Sec Info 1 set to one value */
+inline fill_sec_info1(sec_info1_record, sec_info1_value) {
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 6 -> sec_info1_record.instrument_name[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 10 -> sec_info1_record.symbol[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.series[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.expiry_date[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.strike_price[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.option_type[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.ca_level[sec_info1_at] = sec_info1_value; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Sec Info 1 set to where it lies, so a field read out of place says so */
+inline ramp_sec_info1(sec_info1_record, sec_info1_base) {
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 6 -> sec_info1_record.instrument_name[sec_info1_at] = (sec_info1_base + 0 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 10 -> sec_info1_record.symbol[sec_info1_at] = (sec_info1_base + 6 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.series[sec_info1_at] = (sec_info1_base + 16 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.expiry_date[sec_info1_at] = (sec_info1_base + 18 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.strike_price[sec_info1_at] = (sec_info1_base + 22 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.option_type[sec_info1_at] = (sec_info1_base + 26 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.ca_level[sec_info1_at] = (sec_info1_base + 28 + sec_info1_at + 1) % 256; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info 1 to the wire, 30 bytes from where the cursor stands */
+inline encode_sec_info1(sec_info1_record) {
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 6 -> wire[at] = sec_info1_record.instrument_name[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 10 -> wire[at] = sec_info1_record.symbol[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> wire[at] = sec_info1_record.series[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> wire[at] = sec_info1_record.expiry_date[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> wire[at] = sec_info1_record.strike_price[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> wire[at] = sec_info1_record.option_type[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> wire[at] = sec_info1_record.ca_level[sec_info1_at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info 1 off the wire, 30 bytes from where the cursor stands */
+inline decode_sec_info1(sec_info1_record) {
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 6 -> sec_info1_record.instrument_name[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 10 -> sec_info1_record.symbol[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.series[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.expiry_date[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> sec_info1_record.strike_price[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.option_type[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> sec_info1_record.ca_level[sec_info1_at] = wire[at]; at = at + 1; sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Sec Info 1 is what was written, byte for byte */
+inline equal_sec_info1(sec_info1_read, sec_info1_written) {
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 6 -> assert(sec_info1_read.instrument_name[sec_info1_at] == sec_info1_written.instrument_name[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 10 -> assert(sec_info1_read.symbol[sec_info1_at] == sec_info1_written.symbol[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> assert(sec_info1_read.series[sec_info1_at] == sec_info1_written.series[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> assert(sec_info1_read.expiry_date[sec_info1_at] == sec_info1_written.expiry_date[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 4 -> assert(sec_info1_read.strike_price[sec_info1_at] == sec_info1_written.strike_price[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> assert(sec_info1_read.option_type[sec_info1_at] == sec_info1_written.option_type[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  sec_info1_at = 0;
+  do
+  :: sec_info1_at < 2 -> assert(sec_info1_read.ca_level[sec_info1_at] == sec_info1_written.ca_level[sec_info1_at]); sec_info1_at = sec_info1_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Sec Info 2: 30 bytes ---------------------------------------------------- */
+
+/* SecInfo2 */
+typedef SecInfo2 {
+  byte instrument_name[6];
+  byte symbol[10];
+  byte series[2];
+  byte expiry_date[4];
+  byte strike_price[4];
+  byte option_type[2];
+  byte ca_level[2]
+};
+
+int sec_info2_at;
+
+/* every byte of Sec Info 2 set to one value */
+inline fill_sec_info2(sec_info2_record, sec_info2_value) {
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 6 -> sec_info2_record.instrument_name[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 10 -> sec_info2_record.symbol[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.series[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.expiry_date[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.strike_price[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.option_type[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.ca_level[sec_info2_at] = sec_info2_value; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Sec Info 2 set to where it lies, so a field read out of place says so */
+inline ramp_sec_info2(sec_info2_record, sec_info2_base) {
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 6 -> sec_info2_record.instrument_name[sec_info2_at] = (sec_info2_base + 0 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 10 -> sec_info2_record.symbol[sec_info2_at] = (sec_info2_base + 6 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.series[sec_info2_at] = (sec_info2_base + 16 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.expiry_date[sec_info2_at] = (sec_info2_base + 18 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.strike_price[sec_info2_at] = (sec_info2_base + 22 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.option_type[sec_info2_at] = (sec_info2_base + 26 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.ca_level[sec_info2_at] = (sec_info2_base + 28 + sec_info2_at + 1) % 256; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info 2 to the wire, 30 bytes from where the cursor stands */
+inline encode_sec_info2(sec_info2_record) {
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 6 -> wire[at] = sec_info2_record.instrument_name[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 10 -> wire[at] = sec_info2_record.symbol[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> wire[at] = sec_info2_record.series[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> wire[at] = sec_info2_record.expiry_date[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> wire[at] = sec_info2_record.strike_price[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> wire[at] = sec_info2_record.option_type[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> wire[at] = sec_info2_record.ca_level[sec_info2_at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info 2 off the wire, 30 bytes from where the cursor stands */
+inline decode_sec_info2(sec_info2_record) {
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 6 -> sec_info2_record.instrument_name[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 10 -> sec_info2_record.symbol[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.series[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.expiry_date[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> sec_info2_record.strike_price[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.option_type[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> sec_info2_record.ca_level[sec_info2_at] = wire[at]; at = at + 1; sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Sec Info 2 is what was written, byte for byte */
+inline equal_sec_info2(sec_info2_read, sec_info2_written) {
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 6 -> assert(sec_info2_read.instrument_name[sec_info2_at] == sec_info2_written.instrument_name[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 10 -> assert(sec_info2_read.symbol[sec_info2_at] == sec_info2_written.symbol[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> assert(sec_info2_read.series[sec_info2_at] == sec_info2_written.series[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> assert(sec_info2_read.expiry_date[sec_info2_at] == sec_info2_written.expiry_date[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 4 -> assert(sec_info2_read.strike_price[sec_info2_at] == sec_info2_written.strike_price[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> assert(sec_info2_read.option_type[sec_info2_at] == sec_info2_written.option_type[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  sec_info2_at = 0;
+  do
+  :: sec_info2_at < 2 -> assert(sec_info2_read.ca_level[sec_info2_at] == sec_info2_written.ca_level[sec_info2_at]); sec_info2_at = sec_info2_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- St Market Status: 8 bytes ----------------------------------------------- */
+
+/* ST_MARKET_STATUS */
+typedef StMarketStatus {
+  byte market_status_normal[2];
+  byte market_status_oddlot[2];
+  byte market_status_spot[2];
+  byte market_status_auction[2]
+};
+
+int st_market_status_at;
+
+/* every byte of St Market Status set to one value */
+inline fill_st_market_status(st_market_status_record, st_market_status_value) {
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_normal[st_market_status_at] = st_market_status_value; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_oddlot[st_market_status_at] = st_market_status_value; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_spot[st_market_status_at] = st_market_status_value; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_auction[st_market_status_at] = st_market_status_value; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of St Market Status set to where it lies, so a field read out of place says so */
+inline ramp_st_market_status(st_market_status_record, st_market_status_base) {
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_normal[st_market_status_at] = (st_market_status_base + 0 + st_market_status_at + 1) % 256; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_oddlot[st_market_status_at] = (st_market_status_base + 2 + st_market_status_at + 1) % 256; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_spot[st_market_status_at] = (st_market_status_base + 4 + st_market_status_at + 1) % 256; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_auction[st_market_status_at] = (st_market_status_base + 6 + st_market_status_at + 1) % 256; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Market Status to the wire, 8 bytes from where the cursor stands */
+inline encode_st_market_status(st_market_status_record) {
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> wire[at] = st_market_status_record.market_status_normal[st_market_status_at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> wire[at] = st_market_status_record.market_status_oddlot[st_market_status_at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> wire[at] = st_market_status_record.market_status_spot[st_market_status_at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> wire[at] = st_market_status_record.market_status_auction[st_market_status_at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Market Status off the wire, 8 bytes from where the cursor stands */
+inline decode_st_market_status(st_market_status_record) {
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_normal[st_market_status_at] = wire[at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_oddlot[st_market_status_at] = wire[at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_spot[st_market_status_at] = wire[at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> st_market_status_record.market_status_auction[st_market_status_at] = wire[at]; at = at + 1; st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of St Market Status is what was written, byte for byte */
+inline equal_st_market_status(st_market_status_read, st_market_status_written) {
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> assert(st_market_status_read.market_status_normal[st_market_status_at] == st_market_status_written.market_status_normal[st_market_status_at]); st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> assert(st_market_status_read.market_status_oddlot[st_market_status_at] == st_market_status_written.market_status_oddlot[st_market_status_at]); st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> assert(st_market_status_read.market_status_spot[st_market_status_at] == st_market_status_written.market_status_spot[st_market_status_at]); st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  st_market_status_at = 0;
+  do
+  :: st_market_status_at < 2 -> assert(st_market_status_read.market_status_auction[st_market_status_at] == st_market_status_written.market_status_auction[st_market_status_at]); st_market_status_at = st_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- St Ex Market Status: 8 bytes -------------------------------------------- */
+
+/* ST_EX_MARKET_STATUS */
+typedef StExMarketStatus {
+  byte ex_market_status_normal[2];
+  byte ex_market_status_oddlot[2];
+  byte ex_market_status_spot[2];
+  byte ex_market_status_auction[2]
+};
+
+int st_ex_market_status_at;
+
+/* every byte of St Ex Market Status set to one value */
+inline fill_st_ex_market_status(st_ex_market_status_record, st_ex_market_status_value) {
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_normal[st_ex_market_status_at] = st_ex_market_status_value; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_oddlot[st_ex_market_status_at] = st_ex_market_status_value; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_spot[st_ex_market_status_at] = st_ex_market_status_value; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_auction[st_ex_market_status_at] = st_ex_market_status_value; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of St Ex Market Status set to where it lies, so a field read out of place says so */
+inline ramp_st_ex_market_status(st_ex_market_status_record, st_ex_market_status_base) {
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_normal[st_ex_market_status_at] = (st_ex_market_status_base + 0 + st_ex_market_status_at + 1) % 256; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_oddlot[st_ex_market_status_at] = (st_ex_market_status_base + 2 + st_ex_market_status_at + 1) % 256; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_spot[st_ex_market_status_at] = (st_ex_market_status_base + 4 + st_ex_market_status_at + 1) % 256; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_auction[st_ex_market_status_at] = (st_ex_market_status_base + 6 + st_ex_market_status_at + 1) % 256; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Ex Market Status to the wire, 8 bytes from where the cursor stands */
+inline encode_st_ex_market_status(st_ex_market_status_record) {
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> wire[at] = st_ex_market_status_record.ex_market_status_normal[st_ex_market_status_at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> wire[at] = st_ex_market_status_record.ex_market_status_oddlot[st_ex_market_status_at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> wire[at] = st_ex_market_status_record.ex_market_status_spot[st_ex_market_status_at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> wire[at] = st_ex_market_status_record.ex_market_status_auction[st_ex_market_status_at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Ex Market Status off the wire, 8 bytes from where the cursor stands */
+inline decode_st_ex_market_status(st_ex_market_status_record) {
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_normal[st_ex_market_status_at] = wire[at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_oddlot[st_ex_market_status_at] = wire[at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_spot[st_ex_market_status_at] = wire[at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> st_ex_market_status_record.ex_market_status_auction[st_ex_market_status_at] = wire[at]; at = at + 1; st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of St Ex Market Status is what was written, byte for byte */
+inline equal_st_ex_market_status(st_ex_market_status_read, st_ex_market_status_written) {
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> assert(st_ex_market_status_read.ex_market_status_normal[st_ex_market_status_at] == st_ex_market_status_written.ex_market_status_normal[st_ex_market_status_at]); st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> assert(st_ex_market_status_read.ex_market_status_oddlot[st_ex_market_status_at] == st_ex_market_status_written.ex_market_status_oddlot[st_ex_market_status_at]); st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> assert(st_ex_market_status_read.ex_market_status_spot[st_ex_market_status_at] == st_ex_market_status_written.ex_market_status_spot[st_ex_market_status_at]); st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  st_ex_market_status_at = 0;
+  do
+  :: st_ex_market_status_at < 2 -> assert(st_ex_market_status_read.ex_market_status_auction[st_ex_market_status_at] == st_ex_market_status_written.ex_market_status_auction[st_ex_market_status_at]); st_ex_market_status_at = st_ex_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- St Pl Market Status: 8 bytes -------------------------------------------- */
+
+/* ST_PL_MARKET_STATUS */
+typedef StPlMarketStatus {
+  byte pl_market_status_normal[2];
+  byte pl_market_status_oddlot[2];
+  byte pl_market_status_spot[2];
+  byte pl_market_status_auction[2]
+};
+
+int st_pl_market_status_at;
+
+/* every byte of St Pl Market Status set to one value */
+inline fill_st_pl_market_status(st_pl_market_status_record, st_pl_market_status_value) {
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_normal[st_pl_market_status_at] = st_pl_market_status_value; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_oddlot[st_pl_market_status_at] = st_pl_market_status_value; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_spot[st_pl_market_status_at] = st_pl_market_status_value; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_auction[st_pl_market_status_at] = st_pl_market_status_value; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of St Pl Market Status set to where it lies, so a field read out of place says so */
+inline ramp_st_pl_market_status(st_pl_market_status_record, st_pl_market_status_base) {
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_normal[st_pl_market_status_at] = (st_pl_market_status_base + 0 + st_pl_market_status_at + 1) % 256; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_oddlot[st_pl_market_status_at] = (st_pl_market_status_base + 2 + st_pl_market_status_at + 1) % 256; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_spot[st_pl_market_status_at] = (st_pl_market_status_base + 4 + st_pl_market_status_at + 1) % 256; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_auction[st_pl_market_status_at] = (st_pl_market_status_base + 6 + st_pl_market_status_at + 1) % 256; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Pl Market Status to the wire, 8 bytes from where the cursor stands */
+inline encode_st_pl_market_status(st_pl_market_status_record) {
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> wire[at] = st_pl_market_status_record.pl_market_status_normal[st_pl_market_status_at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> wire[at] = st_pl_market_status_record.pl_market_status_oddlot[st_pl_market_status_at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> wire[at] = st_pl_market_status_record.pl_market_status_spot[st_pl_market_status_at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> wire[at] = st_pl_market_status_record.pl_market_status_auction[st_pl_market_status_at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* St Pl Market Status off the wire, 8 bytes from where the cursor stands */
+inline decode_st_pl_market_status(st_pl_market_status_record) {
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_normal[st_pl_market_status_at] = wire[at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_oddlot[st_pl_market_status_at] = wire[at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_spot[st_pl_market_status_at] = wire[at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> st_pl_market_status_record.pl_market_status_auction[st_pl_market_status_at] = wire[at]; at = at + 1; st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of St Pl Market Status is what was written, byte for byte */
+inline equal_st_pl_market_status(st_pl_market_status_read, st_pl_market_status_written) {
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> assert(st_pl_market_status_read.pl_market_status_normal[st_pl_market_status_at] == st_pl_market_status_written.pl_market_status_normal[st_pl_market_status_at]); st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> assert(st_pl_market_status_read.pl_market_status_oddlot[st_pl_market_status_at] == st_pl_market_status_written.pl_market_status_oddlot[st_pl_market_status_at]); st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> assert(st_pl_market_status_read.pl_market_status_spot[st_pl_market_status_at] == st_pl_market_status_written.pl_market_status_spot[st_pl_market_status_at]); st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  st_pl_market_status_at = 0;
+  do
+  :: st_pl_market_status_at < 2 -> assert(st_pl_market_status_read.pl_market_status_auction[st_pl_market_status_at] == st_pl_market_status_written.pl_market_status_auction[st_pl_market_status_at]); st_pl_market_status_at = st_pl_market_status_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- What spin checks -------------------------------------------------------- */
 
 /* Bcast Header: encoded, read back, and compared */
@@ -1549,6 +2426,192 @@ proctype check_turnover_limit_exceeded_body() {
   }
 }
 
+/* Turnover Exceeded Message: encoded, read back, and compared */
+proctype check_turnover_exceeded_message() {
+  TurnoverExceededMessage turnover_exceeded_message_sent;
+  TurnoverExceededMessage turnover_exceeded_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_turnover_exceeded_message(turnover_exceeded_message_sent, 0)
+  :: pattern == 1 -> fill_turnover_exceeded_message(turnover_exceeded_message_sent, 32)
+  :: pattern == 2 -> fill_turnover_exceeded_message(turnover_exceeded_message_sent, 255)
+  :: else -> ramp_turnover_exceeded_message(turnover_exceeded_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_turnover_exceeded_message(turnover_exceeded_message_sent);
+    assert(at == 58);
+    at = 0;
+    decode_turnover_exceeded_message(turnover_exceeded_message_got);
+    assert(at == 58);
+    equal_turnover_exceeded_message(turnover_exceeded_message_got, turnover_exceeded_message_sent)
+  }
+}
+
+/* Sec Info 1: encoded, read back, and compared */
+proctype check_sec_info1() {
+  SecInfo1 sec_info1_sent;
+  SecInfo1 sec_info1_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_sec_info1(sec_info1_sent, 0)
+  :: pattern == 1 -> fill_sec_info1(sec_info1_sent, 32)
+  :: pattern == 2 -> fill_sec_info1(sec_info1_sent, 255)
+  :: else -> ramp_sec_info1(sec_info1_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_sec_info1(sec_info1_sent);
+    assert(at == 30);
+    at = 0;
+    decode_sec_info1(sec_info1_got);
+    assert(at == 30);
+    equal_sec_info1(sec_info1_got, sec_info1_sent)
+  }
+}
+
+/* Sec Info 2: encoded, read back, and compared */
+proctype check_sec_info2() {
+  SecInfo2 sec_info2_sent;
+  SecInfo2 sec_info2_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_sec_info2(sec_info2_sent, 0)
+  :: pattern == 1 -> fill_sec_info2(sec_info2_sent, 32)
+  :: pattern == 2 -> fill_sec_info2(sec_info2_sent, 255)
+  :: else -> ramp_sec_info2(sec_info2_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_sec_info2(sec_info2_sent);
+    assert(at == 30);
+    at = 0;
+    decode_sec_info2(sec_info2_got);
+    assert(at == 30);
+    equal_sec_info2(sec_info2_got, sec_info2_sent)
+  }
+}
+
+/* St Market Status: encoded, read back, and compared */
+proctype check_st_market_status() {
+  StMarketStatus st_market_status_sent;
+  StMarketStatus st_market_status_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_st_market_status(st_market_status_sent, 0)
+  :: pattern == 1 -> fill_st_market_status(st_market_status_sent, 32)
+  :: pattern == 2 -> fill_st_market_status(st_market_status_sent, 255)
+  :: else -> ramp_st_market_status(st_market_status_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_st_market_status(st_market_status_sent);
+    assert(at == 8);
+    at = 0;
+    decode_st_market_status(st_market_status_got);
+    assert(at == 8);
+    equal_st_market_status(st_market_status_got, st_market_status_sent)
+  }
+}
+
+/* St Ex Market Status: encoded, read back, and compared */
+proctype check_st_ex_market_status() {
+  StExMarketStatus st_ex_market_status_sent;
+  StExMarketStatus st_ex_market_status_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_st_ex_market_status(st_ex_market_status_sent, 0)
+  :: pattern == 1 -> fill_st_ex_market_status(st_ex_market_status_sent, 32)
+  :: pattern == 2 -> fill_st_ex_market_status(st_ex_market_status_sent, 255)
+  :: else -> ramp_st_ex_market_status(st_ex_market_status_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_st_ex_market_status(st_ex_market_status_sent);
+    assert(at == 8);
+    at = 0;
+    decode_st_ex_market_status(st_ex_market_status_got);
+    assert(at == 8);
+    equal_st_ex_market_status(st_ex_market_status_got, st_ex_market_status_sent)
+  }
+}
+
+/* St Pl Market Status: encoded, read back, and compared */
+proctype check_st_pl_market_status() {
+  StPlMarketStatus st_pl_market_status_sent;
+  StPlMarketStatus st_pl_market_status_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_st_pl_market_status(st_pl_market_status_sent, 0)
+  :: pattern == 1 -> fill_st_pl_market_status(st_pl_market_status_sent, 32)
+  :: pattern == 2 -> fill_st_pl_market_status(st_pl_market_status_sent, 255)
+  :: else -> ramp_st_pl_market_status(st_pl_market_status_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_st_pl_market_status(st_pl_market_status_sent);
+    assert(at == 8);
+    at = 0;
+    decode_st_pl_market_status(st_pl_market_status_got);
+    assert(at == 8);
+    equal_st_pl_market_status(st_pl_market_status_got, st_pl_market_status_sent)
+  }
+}
+
 /* one checking process, chosen nondeterministically, so every one of them runs */
 init {
   if
@@ -1558,5 +2621,11 @@ init {
   :: run check_instrument_master_change_message()
   :: run check_participant_master_change_message()
   :: run check_turnover_limit_exceeded_body()
+  :: run check_turnover_exceeded_message()
+  :: run check_sec_info1()
+  :: run check_sec_info2()
+  :: run check_st_market_status()
+  :: run check_st_ex_market_status()
+  :: run check_st_pl_market_status()
   fi
 }

@@ -1179,7 +1179,7 @@ inline equal_underlying_value_last_sale_message(underlying_value_last_sale_messa
   skip
 }
 
-/* ---- Underlying Value Bid And Offer Message: 28 bytes ------------------------ */
+/* ---- Underlying Value Bid And Offer Message: 24 bytes ------------------------ */
 
 /* Underlying value bid and offer message */
 typedef UnderlyingValueBidAndOfferMessage {
@@ -1189,7 +1189,7 @@ typedef UnderlyingValueBidAndOfferMessage {
   byte reserved_1;
   byte index_value_denominator_code;
   byte bid_index_value[4];
-  byte offer_index_value[8]
+  byte offer_index_value[4]
 };
 
 int underlying_value_bid_and_offer_message_at;
@@ -1216,7 +1216,7 @@ inline fill_underlying_value_bid_and_offer_message(underlying_value_bid_and_offe
   od;
   underlying_value_bid_and_offer_message_at = 0;
   do
-  :: underlying_value_bid_and_offer_message_at < 8 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = underlying_value_bid_and_offer_message_value; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
+  :: underlying_value_bid_and_offer_message_at < 4 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = underlying_value_bid_and_offer_message_value; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
   :: else -> break
   od;
   skip
@@ -1244,13 +1244,13 @@ inline ramp_underlying_value_bid_and_offer_message(underlying_value_bid_and_offe
   od;
   underlying_value_bid_and_offer_message_at = 0;
   do
-  :: underlying_value_bid_and_offer_message_at < 8 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = (underlying_value_bid_and_offer_message_base + 20 + underlying_value_bid_and_offer_message_at + 1) % 256; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
+  :: underlying_value_bid_and_offer_message_at < 4 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = (underlying_value_bid_and_offer_message_base + 20 + underlying_value_bid_and_offer_message_at + 1) % 256; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Underlying Value Bid And Offer Message to the wire, 28 bytes from where the cursor stands */
+/* Underlying Value Bid And Offer Message to the wire, 24 bytes from where the cursor stands */
 inline encode_underlying_value_bid_and_offer_message(underlying_value_bid_and_offer_message_record) {
   wire[at] = underlying_value_bid_and_offer_message_record.message_indicator; at = at + 1;
   underlying_value_bid_and_offer_message_at = 0;
@@ -1272,13 +1272,13 @@ inline encode_underlying_value_bid_and_offer_message(underlying_value_bid_and_of
   od;
   underlying_value_bid_and_offer_message_at = 0;
   do
-  :: underlying_value_bid_and_offer_message_at < 8 -> wire[at] = underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at]; at = at + 1; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
+  :: underlying_value_bid_and_offer_message_at < 4 -> wire[at] = underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at]; at = at + 1; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Underlying Value Bid And Offer Message off the wire, 28 bytes from where the cursor stands */
+/* Underlying Value Bid And Offer Message off the wire, 24 bytes from where the cursor stands */
 inline decode_underlying_value_bid_and_offer_message(underlying_value_bid_and_offer_message_record) {
   underlying_value_bid_and_offer_message_record.message_indicator = wire[at]; at = at + 1;
   underlying_value_bid_and_offer_message_at = 0;
@@ -1300,7 +1300,7 @@ inline decode_underlying_value_bid_and_offer_message(underlying_value_bid_and_of
   od;
   underlying_value_bid_and_offer_message_at = 0;
   do
-  :: underlying_value_bid_and_offer_message_at < 8 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = wire[at]; at = at + 1; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
+  :: underlying_value_bid_and_offer_message_at < 4 -> underlying_value_bid_and_offer_message_record.offer_index_value[underlying_value_bid_and_offer_message_at] = wire[at]; at = at + 1; underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
   :: else -> break
   od;
   skip
@@ -1328,7 +1328,7 @@ inline equal_underlying_value_bid_and_offer_message(underlying_value_bid_and_off
   od;
   underlying_value_bid_and_offer_message_at = 0;
   do
-  :: underlying_value_bid_and_offer_message_at < 8 -> assert(underlying_value_bid_and_offer_message_read.offer_index_value[underlying_value_bid_and_offer_message_at] == underlying_value_bid_and_offer_message_written.offer_index_value[underlying_value_bid_and_offer_message_at]); underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
+  :: underlying_value_bid_and_offer_message_at < 4 -> assert(underlying_value_bid_and_offer_message_read.offer_index_value[underlying_value_bid_and_offer_message_at] == underlying_value_bid_and_offer_message_written.offer_index_value[underlying_value_bid_and_offer_message_at]); underlying_value_bid_and_offer_message_at = underlying_value_bid_and_offer_message_at + 1
   :: else -> break
   od;
   skip
@@ -1576,10 +1576,10 @@ proctype check_underlying_value_bid_and_offer_message() {
   atomic {
     at = 0;
     encode_underlying_value_bid_and_offer_message(underlying_value_bid_and_offer_message_sent);
-    assert(at == 28);
+    assert(at == 24);
     at = 0;
     decode_underlying_value_bid_and_offer_message(underlying_value_bid_and_offer_message_got);
-    assert(at == 28);
+    assert(at == 24);
     equal_underlying_value_bid_and_offer_message(underlying_value_bid_and_offer_message_got, underlying_value_bid_and_offer_message_sent)
   }
 }

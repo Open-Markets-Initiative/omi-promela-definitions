@@ -17,6 +17,7 @@
  *   - a run filling what frames it
  *   - a length prefix framing what follows
  *   - a run counted by a field
+ *   - a field read in bits
  *
  * License: MIT No Attribution
  */
@@ -5045,187 +5046,6 @@ inline equal_simple_mass_quote_cancel_response(simple_mass_quote_cancel_response
   skip
 }
 
-/* ---- Mass Liquidity Cancel Request Simple And Complex: 37 bytes -------------- */
-
-/* Firms can use this message format to request the cancelation of all simple quotes and simple/complex eQuotes for an MPID, or all simple quotes and simple/complex eQuotes for an MPID for all series and/or strategies for an underlying */
-typedef MassLiquidityCancelRequestSimpleAndComplex {
-  byte client_message_id[4];
-  byte mpid[4];
-  byte client_send_time[8];
-  byte underlying_symbol[11];
-  byte simple_mass_cancel;
-  byte complex_mass_cancel;
-  byte slap_codes;
-  byte reserved_7[7]
-};
-
-int mass_liquidity_cancel_request_simple_and_complex_at;
-
-/* every byte of Mass Liquidity Cancel Request Simple And Complex set to one value */
-inline fill_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_record, mass_liquidity_cancel_request_simple_and_complex_value) {
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at] = mass_liquidity_cancel_request_simple_and_complex_value; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.mpid[mass_liquidity_cancel_request_simple_and_complex_at] = mass_liquidity_cancel_request_simple_and_complex_value; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 8 -> mass_liquidity_cancel_request_simple_and_complex_record.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at] = mass_liquidity_cancel_request_simple_and_complex_value; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 11 -> mass_liquidity_cancel_request_simple_and_complex_record.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at] = mass_liquidity_cancel_request_simple_and_complex_value; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_record.simple_mass_cancel = mass_liquidity_cancel_request_simple_and_complex_value;
-  mass_liquidity_cancel_request_simple_and_complex_record.complex_mass_cancel = mass_liquidity_cancel_request_simple_and_complex_value;
-  mass_liquidity_cancel_request_simple_and_complex_record.slap_codes = mass_liquidity_cancel_request_simple_and_complex_value;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 7 -> mass_liquidity_cancel_request_simple_and_complex_record.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at] = mass_liquidity_cancel_request_simple_and_complex_value; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Mass Liquidity Cancel Request Simple And Complex set to where it lies, so a field read out of place says so */
-inline ramp_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_record, mass_liquidity_cancel_request_simple_and_complex_base) {
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at] = (mass_liquidity_cancel_request_simple_and_complex_base + 0 + mass_liquidity_cancel_request_simple_and_complex_at + 1) % 256; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.mpid[mass_liquidity_cancel_request_simple_and_complex_at] = (mass_liquidity_cancel_request_simple_and_complex_base + 4 + mass_liquidity_cancel_request_simple_and_complex_at + 1) % 256; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 8 -> mass_liquidity_cancel_request_simple_and_complex_record.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at] = (mass_liquidity_cancel_request_simple_and_complex_base + 8 + mass_liquidity_cancel_request_simple_and_complex_at + 1) % 256; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 11 -> mass_liquidity_cancel_request_simple_and_complex_record.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at] = (mass_liquidity_cancel_request_simple_and_complex_base + 16 + mass_liquidity_cancel_request_simple_and_complex_at + 1) % 256; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_record.simple_mass_cancel = (mass_liquidity_cancel_request_simple_and_complex_base + 27 + 1) % 256;
-  mass_liquidity_cancel_request_simple_and_complex_record.complex_mass_cancel = (mass_liquidity_cancel_request_simple_and_complex_base + 28 + 1) % 256;
-  mass_liquidity_cancel_request_simple_and_complex_record.slap_codes = (mass_liquidity_cancel_request_simple_and_complex_base + 29 + 1) % 256;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 7 -> mass_liquidity_cancel_request_simple_and_complex_record.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at] = (mass_liquidity_cancel_request_simple_and_complex_base + 30 + mass_liquidity_cancel_request_simple_and_complex_at + 1) % 256; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Mass Liquidity Cancel Request Simple And Complex to the wire, 37 bytes from where the cursor stands */
-inline encode_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_record) {
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.mpid[mass_liquidity_cancel_request_simple_and_complex_at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 8 -> wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 11 -> wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.simple_mass_cancel; at = at + 1;
-  wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.complex_mass_cancel; at = at + 1;
-  wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.slap_codes; at = at + 1;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 7 -> wire[at] = mass_liquidity_cancel_request_simple_and_complex_record.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Mass Liquidity Cancel Request Simple And Complex off the wire, 37 bytes from where the cursor stands */
-inline decode_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_record) {
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at] = wire[at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> mass_liquidity_cancel_request_simple_and_complex_record.mpid[mass_liquidity_cancel_request_simple_and_complex_at] = wire[at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 8 -> mass_liquidity_cancel_request_simple_and_complex_record.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at] = wire[at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 11 -> mass_liquidity_cancel_request_simple_and_complex_record.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at] = wire[at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_record.simple_mass_cancel = wire[at]; at = at + 1;
-  mass_liquidity_cancel_request_simple_and_complex_record.complex_mass_cancel = wire[at]; at = at + 1;
-  mass_liquidity_cancel_request_simple_and_complex_record.slap_codes = wire[at]; at = at + 1;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 7 -> mass_liquidity_cancel_request_simple_and_complex_record.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at] = wire[at]; at = at + 1; mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Mass Liquidity Cancel Request Simple And Complex is what was written, byte for byte */
-inline equal_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_read, mass_liquidity_cancel_request_simple_and_complex_written) {
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> assert(mass_liquidity_cancel_request_simple_and_complex_read.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at] == mass_liquidity_cancel_request_simple_and_complex_written.client_message_id[mass_liquidity_cancel_request_simple_and_complex_at]); mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 4 -> assert(mass_liquidity_cancel_request_simple_and_complex_read.mpid[mass_liquidity_cancel_request_simple_and_complex_at] == mass_liquidity_cancel_request_simple_and_complex_written.mpid[mass_liquidity_cancel_request_simple_and_complex_at]); mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 8 -> assert(mass_liquidity_cancel_request_simple_and_complex_read.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at] == mass_liquidity_cancel_request_simple_and_complex_written.client_send_time[mass_liquidity_cancel_request_simple_and_complex_at]); mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 11 -> assert(mass_liquidity_cancel_request_simple_and_complex_read.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at] == mass_liquidity_cancel_request_simple_and_complex_written.underlying_symbol[mass_liquidity_cancel_request_simple_and_complex_at]); mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  assert(mass_liquidity_cancel_request_simple_and_complex_read.simple_mass_cancel == mass_liquidity_cancel_request_simple_and_complex_written.simple_mass_cancel);
-  assert(mass_liquidity_cancel_request_simple_and_complex_read.complex_mass_cancel == mass_liquidity_cancel_request_simple_and_complex_written.complex_mass_cancel);
-  assert(mass_liquidity_cancel_request_simple_and_complex_read.slap_codes == mass_liquidity_cancel_request_simple_and_complex_written.slap_codes);
-  mass_liquidity_cancel_request_simple_and_complex_at = 0;
-  do
-  :: mass_liquidity_cancel_request_simple_and_complex_at < 7 -> assert(mass_liquidity_cancel_request_simple_and_complex_read.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at] == mass_liquidity_cancel_request_simple_and_complex_written.reserved_7[mass_liquidity_cancel_request_simple_and_complex_at]); mass_liquidity_cancel_request_simple_and_complex_at = mass_liquidity_cancel_request_simple_and_complex_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
 /* ---- Mass Liquidity Cancel Response: 10 bytes -------------------------------- */
 
 /* This message format will be used to inform the firm about the status of their previous Mass Liquidity Cancel Request. */
@@ -5522,161 +5342,6 @@ inline equal_simple_quote_protection_reset_response(simple_quote_protection_rese
   :: else -> break
   od;
   assert(simple_quote_protection_reset_response_read.quote_protection_reset_status == simple_quote_protection_reset_response_written.quote_protection_reset_status);
-  skip
-}
-
-/* ---- Liquidity Protection Reset Request: 29 bytes ---------------------------- */
-
-/* Following a quote protection being engaged for a given MPID and underlying, firms must use this message format to reset their Complex Liquidity Protection and/or Simple Liquidity Protection in order to start submitting new simple or complex liquidities for any strategy of the specified underlying and/or products of the specified underlying. */
-typedef LiquidityProtectionResetRequest {
-  byte client_message_id[4];
-  byte mpid[4];
-  byte underlying_symbol[11];
-  byte simple_liquidity_reset;
-  byte complex_liquidity_reset;
-  byte slap_codes;
-  byte reserved_7[7]
-};
-
-int liquidity_protection_reset_request_at;
-
-/* every byte of Liquidity Protection Reset Request set to one value */
-inline fill_liquidity_protection_reset_request(liquidity_protection_reset_request_record, liquidity_protection_reset_request_value) {
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.client_message_id[liquidity_protection_reset_request_at] = liquidity_protection_reset_request_value; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.mpid[liquidity_protection_reset_request_at] = liquidity_protection_reset_request_value; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 11 -> liquidity_protection_reset_request_record.underlying_symbol[liquidity_protection_reset_request_at] = liquidity_protection_reset_request_value; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_record.simple_liquidity_reset = liquidity_protection_reset_request_value;
-  liquidity_protection_reset_request_record.complex_liquidity_reset = liquidity_protection_reset_request_value;
-  liquidity_protection_reset_request_record.slap_codes = liquidity_protection_reset_request_value;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 7 -> liquidity_protection_reset_request_record.reserved_7[liquidity_protection_reset_request_at] = liquidity_protection_reset_request_value; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Liquidity Protection Reset Request set to where it lies, so a field read out of place says so */
-inline ramp_liquidity_protection_reset_request(liquidity_protection_reset_request_record, liquidity_protection_reset_request_base) {
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.client_message_id[liquidity_protection_reset_request_at] = (liquidity_protection_reset_request_base + 0 + liquidity_protection_reset_request_at + 1) % 256; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.mpid[liquidity_protection_reset_request_at] = (liquidity_protection_reset_request_base + 4 + liquidity_protection_reset_request_at + 1) % 256; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 11 -> liquidity_protection_reset_request_record.underlying_symbol[liquidity_protection_reset_request_at] = (liquidity_protection_reset_request_base + 8 + liquidity_protection_reset_request_at + 1) % 256; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_record.simple_liquidity_reset = (liquidity_protection_reset_request_base + 19 + 1) % 256;
-  liquidity_protection_reset_request_record.complex_liquidity_reset = (liquidity_protection_reset_request_base + 20 + 1) % 256;
-  liquidity_protection_reset_request_record.slap_codes = (liquidity_protection_reset_request_base + 21 + 1) % 256;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 7 -> liquidity_protection_reset_request_record.reserved_7[liquidity_protection_reset_request_at] = (liquidity_protection_reset_request_base + 22 + liquidity_protection_reset_request_at + 1) % 256; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Liquidity Protection Reset Request to the wire, 29 bytes from where the cursor stands */
-inline encode_liquidity_protection_reset_request(liquidity_protection_reset_request_record) {
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> wire[at] = liquidity_protection_reset_request_record.client_message_id[liquidity_protection_reset_request_at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> wire[at] = liquidity_protection_reset_request_record.mpid[liquidity_protection_reset_request_at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 11 -> wire[at] = liquidity_protection_reset_request_record.underlying_symbol[liquidity_protection_reset_request_at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  wire[at] = liquidity_protection_reset_request_record.simple_liquidity_reset; at = at + 1;
-  wire[at] = liquidity_protection_reset_request_record.complex_liquidity_reset; at = at + 1;
-  wire[at] = liquidity_protection_reset_request_record.slap_codes; at = at + 1;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 7 -> wire[at] = liquidity_protection_reset_request_record.reserved_7[liquidity_protection_reset_request_at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Liquidity Protection Reset Request off the wire, 29 bytes from where the cursor stands */
-inline decode_liquidity_protection_reset_request(liquidity_protection_reset_request_record) {
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.client_message_id[liquidity_protection_reset_request_at] = wire[at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> liquidity_protection_reset_request_record.mpid[liquidity_protection_reset_request_at] = wire[at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 11 -> liquidity_protection_reset_request_record.underlying_symbol[liquidity_protection_reset_request_at] = wire[at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_record.simple_liquidity_reset = wire[at]; at = at + 1;
-  liquidity_protection_reset_request_record.complex_liquidity_reset = wire[at]; at = at + 1;
-  liquidity_protection_reset_request_record.slap_codes = wire[at]; at = at + 1;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 7 -> liquidity_protection_reset_request_record.reserved_7[liquidity_protection_reset_request_at] = wire[at]; at = at + 1; liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Liquidity Protection Reset Request is what was written, byte for byte */
-inline equal_liquidity_protection_reset_request(liquidity_protection_reset_request_read, liquidity_protection_reset_request_written) {
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> assert(liquidity_protection_reset_request_read.client_message_id[liquidity_protection_reset_request_at] == liquidity_protection_reset_request_written.client_message_id[liquidity_protection_reset_request_at]); liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 4 -> assert(liquidity_protection_reset_request_read.mpid[liquidity_protection_reset_request_at] == liquidity_protection_reset_request_written.mpid[liquidity_protection_reset_request_at]); liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 11 -> assert(liquidity_protection_reset_request_read.underlying_symbol[liquidity_protection_reset_request_at] == liquidity_protection_reset_request_written.underlying_symbol[liquidity_protection_reset_request_at]); liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
-  assert(liquidity_protection_reset_request_read.simple_liquidity_reset == liquidity_protection_reset_request_written.simple_liquidity_reset);
-  assert(liquidity_protection_reset_request_read.complex_liquidity_reset == liquidity_protection_reset_request_written.complex_liquidity_reset);
-  assert(liquidity_protection_reset_request_read.slap_codes == liquidity_protection_reset_request_written.slap_codes);
-  liquidity_protection_reset_request_at = 0;
-  do
-  :: liquidity_protection_reset_request_at < 7 -> assert(liquidity_protection_reset_request_read.reserved_7[liquidity_protection_reset_request_at] == liquidity_protection_reset_request_written.reserved_7[liquidity_protection_reset_request_at]); liquidity_protection_reset_request_at = liquidity_protection_reset_request_at + 1
-  :: else -> break
-  od;
   skip
 }
 
@@ -6274,155 +5939,6 @@ inline equal_complex_liquidity_protection_trigger_notification(complex_liquidity
   :: else -> break
   od;
   assert(complex_liquidity_protection_trigger_notification_read.trigger_reason == complex_liquidity_protection_trigger_notification_written.trigger_reason);
-  skip
-}
-
-/* ---- Slap Protection Trigger Notification: 35 bytes -------------------------- */
-
-/* This message format will be used to notify firms when SLAP protection is triggered for an MPID and Underlying. */
-typedef SlapProtectionTriggerNotification {
-  byte notification_time[8];
-  byte mpid[4];
-  byte underlying_symbol[11];
-  byte requested_slap_codes;
-  byte triggered_slap_codes;
-  byte reserved_10[10]
-};
-
-int slap_protection_trigger_notification_at;
-
-/* every byte of Slap Protection Trigger Notification set to one value */
-inline fill_slap_protection_trigger_notification(slap_protection_trigger_notification_record, slap_protection_trigger_notification_value) {
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 8 -> slap_protection_trigger_notification_record.notification_time[slap_protection_trigger_notification_at] = slap_protection_trigger_notification_value; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 4 -> slap_protection_trigger_notification_record.mpid[slap_protection_trigger_notification_at] = slap_protection_trigger_notification_value; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 11 -> slap_protection_trigger_notification_record.underlying_symbol[slap_protection_trigger_notification_at] = slap_protection_trigger_notification_value; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_record.requested_slap_codes = slap_protection_trigger_notification_value;
-  slap_protection_trigger_notification_record.triggered_slap_codes = slap_protection_trigger_notification_value;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 10 -> slap_protection_trigger_notification_record.reserved_10[slap_protection_trigger_notification_at] = slap_protection_trigger_notification_value; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Slap Protection Trigger Notification set to where it lies, so a field read out of place says so */
-inline ramp_slap_protection_trigger_notification(slap_protection_trigger_notification_record, slap_protection_trigger_notification_base) {
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 8 -> slap_protection_trigger_notification_record.notification_time[slap_protection_trigger_notification_at] = (slap_protection_trigger_notification_base + 0 + slap_protection_trigger_notification_at + 1) % 256; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 4 -> slap_protection_trigger_notification_record.mpid[slap_protection_trigger_notification_at] = (slap_protection_trigger_notification_base + 8 + slap_protection_trigger_notification_at + 1) % 256; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 11 -> slap_protection_trigger_notification_record.underlying_symbol[slap_protection_trigger_notification_at] = (slap_protection_trigger_notification_base + 12 + slap_protection_trigger_notification_at + 1) % 256; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_record.requested_slap_codes = (slap_protection_trigger_notification_base + 23 + 1) % 256;
-  slap_protection_trigger_notification_record.triggered_slap_codes = (slap_protection_trigger_notification_base + 24 + 1) % 256;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 10 -> slap_protection_trigger_notification_record.reserved_10[slap_protection_trigger_notification_at] = (slap_protection_trigger_notification_base + 25 + slap_protection_trigger_notification_at + 1) % 256; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Slap Protection Trigger Notification to the wire, 35 bytes from where the cursor stands */
-inline encode_slap_protection_trigger_notification(slap_protection_trigger_notification_record) {
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 8 -> wire[at] = slap_protection_trigger_notification_record.notification_time[slap_protection_trigger_notification_at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 4 -> wire[at] = slap_protection_trigger_notification_record.mpid[slap_protection_trigger_notification_at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 11 -> wire[at] = slap_protection_trigger_notification_record.underlying_symbol[slap_protection_trigger_notification_at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  wire[at] = slap_protection_trigger_notification_record.requested_slap_codes; at = at + 1;
-  wire[at] = slap_protection_trigger_notification_record.triggered_slap_codes; at = at + 1;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 10 -> wire[at] = slap_protection_trigger_notification_record.reserved_10[slap_protection_trigger_notification_at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Slap Protection Trigger Notification off the wire, 35 bytes from where the cursor stands */
-inline decode_slap_protection_trigger_notification(slap_protection_trigger_notification_record) {
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 8 -> slap_protection_trigger_notification_record.notification_time[slap_protection_trigger_notification_at] = wire[at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 4 -> slap_protection_trigger_notification_record.mpid[slap_protection_trigger_notification_at] = wire[at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 11 -> slap_protection_trigger_notification_record.underlying_symbol[slap_protection_trigger_notification_at] = wire[at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_record.requested_slap_codes = wire[at]; at = at + 1;
-  slap_protection_trigger_notification_record.triggered_slap_codes = wire[at]; at = at + 1;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 10 -> slap_protection_trigger_notification_record.reserved_10[slap_protection_trigger_notification_at] = wire[at]; at = at + 1; slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Slap Protection Trigger Notification is what was written, byte for byte */
-inline equal_slap_protection_trigger_notification(slap_protection_trigger_notification_read, slap_protection_trigger_notification_written) {
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 8 -> assert(slap_protection_trigger_notification_read.notification_time[slap_protection_trigger_notification_at] == slap_protection_trigger_notification_written.notification_time[slap_protection_trigger_notification_at]); slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 4 -> assert(slap_protection_trigger_notification_read.mpid[slap_protection_trigger_notification_at] == slap_protection_trigger_notification_written.mpid[slap_protection_trigger_notification_at]); slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 11 -> assert(slap_protection_trigger_notification_read.underlying_symbol[slap_protection_trigger_notification_at] == slap_protection_trigger_notification_written.underlying_symbol[slap_protection_trigger_notification_at]); slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
-  assert(slap_protection_trigger_notification_read.requested_slap_codes == slap_protection_trigger_notification_written.requested_slap_codes);
-  assert(slap_protection_trigger_notification_read.triggered_slap_codes == slap_protection_trigger_notification_written.triggered_slap_codes);
-  slap_protection_trigger_notification_at = 0;
-  do
-  :: slap_protection_trigger_notification_at < 10 -> assert(slap_protection_trigger_notification_read.reserved_10[slap_protection_trigger_notification_at] == slap_protection_trigger_notification_written.reserved_10[slap_protection_trigger_notification_at]); slap_protection_trigger_notification_at = slap_protection_trigger_notification_at + 1
-  :: else -> break
-  od;
   skip
 }
 
@@ -7590,37 +7106,6 @@ proctype check_simple_mass_quote_cancel_response() {
   }
 }
 
-/* Mass Liquidity Cancel Request Simple And Complex: encoded, read back, and compared */
-proctype check_mass_liquidity_cancel_request_simple_and_complex() {
-  MassLiquidityCancelRequestSimpleAndComplex mass_liquidity_cancel_request_simple_and_complex_sent;
-  MassLiquidityCancelRequestSimpleAndComplex mass_liquidity_cancel_request_simple_and_complex_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_sent, 0)
-  :: pattern == 1 -> fill_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_sent, 32)
-  :: pattern == 2 -> fill_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_sent, 255)
-  :: else -> ramp_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_sent);
-    assert(at == 37);
-    at = 0;
-    decode_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_got);
-    assert(at == 37);
-    equal_mass_liquidity_cancel_request_simple_and_complex(mass_liquidity_cancel_request_simple_and_complex_got, mass_liquidity_cancel_request_simple_and_complex_sent)
-  }
-}
-
 /* Mass Liquidity Cancel Response: encoded, read back, and compared */
 proctype check_mass_liquidity_cancel_response() {
   MassLiquidityCancelResponse mass_liquidity_cancel_response_sent;
@@ -7711,37 +7196,6 @@ proctype check_simple_quote_protection_reset_response() {
     decode_simple_quote_protection_reset_response(simple_quote_protection_reset_response_got);
     assert(at == 9);
     equal_simple_quote_protection_reset_response(simple_quote_protection_reset_response_got, simple_quote_protection_reset_response_sent)
-  }
-}
-
-/* Liquidity Protection Reset Request: encoded, read back, and compared */
-proctype check_liquidity_protection_reset_request() {
-  LiquidityProtectionResetRequest liquidity_protection_reset_request_sent;
-  LiquidityProtectionResetRequest liquidity_protection_reset_request_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_liquidity_protection_reset_request(liquidity_protection_reset_request_sent, 0)
-  :: pattern == 1 -> fill_liquidity_protection_reset_request(liquidity_protection_reset_request_sent, 32)
-  :: pattern == 2 -> fill_liquidity_protection_reset_request(liquidity_protection_reset_request_sent, 255)
-  :: else -> ramp_liquidity_protection_reset_request(liquidity_protection_reset_request_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_liquidity_protection_reset_request(liquidity_protection_reset_request_sent);
-    assert(at == 29);
-    at = 0;
-    decode_liquidity_protection_reset_request(liquidity_protection_reset_request_got);
-    assert(at == 29);
-    equal_liquidity_protection_reset_request(liquidity_protection_reset_request_got, liquidity_protection_reset_request_sent)
   }
 }
 
@@ -7900,37 +7354,6 @@ proctype check_complex_liquidity_protection_trigger_notification() {
   }
 }
 
-/* Slap Protection Trigger Notification: encoded, read back, and compared */
-proctype check_slap_protection_trigger_notification() {
-  SlapProtectionTriggerNotification slap_protection_trigger_notification_sent;
-  SlapProtectionTriggerNotification slap_protection_trigger_notification_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_slap_protection_trigger_notification(slap_protection_trigger_notification_sent, 0)
-  :: pattern == 1 -> fill_slap_protection_trigger_notification(slap_protection_trigger_notification_sent, 32)
-  :: pattern == 2 -> fill_slap_protection_trigger_notification(slap_protection_trigger_notification_sent, 255)
-  :: else -> ramp_slap_protection_trigger_notification(slap_protection_trigger_notification_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_slap_protection_trigger_notification(slap_protection_trigger_notification_sent);
-    assert(at == 35);
-    at = 0;
-    decode_slap_protection_trigger_notification(slap_protection_trigger_notification_got);
-    assert(at == 35);
-    equal_slap_protection_trigger_notification(slap_protection_trigger_notification_got, slap_protection_trigger_notification_sent)
-  }
-}
-
 /* Login Request: encoded, read back, and compared */
 proctype check_login_request() {
   LoginRequest login_request_sent;
@@ -8054,17 +7477,14 @@ init {
   :: run check_complex_enhanced_quote_e_quote_message()
   :: run check_simple_mass_quote_cancel_request()
   :: run check_simple_mass_quote_cancel_response()
-  :: run check_mass_liquidity_cancel_request_simple_and_complex()
   :: run check_mass_liquidity_cancel_response()
   :: run check_simple_quote_protection_reset_request()
   :: run check_simple_quote_protection_reset_response()
-  :: run check_liquidity_protection_reset_request()
   :: run check_liquidity_protection_reset_response()
   :: run check_single_side_liquidity_protection_reset_request()
   :: run check_single_side_liquidity_protection_reset_response()
   :: run check_simple_quote_protection_trigger_notification()
   :: run check_complex_liquidity_protection_trigger_notification()
-  :: run check_slap_protection_trigger_notification()
   :: run check_login_request()
   :: run check_login_response()
   :: run check_retransmission_request()

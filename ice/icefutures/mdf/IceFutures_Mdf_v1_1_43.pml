@@ -18,6 +18,7 @@
  *   - a run filling what frames it
  *   - a field read in bits
  *   - a run counted by a field
+ *   - a length prefix framing what follows
  *
  * License: MIT No Attribution
  */
@@ -4755,143 +4756,6 @@ inline equal_new_expiry_message(new_expiry_message_read, new_expiry_message_writ
   skip
 }
 
-/* ---- Fragment Wrapper Message: 15 bytes -------------------------------------- */
-
-/* When multicast messages become too large to fit within a single packet, their serialized content will be split into byte fragments and sent within this Fragment Wrapper Message */
-typedef FragmentWrapperMessage {
-  byte total_length[2];
-  byte fragment_offset[2];
-  byte fragment_length[2];
-  byte fragment_bytes[9]
-};
-
-int fragment_wrapper_message_at;
-
-/* every byte of Fragment Wrapper Message set to one value */
-inline fill_fragment_wrapper_message(fragment_wrapper_message_record, fragment_wrapper_message_value) {
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.total_length[fragment_wrapper_message_at] = fragment_wrapper_message_value; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_offset[fragment_wrapper_message_at] = fragment_wrapper_message_value; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_length[fragment_wrapper_message_at] = fragment_wrapper_message_value; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 9 -> fragment_wrapper_message_record.fragment_bytes[fragment_wrapper_message_at] = fragment_wrapper_message_value; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Fragment Wrapper Message set to where it lies, so a field read out of place says so */
-inline ramp_fragment_wrapper_message(fragment_wrapper_message_record, fragment_wrapper_message_base) {
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.total_length[fragment_wrapper_message_at] = (fragment_wrapper_message_base + 0 + fragment_wrapper_message_at + 1) % 256; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_offset[fragment_wrapper_message_at] = (fragment_wrapper_message_base + 2 + fragment_wrapper_message_at + 1) % 256; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_length[fragment_wrapper_message_at] = (fragment_wrapper_message_base + 4 + fragment_wrapper_message_at + 1) % 256; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 9 -> fragment_wrapper_message_record.fragment_bytes[fragment_wrapper_message_at] = (fragment_wrapper_message_base + 6 + fragment_wrapper_message_at + 1) % 256; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Fragment Wrapper Message to the wire, 15 bytes from where the cursor stands */
-inline encode_fragment_wrapper_message(fragment_wrapper_message_record) {
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> wire[at] = fragment_wrapper_message_record.total_length[fragment_wrapper_message_at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> wire[at] = fragment_wrapper_message_record.fragment_offset[fragment_wrapper_message_at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> wire[at] = fragment_wrapper_message_record.fragment_length[fragment_wrapper_message_at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 9 -> wire[at] = fragment_wrapper_message_record.fragment_bytes[fragment_wrapper_message_at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Fragment Wrapper Message off the wire, 15 bytes from where the cursor stands */
-inline decode_fragment_wrapper_message(fragment_wrapper_message_record) {
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.total_length[fragment_wrapper_message_at] = wire[at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_offset[fragment_wrapper_message_at] = wire[at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> fragment_wrapper_message_record.fragment_length[fragment_wrapper_message_at] = wire[at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 9 -> fragment_wrapper_message_record.fragment_bytes[fragment_wrapper_message_at] = wire[at]; at = at + 1; fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Fragment Wrapper Message is what was written, byte for byte */
-inline equal_fragment_wrapper_message(fragment_wrapper_message_read, fragment_wrapper_message_written) {
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> assert(fragment_wrapper_message_read.total_length[fragment_wrapper_message_at] == fragment_wrapper_message_written.total_length[fragment_wrapper_message_at]); fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> assert(fragment_wrapper_message_read.fragment_offset[fragment_wrapper_message_at] == fragment_wrapper_message_written.fragment_offset[fragment_wrapper_message_at]); fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 2 -> assert(fragment_wrapper_message_read.fragment_length[fragment_wrapper_message_at] == fragment_wrapper_message_written.fragment_length[fragment_wrapper_message_at]); fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  fragment_wrapper_message_at = 0;
-  do
-  :: fragment_wrapper_message_at < 9 -> assert(fragment_wrapper_message_read.fragment_bytes[fragment_wrapper_message_at] == fragment_wrapper_message_written.fragment_bytes[fragment_wrapper_message_at]); fragment_wrapper_message_at = fragment_wrapper_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
 /* ---- Market Snapshot Order Message: 41 bytes --------------------------------- */
 
 /* This message is for orders in snapshot only. It is different from the order message for incremental updates. */
@@ -9322,37 +9186,6 @@ proctype check_new_expiry_message() {
   }
 }
 
-/* Fragment Wrapper Message: encoded, read back, and compared */
-proctype check_fragment_wrapper_message() {
-  FragmentWrapperMessage fragment_wrapper_message_sent;
-  FragmentWrapperMessage fragment_wrapper_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_fragment_wrapper_message(fragment_wrapper_message_sent, 0)
-  :: pattern == 1 -> fill_fragment_wrapper_message(fragment_wrapper_message_sent, 32)
-  :: pattern == 2 -> fill_fragment_wrapper_message(fragment_wrapper_message_sent, 255)
-  :: else -> ramp_fragment_wrapper_message(fragment_wrapper_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_fragment_wrapper_message(fragment_wrapper_message_sent);
-    assert(at == 15);
-    at = 0;
-    decode_fragment_wrapper_message(fragment_wrapper_message_got);
-    assert(at == 15);
-    equal_fragment_wrapper_message(fragment_wrapper_message_got, fragment_wrapper_message_sent)
-  }
-}
-
 /* Market Snapshot Order Message: encoded, read back, and compared */
 proctype check_market_snapshot_order_message() {
   MarketSnapshotOrderMessage market_snapshot_order_message_sent;
@@ -9872,7 +9705,6 @@ init {
   :: run check_strip_info_message()
   :: run check_interval_price_limit_notification_message()
   :: run check_new_expiry_message()
-  :: run check_fragment_wrapper_message()
   :: run check_market_snapshot_order_message()
   :: run check_add_or_modify_order_message()
   :: run check_delete_order_message()

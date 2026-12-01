@@ -19,8 +19,8 @@
  *   - a field read in bits
  *   - the dispatch that chooses a message by its type
  *   - a length prefix framing what follows
- *   - a run counted by a field
  *   - a run of a stated number of entries
+ *   - a run counted by a field
  *
  * License: MIT No Attribution
  */
@@ -1354,6 +1354,487 @@ inline equal_inner_header(inner_header_read, inner_header_written) {
   skip
 }
 
+/* ---- Sec Info: 30 bytes ------------------------------------------------------ */
+
+/* SEC_INFO */
+typedef SecInfo {
+  byte instrument_name[6];
+  byte symbol[10];
+  byte series[2];
+  byte expiry_date[4];
+  byte strike_price[4];
+  byte option_type[2];
+  byte ca_level[2]
+};
+
+int sec_info_at;
+
+/* every byte of Sec Info set to one value */
+inline fill_sec_info(sec_info_record, sec_info_value) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Sec Info set to where it lies, so a field read out of place says so */
+inline ramp_sec_info(sec_info_record, sec_info_base) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = (sec_info_base + 0 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = (sec_info_base + 6 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = (sec_info_base + 16 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = (sec_info_base + 18 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = (sec_info_base + 22 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = (sec_info_base + 26 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = (sec_info_base + 28 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info to the wire, 30 bytes from where the cursor stands */
+inline encode_sec_info(sec_info_record) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> wire[at] = sec_info_record.instrument_name[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> wire[at] = sec_info_record.symbol[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.series[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> wire[at] = sec_info_record.expiry_date[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> wire[at] = sec_info_record.strike_price[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.option_type[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> wire[at] = sec_info_record.ca_level[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Sec Info off the wire, 30 bytes from where the cursor stands */
+inline decode_sec_info(sec_info_record) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Sec Info is what was written, byte for byte */
+inline equal_sec_info(sec_info_read, sec_info_written) {
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 6 -> assert(sec_info_read.instrument_name[sec_info_at] == sec_info_written.instrument_name[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 10 -> assert(sec_info_read.symbol[sec_info_at] == sec_info_written.symbol[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.series[sec_info_at] == sec_info_written.series[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> assert(sec_info_read.expiry_date[sec_info_at] == sec_info_written.expiry_date[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 4 -> assert(sec_info_read.strike_price[sec_info_at] == sec_info_written.strike_price[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.option_type[sec_info_at] == sec_info_written.option_type[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  sec_info_at = 0;
+  do
+  :: sec_info_at < 2 -> assert(sec_info_read.ca_level[sec_info_at] == sec_info_written.ca_level[sec_info_at]); sec_info_at = sec_info_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Participant Master Change Message: 43 bytes ----------------------------- */
+
+/* Broadcasts a change to the participant master */
+typedef ParticipantMasterChangeMessage {
+  byte participant_id[12];
+  byte participant_name[25];
+  byte participant_status;
+  byte participant_update_date_time[4];
+  byte delete_flag
+};
+
+int participant_master_change_message_at;
+
+/* every byte of Participant Master Change Message set to one value */
+inline fill_participant_master_change_message(participant_master_change_message_record, participant_master_change_message_value) {
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 12 -> participant_master_change_message_record.participant_id[participant_master_change_message_at] = participant_master_change_message_value; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 25 -> participant_master_change_message_record.participant_name[participant_master_change_message_at] = participant_master_change_message_value; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.participant_status = participant_master_change_message_value;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 4 -> participant_master_change_message_record.participant_update_date_time[participant_master_change_message_at] = participant_master_change_message_value; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.delete_flag = participant_master_change_message_value;
+  skip
+}
+
+/* each byte of Participant Master Change Message set to where it lies, so a field read out of place says so */
+inline ramp_participant_master_change_message(participant_master_change_message_record, participant_master_change_message_base) {
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 12 -> participant_master_change_message_record.participant_id[participant_master_change_message_at] = (participant_master_change_message_base + 0 + participant_master_change_message_at + 1) % 256; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 25 -> participant_master_change_message_record.participant_name[participant_master_change_message_at] = (participant_master_change_message_base + 12 + participant_master_change_message_at + 1) % 256; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.participant_status = (participant_master_change_message_base + 37 + 1) % 256;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 4 -> participant_master_change_message_record.participant_update_date_time[participant_master_change_message_at] = (participant_master_change_message_base + 38 + participant_master_change_message_at + 1) % 256; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.delete_flag = (participant_master_change_message_base + 42 + 1) % 256;
+  skip
+}
+
+/* Participant Master Change Message to the wire, 43 bytes from where the cursor stands */
+inline encode_participant_master_change_message(participant_master_change_message_record) {
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 12 -> wire[at] = participant_master_change_message_record.participant_id[participant_master_change_message_at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 25 -> wire[at] = participant_master_change_message_record.participant_name[participant_master_change_message_at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = participant_master_change_message_record.participant_status; at = at + 1;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 4 -> wire[at] = participant_master_change_message_record.participant_update_date_time[participant_master_change_message_at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = participant_master_change_message_record.delete_flag; at = at + 1;
+  skip
+}
+
+/* Participant Master Change Message off the wire, 43 bytes from where the cursor stands */
+inline decode_participant_master_change_message(participant_master_change_message_record) {
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 12 -> participant_master_change_message_record.participant_id[participant_master_change_message_at] = wire[at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 25 -> participant_master_change_message_record.participant_name[participant_master_change_message_at] = wire[at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.participant_status = wire[at]; at = at + 1;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 4 -> participant_master_change_message_record.participant_update_date_time[participant_master_change_message_at] = wire[at]; at = at + 1; participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_record.delete_flag = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Participant Master Change Message is what was written, byte for byte */
+inline equal_participant_master_change_message(participant_master_change_message_read, participant_master_change_message_written) {
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 12 -> assert(participant_master_change_message_read.participant_id[participant_master_change_message_at] == participant_master_change_message_written.participant_id[participant_master_change_message_at]); participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 25 -> assert(participant_master_change_message_read.participant_name[participant_master_change_message_at] == participant_master_change_message_written.participant_name[participant_master_change_message_at]); participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  assert(participant_master_change_message_read.participant_status == participant_master_change_message_written.participant_status);
+  participant_master_change_message_at = 0;
+  do
+  :: participant_master_change_message_at < 4 -> assert(participant_master_change_message_read.participant_update_date_time[participant_master_change_message_at] == participant_master_change_message_written.participant_update_date_time[participant_master_change_message_at]); participant_master_change_message_at = participant_master_change_message_at + 1
+  :: else -> break
+  od;
+  assert(participant_master_change_message_read.delete_flag == participant_master_change_message_written.delete_flag);
+  skip
+}
+
+/* ---- Instrument Master Change Message: 38 bytes ------------------------------ */
+
+/* Broadcasts a change to the instrument master */
+typedef InstrumentMasterChangeMessage {
+  byte instrument_id[2];
+  byte instrument_name[6];
+  byte instrument_description[25];
+  byte instrument_update_time[4];
+  byte delete_flag
+};
+
+int instrument_master_change_message_at;
+
+/* every byte of Instrument Master Change Message set to one value */
+inline fill_instrument_master_change_message(instrument_master_change_message_record, instrument_master_change_message_value) {
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 2 -> instrument_master_change_message_record.instrument_id[instrument_master_change_message_at] = instrument_master_change_message_value; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 6 -> instrument_master_change_message_record.instrument_name[instrument_master_change_message_at] = instrument_master_change_message_value; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 25 -> instrument_master_change_message_record.instrument_description[instrument_master_change_message_at] = instrument_master_change_message_value; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 4 -> instrument_master_change_message_record.instrument_update_time[instrument_master_change_message_at] = instrument_master_change_message_value; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_record.delete_flag = instrument_master_change_message_value;
+  skip
+}
+
+/* each byte of Instrument Master Change Message set to where it lies, so a field read out of place says so */
+inline ramp_instrument_master_change_message(instrument_master_change_message_record, instrument_master_change_message_base) {
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 2 -> instrument_master_change_message_record.instrument_id[instrument_master_change_message_at] = (instrument_master_change_message_base + 0 + instrument_master_change_message_at + 1) % 256; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 6 -> instrument_master_change_message_record.instrument_name[instrument_master_change_message_at] = (instrument_master_change_message_base + 2 + instrument_master_change_message_at + 1) % 256; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 25 -> instrument_master_change_message_record.instrument_description[instrument_master_change_message_at] = (instrument_master_change_message_base + 8 + instrument_master_change_message_at + 1) % 256; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 4 -> instrument_master_change_message_record.instrument_update_time[instrument_master_change_message_at] = (instrument_master_change_message_base + 33 + instrument_master_change_message_at + 1) % 256; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_record.delete_flag = (instrument_master_change_message_base + 37 + 1) % 256;
+  skip
+}
+
+/* Instrument Master Change Message to the wire, 38 bytes from where the cursor stands */
+inline encode_instrument_master_change_message(instrument_master_change_message_record) {
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 2 -> wire[at] = instrument_master_change_message_record.instrument_id[instrument_master_change_message_at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 6 -> wire[at] = instrument_master_change_message_record.instrument_name[instrument_master_change_message_at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 25 -> wire[at] = instrument_master_change_message_record.instrument_description[instrument_master_change_message_at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 4 -> wire[at] = instrument_master_change_message_record.instrument_update_time[instrument_master_change_message_at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = instrument_master_change_message_record.delete_flag; at = at + 1;
+  skip
+}
+
+/* Instrument Master Change Message off the wire, 38 bytes from where the cursor stands */
+inline decode_instrument_master_change_message(instrument_master_change_message_record) {
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 2 -> instrument_master_change_message_record.instrument_id[instrument_master_change_message_at] = wire[at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 6 -> instrument_master_change_message_record.instrument_name[instrument_master_change_message_at] = wire[at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 25 -> instrument_master_change_message_record.instrument_description[instrument_master_change_message_at] = wire[at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 4 -> instrument_master_change_message_record.instrument_update_time[instrument_master_change_message_at] = wire[at]; at = at + 1; instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_record.delete_flag = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Instrument Master Change Message is what was written, byte for byte */
+inline equal_instrument_master_change_message(instrument_master_change_message_read, instrument_master_change_message_written) {
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 2 -> assert(instrument_master_change_message_read.instrument_id[instrument_master_change_message_at] == instrument_master_change_message_written.instrument_id[instrument_master_change_message_at]); instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 6 -> assert(instrument_master_change_message_read.instrument_name[instrument_master_change_message_at] == instrument_master_change_message_written.instrument_name[instrument_master_change_message_at]); instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 25 -> assert(instrument_master_change_message_read.instrument_description[instrument_master_change_message_at] == instrument_master_change_message_written.instrument_description[instrument_master_change_message_at]); instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  instrument_master_change_message_at = 0;
+  do
+  :: instrument_master_change_message_at < 4 -> assert(instrument_master_change_message_read.instrument_update_time[instrument_master_change_message_at] == instrument_master_change_message_written.instrument_update_time[instrument_master_change_message_at]); instrument_master_change_message_at = instrument_master_change_message_at + 1
+  :: else -> break
+  od;
+  assert(instrument_master_change_message_read.delete_flag == instrument_master_change_message_written.delete_flag);
+  skip
+}
+
 /* ---- Download Header: 40 bytes ----------------------------------------------- */
 
 /* MESSAGE_HEADER of the downloaded message */
@@ -1616,221 +2097,6 @@ inline equal_download_header(download_header_read, download_header_written) {
   download_header_at = 0;
   do
   :: download_header_at < 2 -> assert(download_header_read.inner_message_length[download_header_at] == download_header_written.inner_message_length[download_header_at]); download_header_at = download_header_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* ---- Sec Info: 30 bytes ------------------------------------------------------ */
-
-/* SEC_INFO */
-typedef SecInfo {
-  byte instrument_name[6];
-  byte symbol[10];
-  byte series[2];
-  byte expiry_date[4];
-  byte strike_price[4];
-  byte option_type[2];
-  byte ca_level[2]
-};
-
-int sec_info_at;
-
-/* every byte of Sec Info set to one value */
-inline fill_sec_info(sec_info_record, sec_info_value) {
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = sec_info_value; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Sec Info set to where it lies, so a field read out of place says so */
-inline ramp_sec_info(sec_info_record, sec_info_base) {
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = (sec_info_base + 0 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = (sec_info_base + 6 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = (sec_info_base + 16 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = (sec_info_base + 18 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = (sec_info_base + 22 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = (sec_info_base + 26 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = (sec_info_base + 28 + sec_info_at + 1) % 256; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Sec Info to the wire, 30 bytes from where the cursor stands */
-inline encode_sec_info(sec_info_record) {
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 6 -> wire[at] = sec_info_record.instrument_name[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 10 -> wire[at] = sec_info_record.symbol[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> wire[at] = sec_info_record.series[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> wire[at] = sec_info_record.expiry_date[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> wire[at] = sec_info_record.strike_price[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> wire[at] = sec_info_record.option_type[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> wire[at] = sec_info_record.ca_level[sec_info_at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Sec Info off the wire, 30 bytes from where the cursor stands */
-inline decode_sec_info(sec_info_record) {
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 6 -> sec_info_record.instrument_name[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 10 -> sec_info_record.symbol[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.series[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.expiry_date[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> sec_info_record.strike_price[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.option_type[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> sec_info_record.ca_level[sec_info_at] = wire[at]; at = at + 1; sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Sec Info is what was written, byte for byte */
-inline equal_sec_info(sec_info_read, sec_info_written) {
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 6 -> assert(sec_info_read.instrument_name[sec_info_at] == sec_info_written.instrument_name[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 10 -> assert(sec_info_read.symbol[sec_info_at] == sec_info_written.symbol[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> assert(sec_info_read.series[sec_info_at] == sec_info_written.series[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> assert(sec_info_read.expiry_date[sec_info_at] == sec_info_written.expiry_date[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 4 -> assert(sec_info_read.strike_price[sec_info_at] == sec_info_written.strike_price[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> assert(sec_info_read.option_type[sec_info_at] == sec_info_written.option_type[sec_info_at]); sec_info_at = sec_info_at + 1
-  :: else -> break
-  od;
-  sec_info_at = 0;
-  do
-  :: sec_info_at < 2 -> assert(sec_info_read.ca_level[sec_info_at] == sec_info_written.ca_level[sec_info_at]); sec_info_at = sec_info_at + 1
   :: else -> break
   od;
   skip
@@ -3570,7 +3836,7 @@ inline equal_box_sign_on_request_out_message(box_sign_on_request_out_message_rea
 /* Signals the start or end of an outage on one or all matching engine streams */
 typedef ContingencyBroadcastMessage {
   byte stream_number[2];
-  byte status[2];
+  byte outage_status[2];
   byte reserved_200[200]
 };
 
@@ -3585,7 +3851,7 @@ inline fill_contingency_broadcast_message(contingency_broadcast_message_record, 
   od;
   contingency_broadcast_message_at = 0;
   do
-  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.status[contingency_broadcast_message_at] = contingency_broadcast_message_value; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = contingency_broadcast_message_value; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
   :: else -> break
   od;
   contingency_broadcast_message_at = 0;
@@ -3605,7 +3871,7 @@ inline ramp_contingency_broadcast_message(contingency_broadcast_message_record, 
   od;
   contingency_broadcast_message_at = 0;
   do
-  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.status[contingency_broadcast_message_at] = (contingency_broadcast_message_base + 2 + contingency_broadcast_message_at + 1) % 256; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = (contingency_broadcast_message_base + 2 + contingency_broadcast_message_at + 1) % 256; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
   :: else -> break
   od;
   contingency_broadcast_message_at = 0;
@@ -3625,7 +3891,7 @@ inline encode_contingency_broadcast_message(contingency_broadcast_message_record
   od;
   contingency_broadcast_message_at = 0;
   do
-  :: contingency_broadcast_message_at < 2 -> wire[at] = contingency_broadcast_message_record.status[contingency_broadcast_message_at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: contingency_broadcast_message_at < 2 -> wire[at] = contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
   :: else -> break
   od;
   contingency_broadcast_message_at = 0;
@@ -3645,7 +3911,7 @@ inline decode_contingency_broadcast_message(contingency_broadcast_message_record
   od;
   contingency_broadcast_message_at = 0;
   do
-  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.status[contingency_broadcast_message_at] = wire[at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = wire[at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
   :: else -> break
   od;
   contingency_broadcast_message_at = 0;
@@ -3665,7 +3931,7 @@ inline equal_contingency_broadcast_message(contingency_broadcast_message_read, c
   od;
   contingency_broadcast_message_at = 0;
   do
-  :: contingency_broadcast_message_at < 2 -> assert(contingency_broadcast_message_read.status[contingency_broadcast_message_at] == contingency_broadcast_message_written.status[contingency_broadcast_message_at]); contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: contingency_broadcast_message_at < 2 -> assert(contingency_broadcast_message_read.outage_status[contingency_broadcast_message_at] == contingency_broadcast_message_written.outage_status[contingency_broadcast_message_at]); contingency_broadcast_message_at = contingency_broadcast_message_at + 1
   :: else -> break
   od;
   contingency_broadcast_message_at = 0;
@@ -3988,6 +4254,655 @@ inline equal_user_address_unlock_approve_message(user_address_unlock_approve_mes
   skip
 }
 
+/* ---- Error Response Message: 142 bytes --------------------------------------- */
+
+/* Describes an error returned for a request */
+typedef ErrorResponseMessage {
+  byte key[14];
+  byte error_message[128]
+};
+
+int error_response_message_at;
+
+/* every byte of Error Response Message set to one value */
+inline fill_error_response_message(error_response_message_record, error_response_message_value) {
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 14 -> error_response_message_record.key[error_response_message_at] = error_response_message_value; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 128 -> error_response_message_record.error_message[error_response_message_at] = error_response_message_value; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Error Response Message set to where it lies, so a field read out of place says so */
+inline ramp_error_response_message(error_response_message_record, error_response_message_base) {
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 14 -> error_response_message_record.key[error_response_message_at] = (error_response_message_base + 0 + error_response_message_at + 1) % 256; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 128 -> error_response_message_record.error_message[error_response_message_at] = (error_response_message_base + 14 + error_response_message_at + 1) % 256; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Error Response Message to the wire, 142 bytes from where the cursor stands */
+inline encode_error_response_message(error_response_message_record) {
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 14 -> wire[at] = error_response_message_record.key[error_response_message_at]; at = at + 1; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 128 -> wire[at] = error_response_message_record.error_message[error_response_message_at]; at = at + 1; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Error Response Message off the wire, 142 bytes from where the cursor stands */
+inline decode_error_response_message(error_response_message_record) {
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 14 -> error_response_message_record.key[error_response_message_at] = wire[at]; at = at + 1; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 128 -> error_response_message_record.error_message[error_response_message_at] = wire[at]; at = at + 1; error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Error Response Message is what was written, byte for byte */
+inline equal_error_response_message(error_response_message_read, error_response_message_written) {
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 14 -> assert(error_response_message_read.key[error_response_message_at] == error_response_message_written.key[error_response_message_at]); error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  error_response_message_at = 0;
+  do
+  :: error_response_message_at < 128 -> assert(error_response_message_read.error_message[error_response_message_at] == error_response_message_written.error_message[error_response_message_at]); error_response_message_at = error_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Reset User Password Response Message: 18 bytes -------------------------- */
+
+/* Confirms a reset of the user password */
+typedef ResetUserPasswordResponseMessage {
+  byte user_id[4];
+  byte reserved_14[14]
+};
+
+int reset_user_password_response_message_at;
+
+/* every byte of Reset User Password Response Message set to one value */
+inline fill_reset_user_password_response_message(reset_user_password_response_message_record, reset_user_password_response_message_value) {
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 4 -> reset_user_password_response_message_record.user_id[reset_user_password_response_message_at] = reset_user_password_response_message_value; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 14 -> reset_user_password_response_message_record.reserved_14[reset_user_password_response_message_at] = reset_user_password_response_message_value; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Reset User Password Response Message set to where it lies, so a field read out of place says so */
+inline ramp_reset_user_password_response_message(reset_user_password_response_message_record, reset_user_password_response_message_base) {
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 4 -> reset_user_password_response_message_record.user_id[reset_user_password_response_message_at] = (reset_user_password_response_message_base + 0 + reset_user_password_response_message_at + 1) % 256; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 14 -> reset_user_password_response_message_record.reserved_14[reset_user_password_response_message_at] = (reset_user_password_response_message_base + 4 + reset_user_password_response_message_at + 1) % 256; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Reset User Password Response Message to the wire, 18 bytes from where the cursor stands */
+inline encode_reset_user_password_response_message(reset_user_password_response_message_record) {
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 4 -> wire[at] = reset_user_password_response_message_record.user_id[reset_user_password_response_message_at]; at = at + 1; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 14 -> wire[at] = reset_user_password_response_message_record.reserved_14[reset_user_password_response_message_at]; at = at + 1; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Reset User Password Response Message off the wire, 18 bytes from where the cursor stands */
+inline decode_reset_user_password_response_message(reset_user_password_response_message_record) {
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 4 -> reset_user_password_response_message_record.user_id[reset_user_password_response_message_at] = wire[at]; at = at + 1; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 14 -> reset_user_password_response_message_record.reserved_14[reset_user_password_response_message_at] = wire[at]; at = at + 1; reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Reset User Password Response Message is what was written, byte for byte */
+inline equal_reset_user_password_response_message(reset_user_password_response_message_read, reset_user_password_response_message_written) {
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 4 -> assert(reset_user_password_response_message_read.user_id[reset_user_password_response_message_at] == reset_user_password_response_message_written.user_id[reset_user_password_response_message_at]); reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  reset_user_password_response_message_at = 0;
+  do
+  :: reset_user_password_response_message_at < 14 -> assert(reset_user_password_response_message_read.reserved_14[reset_user_password_response_message_at] == reset_user_password_response_message_written.reserved_14[reset_user_password_response_message_at]); reset_user_password_response_message_at = reset_user_password_response_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Trade Inquiry Message: 194 bytes ---------------------------------------- */
+
+/* Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation */
+typedef TradeInquiryMessage {
+  byte token_no[4];
+  ContractDesc contract_desc;
+  byte fill_number[4];
+  byte fill_quantity[4];
+  byte fill_price[4];
+  byte mkt_type;
+  byte buy_open_close;
+  byte reserved_4[4];
+  byte buy_broker_id[5];
+  byte sell_broker_id[5];
+  byte trader_id[4];
+  byte requested_by;
+  byte sell_open_close;
+  byte buy_account_number[10];
+  byte sell_account_number[10];
+  byte reserved_24[24];
+  byte reserved_2[2];
+  byte second_reserved_2[2];
+  byte buy_pan[10];
+  byte sell_pan[10];
+  byte reserved_60[60]
+};
+
+int trade_inquiry_message_at;
+
+/* every byte of Trade Inquiry Message set to one value */
+inline fill_trade_inquiry_message(trade_inquiry_message_record, trade_inquiry_message_value) {
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.token_no[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  fill_contract_desc(trade_inquiry_message_record.contract_desc, trade_inquiry_message_value);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_number[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_quantity[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_price[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.mkt_type = trade_inquiry_message_value;
+  trade_inquiry_message_record.buy_open_close = trade_inquiry_message_value;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.reserved_4[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.buy_broker_id[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.sell_broker_id[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.trader_id[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.requested_by = trade_inquiry_message_value;
+  trade_inquiry_message_record.sell_open_close = trade_inquiry_message_value;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_account_number[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_account_number[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 24 -> trade_inquiry_message_record.reserved_24[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.reserved_2[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.second_reserved_2[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_pan[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_pan[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 60 -> trade_inquiry_message_record.reserved_60[trade_inquiry_message_at] = trade_inquiry_message_value; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Trade Inquiry Message set to where it lies, so a field read out of place says so */
+inline ramp_trade_inquiry_message(trade_inquiry_message_record, trade_inquiry_message_base) {
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.token_no[trade_inquiry_message_at] = (trade_inquiry_message_base + 0 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  ramp_contract_desc(trade_inquiry_message_record.contract_desc, trade_inquiry_message_base + 4);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_number[trade_inquiry_message_at] = (trade_inquiry_message_base + 32 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_quantity[trade_inquiry_message_at] = (trade_inquiry_message_base + 36 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_price[trade_inquiry_message_at] = (trade_inquiry_message_base + 40 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.mkt_type = (trade_inquiry_message_base + 44 + 1) % 256;
+  trade_inquiry_message_record.buy_open_close = (trade_inquiry_message_base + 45 + 1) % 256;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.reserved_4[trade_inquiry_message_at] = (trade_inquiry_message_base + 46 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.buy_broker_id[trade_inquiry_message_at] = (trade_inquiry_message_base + 50 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.sell_broker_id[trade_inquiry_message_at] = (trade_inquiry_message_base + 55 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.trader_id[trade_inquiry_message_at] = (trade_inquiry_message_base + 60 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.requested_by = (trade_inquiry_message_base + 64 + 1) % 256;
+  trade_inquiry_message_record.sell_open_close = (trade_inquiry_message_base + 65 + 1) % 256;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_account_number[trade_inquiry_message_at] = (trade_inquiry_message_base + 66 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_account_number[trade_inquiry_message_at] = (trade_inquiry_message_base + 76 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 24 -> trade_inquiry_message_record.reserved_24[trade_inquiry_message_at] = (trade_inquiry_message_base + 86 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.reserved_2[trade_inquiry_message_at] = (trade_inquiry_message_base + 110 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.second_reserved_2[trade_inquiry_message_at] = (trade_inquiry_message_base + 112 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_pan[trade_inquiry_message_at] = (trade_inquiry_message_base + 114 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_pan[trade_inquiry_message_at] = (trade_inquiry_message_base + 124 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 60 -> trade_inquiry_message_record.reserved_60[trade_inquiry_message_at] = (trade_inquiry_message_base + 134 + trade_inquiry_message_at + 1) % 256; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Trade Inquiry Message to the wire, 194 bytes from where the cursor stands */
+inline encode_trade_inquiry_message(trade_inquiry_message_record) {
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.token_no[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  encode_contract_desc(trade_inquiry_message_record.contract_desc);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.fill_number[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.fill_quantity[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.fill_price[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = trade_inquiry_message_record.mkt_type; at = at + 1;
+  wire[at] = trade_inquiry_message_record.buy_open_close; at = at + 1;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.reserved_4[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> wire[at] = trade_inquiry_message_record.buy_broker_id[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> wire[at] = trade_inquiry_message_record.sell_broker_id[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> wire[at] = trade_inquiry_message_record.trader_id[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = trade_inquiry_message_record.requested_by; at = at + 1;
+  wire[at] = trade_inquiry_message_record.sell_open_close; at = at + 1;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> wire[at] = trade_inquiry_message_record.buy_account_number[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> wire[at] = trade_inquiry_message_record.sell_account_number[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 24 -> wire[at] = trade_inquiry_message_record.reserved_24[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> wire[at] = trade_inquiry_message_record.reserved_2[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> wire[at] = trade_inquiry_message_record.second_reserved_2[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> wire[at] = trade_inquiry_message_record.buy_pan[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> wire[at] = trade_inquiry_message_record.sell_pan[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 60 -> wire[at] = trade_inquiry_message_record.reserved_60[trade_inquiry_message_at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Trade Inquiry Message off the wire, 194 bytes from where the cursor stands */
+inline decode_trade_inquiry_message(trade_inquiry_message_record) {
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.token_no[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  decode_contract_desc(trade_inquiry_message_record.contract_desc);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_number[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_quantity[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.fill_price[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.mkt_type = wire[at]; at = at + 1;
+  trade_inquiry_message_record.buy_open_close = wire[at]; at = at + 1;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.reserved_4[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.buy_broker_id[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> trade_inquiry_message_record.sell_broker_id[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> trade_inquiry_message_record.trader_id[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_record.requested_by = wire[at]; at = at + 1;
+  trade_inquiry_message_record.sell_open_close = wire[at]; at = at + 1;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_account_number[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_account_number[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 24 -> trade_inquiry_message_record.reserved_24[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.reserved_2[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> trade_inquiry_message_record.second_reserved_2[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.buy_pan[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> trade_inquiry_message_record.sell_pan[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 60 -> trade_inquiry_message_record.reserved_60[trade_inquiry_message_at] = wire[at]; at = at + 1; trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Trade Inquiry Message is what was written, byte for byte */
+inline equal_trade_inquiry_message(trade_inquiry_message_read, trade_inquiry_message_written) {
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.token_no[trade_inquiry_message_at] == trade_inquiry_message_written.token_no[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  equal_contract_desc(trade_inquiry_message_read.contract_desc, trade_inquiry_message_written.contract_desc);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.fill_number[trade_inquiry_message_at] == trade_inquiry_message_written.fill_number[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.fill_quantity[trade_inquiry_message_at] == trade_inquiry_message_written.fill_quantity[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.fill_price[trade_inquiry_message_at] == trade_inquiry_message_written.fill_price[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  assert(trade_inquiry_message_read.mkt_type == trade_inquiry_message_written.mkt_type);
+  assert(trade_inquiry_message_read.buy_open_close == trade_inquiry_message_written.buy_open_close);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.reserved_4[trade_inquiry_message_at] == trade_inquiry_message_written.reserved_4[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> assert(trade_inquiry_message_read.buy_broker_id[trade_inquiry_message_at] == trade_inquiry_message_written.buy_broker_id[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 5 -> assert(trade_inquiry_message_read.sell_broker_id[trade_inquiry_message_at] == trade_inquiry_message_written.sell_broker_id[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 4 -> assert(trade_inquiry_message_read.trader_id[trade_inquiry_message_at] == trade_inquiry_message_written.trader_id[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  assert(trade_inquiry_message_read.requested_by == trade_inquiry_message_written.requested_by);
+  assert(trade_inquiry_message_read.sell_open_close == trade_inquiry_message_written.sell_open_close);
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> assert(trade_inquiry_message_read.buy_account_number[trade_inquiry_message_at] == trade_inquiry_message_written.buy_account_number[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> assert(trade_inquiry_message_read.sell_account_number[trade_inquiry_message_at] == trade_inquiry_message_written.sell_account_number[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 24 -> assert(trade_inquiry_message_read.reserved_24[trade_inquiry_message_at] == trade_inquiry_message_written.reserved_24[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> assert(trade_inquiry_message_read.reserved_2[trade_inquiry_message_at] == trade_inquiry_message_written.reserved_2[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 2 -> assert(trade_inquiry_message_read.second_reserved_2[trade_inquiry_message_at] == trade_inquiry_message_written.second_reserved_2[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> assert(trade_inquiry_message_read.buy_pan[trade_inquiry_message_at] == trade_inquiry_message_written.buy_pan[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 10 -> assert(trade_inquiry_message_read.sell_pan[trade_inquiry_message_at] == trade_inquiry_message_written.sell_pan[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  trade_inquiry_message_at = 0;
+  do
+  :: trade_inquiry_message_at < 60 -> assert(trade_inquiry_message_read.reserved_60[trade_inquiry_message_at] == trade_inquiry_message_written.reserved_60[trade_inquiry_message_at]); trade_inquiry_message_at = trade_inquiry_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- What spin checks -------------------------------------------------------- */
 
 /* Message Header: encoded, read back, and compared */
@@ -4300,37 +5215,6 @@ proctype check_inner_header() {
   }
 }
 
-/* Download Header: encoded, read back, and compared */
-proctype check_download_header() {
-  DownloadHeader download_header_sent;
-  DownloadHeader download_header_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_download_header(download_header_sent, 0)
-  :: pattern == 1 -> fill_download_header(download_header_sent, 32)
-  :: pattern == 2 -> fill_download_header(download_header_sent, 255)
-  :: else -> ramp_download_header(download_header_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_download_header(download_header_sent);
-    assert(at == 40);
-    at = 0;
-    decode_download_header(download_header_got);
-    assert(at == 40);
-    equal_download_header(download_header_got, download_header_sent)
-  }
-}
-
 /* Sec Info: encoded, read back, and compared */
 proctype check_sec_info() {
   SecInfo sec_info_sent;
@@ -4359,6 +5243,99 @@ proctype check_sec_info() {
     decode_sec_info(sec_info_got);
     assert(at == 30);
     equal_sec_info(sec_info_got, sec_info_sent)
+  }
+}
+
+/* Participant Master Change Message: encoded, read back, and compared */
+proctype check_participant_master_change_message() {
+  ParticipantMasterChangeMessage participant_master_change_message_sent;
+  ParticipantMasterChangeMessage participant_master_change_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_participant_master_change_message(participant_master_change_message_sent, 0)
+  :: pattern == 1 -> fill_participant_master_change_message(participant_master_change_message_sent, 32)
+  :: pattern == 2 -> fill_participant_master_change_message(participant_master_change_message_sent, 255)
+  :: else -> ramp_participant_master_change_message(participant_master_change_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_participant_master_change_message(participant_master_change_message_sent);
+    assert(at == 43);
+    at = 0;
+    decode_participant_master_change_message(participant_master_change_message_got);
+    assert(at == 43);
+    equal_participant_master_change_message(participant_master_change_message_got, participant_master_change_message_sent)
+  }
+}
+
+/* Instrument Master Change Message: encoded, read back, and compared */
+proctype check_instrument_master_change_message() {
+  InstrumentMasterChangeMessage instrument_master_change_message_sent;
+  InstrumentMasterChangeMessage instrument_master_change_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_instrument_master_change_message(instrument_master_change_message_sent, 0)
+  :: pattern == 1 -> fill_instrument_master_change_message(instrument_master_change_message_sent, 32)
+  :: pattern == 2 -> fill_instrument_master_change_message(instrument_master_change_message_sent, 255)
+  :: else -> ramp_instrument_master_change_message(instrument_master_change_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_instrument_master_change_message(instrument_master_change_message_sent);
+    assert(at == 38);
+    at = 0;
+    decode_instrument_master_change_message(instrument_master_change_message_got);
+    assert(at == 38);
+    equal_instrument_master_change_message(instrument_master_change_message_got, instrument_master_change_message_sent)
+  }
+}
+
+/* Download Header: encoded, read back, and compared */
+proctype check_download_header() {
+  DownloadHeader download_header_sent;
+  DownloadHeader download_header_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_download_header(download_header_sent, 0)
+  :: pattern == 1 -> fill_download_header(download_header_sent, 32)
+  :: pattern == 2 -> fill_download_header(download_header_sent, 255)
+  :: else -> ramp_download_header(download_header_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_download_header(download_header_sent);
+    assert(at == 40);
+    at = 0;
+    decode_download_header(download_header_got);
+    assert(at == 40);
+    equal_download_header(download_header_got, download_header_sent)
   }
 }
 
@@ -4858,6 +5835,99 @@ proctype check_user_address_unlock_approve_message() {
   }
 }
 
+/* Error Response Message: encoded, read back, and compared */
+proctype check_error_response_message() {
+  ErrorResponseMessage error_response_message_sent;
+  ErrorResponseMessage error_response_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_error_response_message(error_response_message_sent, 0)
+  :: pattern == 1 -> fill_error_response_message(error_response_message_sent, 32)
+  :: pattern == 2 -> fill_error_response_message(error_response_message_sent, 255)
+  :: else -> ramp_error_response_message(error_response_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_error_response_message(error_response_message_sent);
+    assert(at == 142);
+    at = 0;
+    decode_error_response_message(error_response_message_got);
+    assert(at == 142);
+    equal_error_response_message(error_response_message_got, error_response_message_sent)
+  }
+}
+
+/* Reset User Password Response Message: encoded, read back, and compared */
+proctype check_reset_user_password_response_message() {
+  ResetUserPasswordResponseMessage reset_user_password_response_message_sent;
+  ResetUserPasswordResponseMessage reset_user_password_response_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_reset_user_password_response_message(reset_user_password_response_message_sent, 0)
+  :: pattern == 1 -> fill_reset_user_password_response_message(reset_user_password_response_message_sent, 32)
+  :: pattern == 2 -> fill_reset_user_password_response_message(reset_user_password_response_message_sent, 255)
+  :: else -> ramp_reset_user_password_response_message(reset_user_password_response_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_reset_user_password_response_message(reset_user_password_response_message_sent);
+    assert(at == 18);
+    at = 0;
+    decode_reset_user_password_response_message(reset_user_password_response_message_got);
+    assert(at == 18);
+    equal_reset_user_password_response_message(reset_user_password_response_message_got, reset_user_password_response_message_sent)
+  }
+}
+
+/* Trade Inquiry Message: encoded, read back, and compared */
+proctype check_trade_inquiry_message() {
+  TradeInquiryMessage trade_inquiry_message_sent;
+  TradeInquiryMessage trade_inquiry_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_trade_inquiry_message(trade_inquiry_message_sent, 0)
+  :: pattern == 1 -> fill_trade_inquiry_message(trade_inquiry_message_sent, 32)
+  :: pattern == 2 -> fill_trade_inquiry_message(trade_inquiry_message_sent, 255)
+  :: else -> ramp_trade_inquiry_message(trade_inquiry_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_trade_inquiry_message(trade_inquiry_message_sent);
+    assert(at == 194);
+    at = 0;
+    decode_trade_inquiry_message(trade_inquiry_message_got);
+    assert(at == 194);
+    equal_trade_inquiry_message(trade_inquiry_message_got, trade_inquiry_message_sent)
+  }
+}
+
 /* one checking process, chosen nondeterministically, so every one of them runs */
 init {
   if
@@ -4871,8 +5941,10 @@ init {
   :: run check_update_local_database_header_message()
   :: run check_update_local_database_trailer_message()
   :: run check_inner_header()
-  :: run check_download_header()
   :: run check_sec_info()
+  :: run check_participant_master_change_message()
+  :: run check_instrument_master_change_message()
+  :: run check_download_header()
   :: run check_reference_price_contract()
   :: run check_contract_desc()
   :: run check_control_message_to_trader_message()
@@ -4889,5 +5961,8 @@ init {
   :: run check_user_trade_modify_cancel_status_change_response_message()
   :: run check_user_address_unlock_confirm_message()
   :: run check_user_address_unlock_approve_message()
+  :: run check_error_response_message()
+  :: run check_reset_user_password_response_message()
+  :: run check_trade_inquiry_message()
   fi
 }

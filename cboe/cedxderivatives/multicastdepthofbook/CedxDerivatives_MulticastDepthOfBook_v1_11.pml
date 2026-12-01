@@ -1026,7 +1026,7 @@ inline equal_order_executed_at_price_size_message(order_executed_at_price_size_m
 typedef ReduceSizeLongMessage {
   byte time_offset[4];
   byte order_id[8];
-  byte canceled_contracts_long[4]
+  byte cancelled_contracts_long[4]
 };
 
 int reduce_size_long_message_at;
@@ -1045,7 +1045,7 @@ inline fill_reduce_size_long_message(reduce_size_long_message_record, reduce_siz
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_contracts_long[reduce_size_long_message_at] = reduce_size_long_message_value; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_contracts_long[reduce_size_long_message_at] = reduce_size_long_message_value; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1065,7 +1065,7 @@ inline ramp_reduce_size_long_message(reduce_size_long_message_record, reduce_siz
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_contracts_long[reduce_size_long_message_at] = (reduce_size_long_message_base + 12 + reduce_size_long_message_at + 1) % 256; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_contracts_long[reduce_size_long_message_at] = (reduce_size_long_message_base + 12 + reduce_size_long_message_at + 1) % 256; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1085,7 +1085,7 @@ inline encode_reduce_size_long_message(reduce_size_long_message_record) {
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> wire[at] = reduce_size_long_message_record.canceled_contracts_long[reduce_size_long_message_at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> wire[at] = reduce_size_long_message_record.cancelled_contracts_long[reduce_size_long_message_at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1105,7 +1105,7 @@ inline decode_reduce_size_long_message(reduce_size_long_message_record) {
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.canceled_contracts_long[reduce_size_long_message_at] = wire[at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> reduce_size_long_message_record.cancelled_contracts_long[reduce_size_long_message_at] = wire[at]; at = at + 1; reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1125,7 +1125,7 @@ inline equal_reduce_size_long_message(reduce_size_long_message_read, reduce_size
   od;
   reduce_size_long_message_at = 0;
   do
-  :: reduce_size_long_message_at < 4 -> assert(reduce_size_long_message_read.canceled_contracts_long[reduce_size_long_message_at] == reduce_size_long_message_written.canceled_contracts_long[reduce_size_long_message_at]); reduce_size_long_message_at = reduce_size_long_message_at + 1
+  :: reduce_size_long_message_at < 4 -> assert(reduce_size_long_message_read.cancelled_contracts_long[reduce_size_long_message_at] == reduce_size_long_message_written.cancelled_contracts_long[reduce_size_long_message_at]); reduce_size_long_message_at = reduce_size_long_message_at + 1
   :: else -> break
   od;
   skip
@@ -1137,7 +1137,7 @@ inline equal_reduce_size_long_message(reduce_size_long_message_read, reduce_size
 typedef ReduceSizeShortMessage {
   byte time_offset[4];
   byte order_id[8];
-  byte canceled_contracts_short[2]
+  byte cancelled_contracts_short[2]
 };
 
 int reduce_size_short_message_at;
@@ -1156,7 +1156,7 @@ inline fill_reduce_size_short_message(reduce_size_short_message_record, reduce_s
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_contracts_short[reduce_size_short_message_at] = reduce_size_short_message_value; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_contracts_short[reduce_size_short_message_at] = reduce_size_short_message_value; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1176,7 +1176,7 @@ inline ramp_reduce_size_short_message(reduce_size_short_message_record, reduce_s
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_contracts_short[reduce_size_short_message_at] = (reduce_size_short_message_base + 12 + reduce_size_short_message_at + 1) % 256; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_contracts_short[reduce_size_short_message_at] = (reduce_size_short_message_base + 12 + reduce_size_short_message_at + 1) % 256; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1196,7 +1196,7 @@ inline encode_reduce_size_short_message(reduce_size_short_message_record) {
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> wire[at] = reduce_size_short_message_record.canceled_contracts_short[reduce_size_short_message_at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> wire[at] = reduce_size_short_message_record.cancelled_contracts_short[reduce_size_short_message_at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1216,7 +1216,7 @@ inline decode_reduce_size_short_message(reduce_size_short_message_record) {
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.canceled_contracts_short[reduce_size_short_message_at] = wire[at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> reduce_size_short_message_record.cancelled_contracts_short[reduce_size_short_message_at] = wire[at]; at = at + 1; reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip
@@ -1236,7 +1236,7 @@ inline equal_reduce_size_short_message(reduce_size_short_message_read, reduce_si
   od;
   reduce_size_short_message_at = 0;
   do
-  :: reduce_size_short_message_at < 2 -> assert(reduce_size_short_message_read.canceled_contracts_short[reduce_size_short_message_at] == reduce_size_short_message_written.canceled_contracts_short[reduce_size_short_message_at]); reduce_size_short_message_at = reduce_size_short_message_at + 1
+  :: reduce_size_short_message_at < 2 -> assert(reduce_size_short_message_read.cancelled_contracts_short[reduce_size_short_message_at] == reduce_size_short_message_written.cancelled_contracts_short[reduce_size_short_message_at]); reduce_size_short_message_at = reduce_size_short_message_at + 1
   :: else -> break
   od;
   skip

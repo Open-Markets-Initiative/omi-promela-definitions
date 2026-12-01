@@ -2875,7 +2875,7 @@ typedef OrderCancelMessage {
   byte tracking_number[2];
   byte timestamp[6];
   byte order_reference_number[8];
-  byte canceled_shares[4]
+  byte cancelled_shares[4]
 };
 
 int order_cancel_message_at;
@@ -2904,7 +2904,7 @@ inline fill_order_cancel_message(order_cancel_message_record, order_cancel_messa
   od;
   order_cancel_message_at = 0;
   do
-  :: order_cancel_message_at < 4 -> order_cancel_message_record.canceled_shares[order_cancel_message_at] = order_cancel_message_value; order_cancel_message_at = order_cancel_message_at + 1
+  :: order_cancel_message_at < 4 -> order_cancel_message_record.cancelled_shares[order_cancel_message_at] = order_cancel_message_value; order_cancel_message_at = order_cancel_message_at + 1
   :: else -> break
   od;
   skip
@@ -2934,7 +2934,7 @@ inline ramp_order_cancel_message(order_cancel_message_record, order_cancel_messa
   od;
   order_cancel_message_at = 0;
   do
-  :: order_cancel_message_at < 4 -> order_cancel_message_record.canceled_shares[order_cancel_message_at] = (order_cancel_message_base + 18 + order_cancel_message_at + 1) % 256; order_cancel_message_at = order_cancel_message_at + 1
+  :: order_cancel_message_at < 4 -> order_cancel_message_record.cancelled_shares[order_cancel_message_at] = (order_cancel_message_base + 18 + order_cancel_message_at + 1) % 256; order_cancel_message_at = order_cancel_message_at + 1
   :: else -> break
   od;
   skip
@@ -2964,7 +2964,7 @@ inline encode_order_cancel_message(order_cancel_message_record) {
   od;
   order_cancel_message_at = 0;
   do
-  :: order_cancel_message_at < 4 -> wire[at] = order_cancel_message_record.canceled_shares[order_cancel_message_at]; at = at + 1; order_cancel_message_at = order_cancel_message_at + 1
+  :: order_cancel_message_at < 4 -> wire[at] = order_cancel_message_record.cancelled_shares[order_cancel_message_at]; at = at + 1; order_cancel_message_at = order_cancel_message_at + 1
   :: else -> break
   od;
   skip
@@ -2994,7 +2994,7 @@ inline decode_order_cancel_message(order_cancel_message_record) {
   od;
   order_cancel_message_at = 0;
   do
-  :: order_cancel_message_at < 4 -> order_cancel_message_record.canceled_shares[order_cancel_message_at] = wire[at]; at = at + 1; order_cancel_message_at = order_cancel_message_at + 1
+  :: order_cancel_message_at < 4 -> order_cancel_message_record.cancelled_shares[order_cancel_message_at] = wire[at]; at = at + 1; order_cancel_message_at = order_cancel_message_at + 1
   :: else -> break
   od;
   skip
@@ -3024,7 +3024,7 @@ inline equal_order_cancel_message(order_cancel_message_read, order_cancel_messag
   od;
   order_cancel_message_at = 0;
   do
-  :: order_cancel_message_at < 4 -> assert(order_cancel_message_read.canceled_shares[order_cancel_message_at] == order_cancel_message_written.canceled_shares[order_cancel_message_at]); order_cancel_message_at = order_cancel_message_at + 1
+  :: order_cancel_message_at < 4 -> assert(order_cancel_message_read.cancelled_shares[order_cancel_message_at] == order_cancel_message_written.cancelled_shares[order_cancel_message_at]); order_cancel_message_at = order_cancel_message_at + 1
   :: else -> break
   od;
   skip

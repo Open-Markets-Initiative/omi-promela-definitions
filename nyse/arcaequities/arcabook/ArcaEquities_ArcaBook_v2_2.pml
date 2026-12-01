@@ -523,7 +523,7 @@ typedef ModifyOrderMessage {
   byte volume[4];
   byte side;
   byte order_idgtc_indicator;
-  byte reason_code
+  byte modify_reason_code
 };
 
 int modify_order_message_at;
@@ -562,7 +562,7 @@ inline fill_modify_order_message(modify_order_message_record, modify_order_messa
   od;
   modify_order_message_record.side = modify_order_message_value;
   modify_order_message_record.order_idgtc_indicator = modify_order_message_value;
-  modify_order_message_record.reason_code = modify_order_message_value;
+  modify_order_message_record.modify_reason_code = modify_order_message_value;
   skip
 }
 
@@ -600,7 +600,7 @@ inline ramp_modify_order_message(modify_order_message_record, modify_order_messa
   od;
   modify_order_message_record.side = (modify_order_message_base + 24 + 1) % 256;
   modify_order_message_record.order_idgtc_indicator = (modify_order_message_base + 25 + 1) % 256;
-  modify_order_message_record.reason_code = (modify_order_message_base + 26 + 1) % 256;
+  modify_order_message_record.modify_reason_code = (modify_order_message_base + 26 + 1) % 256;
   skip
 }
 
@@ -638,7 +638,7 @@ inline encode_modify_order_message(modify_order_message_record) {
   od;
   wire[at] = modify_order_message_record.side; at = at + 1;
   wire[at] = modify_order_message_record.order_idgtc_indicator; at = at + 1;
-  wire[at] = modify_order_message_record.reason_code; at = at + 1;
+  wire[at] = modify_order_message_record.modify_reason_code; at = at + 1;
   skip
 }
 
@@ -676,7 +676,7 @@ inline decode_modify_order_message(modify_order_message_record) {
   od;
   modify_order_message_record.side = wire[at]; at = at + 1;
   modify_order_message_record.order_idgtc_indicator = wire[at]; at = at + 1;
-  modify_order_message_record.reason_code = wire[at]; at = at + 1;
+  modify_order_message_record.modify_reason_code = wire[at]; at = at + 1;
   skip
 }
 
@@ -714,7 +714,7 @@ inline equal_modify_order_message(modify_order_message_read, modify_order_messag
   od;
   assert(modify_order_message_read.side == modify_order_message_written.side);
   assert(modify_order_message_read.order_idgtc_indicator == modify_order_message_written.order_idgtc_indicator);
-  assert(modify_order_message_read.reason_code == modify_order_message_written.reason_code);
+  assert(modify_order_message_read.modify_reason_code == modify_order_message_written.modify_reason_code);
   skip
 }
 
@@ -728,7 +728,7 @@ typedef DeleteOrderMessage {
   byte order_id[4];
   byte side;
   byte order_idgtc_indicator;
-  byte reason_code
+  byte delete_reason_code
 };
 
 int delete_order_message_at;
@@ -757,7 +757,7 @@ inline fill_delete_order_message(delete_order_message_record, delete_order_messa
   od;
   delete_order_message_record.side = delete_order_message_value;
   delete_order_message_record.order_idgtc_indicator = delete_order_message_value;
-  delete_order_message_record.reason_code = delete_order_message_value;
+  delete_order_message_record.delete_reason_code = delete_order_message_value;
   skip
 }
 
@@ -785,7 +785,7 @@ inline ramp_delete_order_message(delete_order_message_record, delete_order_messa
   od;
   delete_order_message_record.side = (delete_order_message_base + 16 + 1) % 256;
   delete_order_message_record.order_idgtc_indicator = (delete_order_message_base + 17 + 1) % 256;
-  delete_order_message_record.reason_code = (delete_order_message_base + 18 + 1) % 256;
+  delete_order_message_record.delete_reason_code = (delete_order_message_base + 18 + 1) % 256;
   skip
 }
 
@@ -813,7 +813,7 @@ inline encode_delete_order_message(delete_order_message_record) {
   od;
   wire[at] = delete_order_message_record.side; at = at + 1;
   wire[at] = delete_order_message_record.order_idgtc_indicator; at = at + 1;
-  wire[at] = delete_order_message_record.reason_code; at = at + 1;
+  wire[at] = delete_order_message_record.delete_reason_code; at = at + 1;
   skip
 }
 
@@ -841,7 +841,7 @@ inline decode_delete_order_message(delete_order_message_record) {
   od;
   delete_order_message_record.side = wire[at]; at = at + 1;
   delete_order_message_record.order_idgtc_indicator = wire[at]; at = at + 1;
-  delete_order_message_record.reason_code = wire[at]; at = at + 1;
+  delete_order_message_record.delete_reason_code = wire[at]; at = at + 1;
   skip
 }
 
@@ -869,7 +869,7 @@ inline equal_delete_order_message(delete_order_message_read, delete_order_messag
   od;
   assert(delete_order_message_read.side == delete_order_message_written.side);
   assert(delete_order_message_read.order_idgtc_indicator == delete_order_message_written.order_idgtc_indicator);
-  assert(delete_order_message_read.reason_code == delete_order_message_written.reason_code);
+  assert(delete_order_message_read.delete_reason_code == delete_order_message_written.delete_reason_code);
   skip
 }
 
@@ -884,7 +884,7 @@ typedef ExecutionMessage {
   byte price[4];
   byte volume[4];
   byte order_idgtc_indicator;
-  byte reason_code;
+  byte execution_reason_code;
   byte trade_id[4]
 };
 
@@ -923,7 +923,7 @@ inline fill_execution_message(execution_message_record, execution_message_value)
   :: else -> break
   od;
   execution_message_record.order_idgtc_indicator = execution_message_value;
-  execution_message_record.reason_code = execution_message_value;
+  execution_message_record.execution_reason_code = execution_message_value;
   execution_message_at = 0;
   do
   :: execution_message_at < 4 -> execution_message_record.trade_id[execution_message_at] = execution_message_value; execution_message_at = execution_message_at + 1
@@ -965,7 +965,7 @@ inline ramp_execution_message(execution_message_record, execution_message_base) 
   :: else -> break
   od;
   execution_message_record.order_idgtc_indicator = (execution_message_base + 24 + 1) % 256;
-  execution_message_record.reason_code = (execution_message_base + 25 + 1) % 256;
+  execution_message_record.execution_reason_code = (execution_message_base + 25 + 1) % 256;
   execution_message_at = 0;
   do
   :: execution_message_at < 4 -> execution_message_record.trade_id[execution_message_at] = (execution_message_base + 26 + execution_message_at + 1) % 256; execution_message_at = execution_message_at + 1
@@ -1007,7 +1007,7 @@ inline encode_execution_message(execution_message_record) {
   :: else -> break
   od;
   wire[at] = execution_message_record.order_idgtc_indicator; at = at + 1;
-  wire[at] = execution_message_record.reason_code; at = at + 1;
+  wire[at] = execution_message_record.execution_reason_code; at = at + 1;
   execution_message_at = 0;
   do
   :: execution_message_at < 4 -> wire[at] = execution_message_record.trade_id[execution_message_at]; at = at + 1; execution_message_at = execution_message_at + 1
@@ -1049,7 +1049,7 @@ inline decode_execution_message(execution_message_record) {
   :: else -> break
   od;
   execution_message_record.order_idgtc_indicator = wire[at]; at = at + 1;
-  execution_message_record.reason_code = wire[at]; at = at + 1;
+  execution_message_record.execution_reason_code = wire[at]; at = at + 1;
   execution_message_at = 0;
   do
   :: execution_message_at < 4 -> execution_message_record.trade_id[execution_message_at] = wire[at]; at = at + 1; execution_message_at = execution_message_at + 1
@@ -1091,7 +1091,7 @@ inline equal_execution_message(execution_message_read, execution_message_written
   :: else -> break
   od;
   assert(execution_message_read.order_idgtc_indicator == execution_message_written.order_idgtc_indicator);
-  assert(execution_message_read.reason_code == execution_message_written.reason_code);
+  assert(execution_message_read.execution_reason_code == execution_message_written.execution_reason_code);
   execution_message_at = 0;
   do
   :: execution_message_at < 4 -> assert(execution_message_read.trade_id[execution_message_at] == execution_message_written.trade_id[execution_message_at]); execution_message_at = execution_message_at + 1

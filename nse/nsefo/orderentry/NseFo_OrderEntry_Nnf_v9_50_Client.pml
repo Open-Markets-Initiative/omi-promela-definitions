@@ -1219,7 +1219,7 @@ inline equal_contract_desc(contract_desc_read, contract_desc_written) {
 
 /* ---- Trade Inquiry Message: 194 bytes ---------------------------------------- */
 
-/* Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation */
+/* Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation */
 typedef TradeInquiryMessage {
   byte token_no[4];
   ContractDesc contract_desc;
@@ -2303,6 +2303,65 @@ inline equal_user_address_unlock_request_message(user_address_unlock_request_mes
   skip
 }
 
+/* ---- Exchange Portfolio Request Message: 4 bytes ----------------------------- */
+
+/* Requests the exchange defined portfolios updated since a time */
+typedef ExchangePortfolioRequestMessage {
+  byte last_update_dt_time[4]
+};
+
+int exchange_portfolio_request_message_at;
+
+/* every byte of Exchange Portfolio Request Message set to one value */
+inline fill_exchange_portfolio_request_message(exchange_portfolio_request_message_record, exchange_portfolio_request_message_value) {
+  exchange_portfolio_request_message_at = 0;
+  do
+  :: exchange_portfolio_request_message_at < 4 -> exchange_portfolio_request_message_record.last_update_dt_time[exchange_portfolio_request_message_at] = exchange_portfolio_request_message_value; exchange_portfolio_request_message_at = exchange_portfolio_request_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Exchange Portfolio Request Message set to where it lies, so a field read out of place says so */
+inline ramp_exchange_portfolio_request_message(exchange_portfolio_request_message_record, exchange_portfolio_request_message_base) {
+  exchange_portfolio_request_message_at = 0;
+  do
+  :: exchange_portfolio_request_message_at < 4 -> exchange_portfolio_request_message_record.last_update_dt_time[exchange_portfolio_request_message_at] = (exchange_portfolio_request_message_base + 0 + exchange_portfolio_request_message_at + 1) % 256; exchange_portfolio_request_message_at = exchange_portfolio_request_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Exchange Portfolio Request Message to the wire, 4 bytes from where the cursor stands */
+inline encode_exchange_portfolio_request_message(exchange_portfolio_request_message_record) {
+  exchange_portfolio_request_message_at = 0;
+  do
+  :: exchange_portfolio_request_message_at < 4 -> wire[at] = exchange_portfolio_request_message_record.last_update_dt_time[exchange_portfolio_request_message_at]; at = at + 1; exchange_portfolio_request_message_at = exchange_portfolio_request_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Exchange Portfolio Request Message off the wire, 4 bytes from where the cursor stands */
+inline decode_exchange_portfolio_request_message(exchange_portfolio_request_message_record) {
+  exchange_portfolio_request_message_at = 0;
+  do
+  :: exchange_portfolio_request_message_at < 4 -> exchange_portfolio_request_message_record.last_update_dt_time[exchange_portfolio_request_message_at] = wire[at]; at = at + 1; exchange_portfolio_request_message_at = exchange_portfolio_request_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Exchange Portfolio Request Message is what was written, byte for byte */
+inline equal_exchange_portfolio_request_message(exchange_portfolio_request_message_read, exchange_portfolio_request_message_written) {
+  exchange_portfolio_request_message_at = 0;
+  do
+  :: exchange_portfolio_request_message_at < 4 -> assert(exchange_portfolio_request_message_read.last_update_dt_time[exchange_portfolio_request_message_at] == exchange_portfolio_request_message_written.last_update_dt_time[exchange_portfolio_request_message_at]); exchange_portfolio_request_message_at = exchange_portfolio_request_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- What spin checks -------------------------------------------------------- */
 
 /* Message Header: encoded, read back, and compared */
@@ -2801,6 +2860,37 @@ proctype check_user_address_unlock_request_message() {
   }
 }
 
+/* Exchange Portfolio Request Message: encoded, read back, and compared */
+proctype check_exchange_portfolio_request_message() {
+  ExchangePortfolioRequestMessage exchange_portfolio_request_message_sent;
+  ExchangePortfolioRequestMessage exchange_portfolio_request_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_exchange_portfolio_request_message(exchange_portfolio_request_message_sent, 0)
+  :: pattern == 1 -> fill_exchange_portfolio_request_message(exchange_portfolio_request_message_sent, 32)
+  :: pattern == 2 -> fill_exchange_portfolio_request_message(exchange_portfolio_request_message_sent, 255)
+  :: else -> ramp_exchange_portfolio_request_message(exchange_portfolio_request_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_exchange_portfolio_request_message(exchange_portfolio_request_message_sent);
+    assert(at == 4);
+    at = 0;
+    decode_exchange_portfolio_request_message(exchange_portfolio_request_message_got);
+    assert(at == 4);
+    equal_exchange_portfolio_request_message(exchange_portfolio_request_message_got, exchange_portfolio_request_message_sent)
+  }
+}
+
 /* one checking process, chosen nondeterministically, so every one of them runs */
 init {
   if
@@ -2820,5 +2910,6 @@ init {
   :: run check_collateral_user_status_change_request_message()
   :: run check_user_trade_modify_cancel_status_change_request_message()
   :: run check_user_address_unlock_request_message()
+  :: run check_exchange_portfolio_request_message()
   fi
 }

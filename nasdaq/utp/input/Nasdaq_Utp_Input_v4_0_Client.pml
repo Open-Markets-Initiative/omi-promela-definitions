@@ -18,6 +18,7 @@
  *   - the dispatch that chooses a message by its type
  *   - a run counted by a field
  *   - a field of no fixed width
+ *   - a field present only on a condition
  *   - a length prefix framing what follows
  *
  * License: MIT No Attribution
@@ -7275,227 +7276,6 @@ inline equal_sequence_acknowledgement_message(sequence_acknowledgement_message_r
   skip
 }
 
-/* ---- Participant Input Warning Message: 42 bytes ----------------------------- */
-
-/* Participant Input Warning Message (aW). Sent when an inbound quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as attachments whose form is selected by olAttachmenType (2=Short, 3=Long, 5=ADF MPID). The attached price levels are not enumerated as Pdf.xml groups in this version — extend in a follow-up release when the loader's value-gated Optional rules are wired through Edits.xml. */
-typedef ParticipantInputWarningMessage {
-  byte orig[2];
-  byte sip_time[8];
-  byte feed_sequence[8];
-  byte part_token[8];
-  byte warning_code[2];
-  byte symbol_long[11];
-  byte ol_attachmen_type;
-  byte ol_attachment_count[2]
-};
-
-int participant_input_warning_message_at;
-
-/* every byte of Participant Input Warning Message set to one value */
-inline fill_participant_input_warning_message(participant_input_warning_message_record, participant_input_warning_message_value) {
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.orig[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.sip_time[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.feed_sequence[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.part_token[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.warning_code[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 11 -> participant_input_warning_message_record.symbol_long[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_record.ol_attachmen_type = participant_input_warning_message_value;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.ol_attachment_count[participant_input_warning_message_at] = participant_input_warning_message_value; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Participant Input Warning Message set to where it lies, so a field read out of place says so */
-inline ramp_participant_input_warning_message(participant_input_warning_message_record, participant_input_warning_message_base) {
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.orig[participant_input_warning_message_at] = (participant_input_warning_message_base + 0 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.sip_time[participant_input_warning_message_at] = (participant_input_warning_message_base + 2 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.feed_sequence[participant_input_warning_message_at] = (participant_input_warning_message_base + 10 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.part_token[participant_input_warning_message_at] = (participant_input_warning_message_base + 18 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.warning_code[participant_input_warning_message_at] = (participant_input_warning_message_base + 26 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 11 -> participant_input_warning_message_record.symbol_long[participant_input_warning_message_at] = (participant_input_warning_message_base + 28 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_record.ol_attachmen_type = (participant_input_warning_message_base + 39 + 1) % 256;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.ol_attachment_count[participant_input_warning_message_at] = (participant_input_warning_message_base + 40 + participant_input_warning_message_at + 1) % 256; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Participant Input Warning Message to the wire, 42 bytes from where the cursor stands */
-inline encode_participant_input_warning_message(participant_input_warning_message_record) {
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> wire[at] = participant_input_warning_message_record.orig[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> wire[at] = participant_input_warning_message_record.sip_time[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> wire[at] = participant_input_warning_message_record.feed_sequence[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> wire[at] = participant_input_warning_message_record.part_token[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> wire[at] = participant_input_warning_message_record.warning_code[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 11 -> wire[at] = participant_input_warning_message_record.symbol_long[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = participant_input_warning_message_record.ol_attachmen_type; at = at + 1;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> wire[at] = participant_input_warning_message_record.ol_attachment_count[participant_input_warning_message_at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Participant Input Warning Message off the wire, 42 bytes from where the cursor stands */
-inline decode_participant_input_warning_message(participant_input_warning_message_record) {
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.orig[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.sip_time[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.feed_sequence[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> participant_input_warning_message_record.part_token[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.warning_code[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 11 -> participant_input_warning_message_record.symbol_long[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_record.ol_attachmen_type = wire[at]; at = at + 1;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> participant_input_warning_message_record.ol_attachment_count[participant_input_warning_message_at] = wire[at]; at = at + 1; participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Participant Input Warning Message is what was written, byte for byte */
-inline equal_participant_input_warning_message(participant_input_warning_message_read, participant_input_warning_message_written) {
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> assert(participant_input_warning_message_read.orig[participant_input_warning_message_at] == participant_input_warning_message_written.orig[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> assert(participant_input_warning_message_read.sip_time[participant_input_warning_message_at] == participant_input_warning_message_written.sip_time[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> assert(participant_input_warning_message_read.feed_sequence[participant_input_warning_message_at] == participant_input_warning_message_written.feed_sequence[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 8 -> assert(participant_input_warning_message_read.part_token[participant_input_warning_message_at] == participant_input_warning_message_written.part_token[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> assert(participant_input_warning_message_read.warning_code[participant_input_warning_message_at] == participant_input_warning_message_written.warning_code[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 11 -> assert(participant_input_warning_message_read.symbol_long[participant_input_warning_message_at] == participant_input_warning_message_written.symbol_long[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  assert(participant_input_warning_message_read.ol_attachmen_type == participant_input_warning_message_written.ol_attachmen_type);
-  participant_input_warning_message_at = 0;
-  do
-  :: participant_input_warning_message_at < 2 -> assert(participant_input_warning_message_read.ol_attachment_count[participant_input_warning_message_at] == participant_input_warning_message_written.ol_attachment_count[participant_input_warning_message_at]); participant_input_warning_message_at = participant_input_warning_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
 /* ---- Start Of Day Message: 10 bytes ------------------------------------------ */
 
 /* Start Of Day Message (cE). SIP signals it is open and ready to receive messages from participants. */
@@ -9078,37 +8858,6 @@ proctype check_sequence_acknowledgement_message() {
   }
 }
 
-/* Participant Input Warning Message: encoded, read back, and compared */
-proctype check_participant_input_warning_message() {
-  ParticipantInputWarningMessage participant_input_warning_message_sent;
-  ParticipantInputWarningMessage participant_input_warning_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_participant_input_warning_message(participant_input_warning_message_sent, 0)
-  :: pattern == 1 -> fill_participant_input_warning_message(participant_input_warning_message_sent, 32)
-  :: pattern == 2 -> fill_participant_input_warning_message(participant_input_warning_message_sent, 255)
-  :: else -> ramp_participant_input_warning_message(participant_input_warning_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_participant_input_warning_message(participant_input_warning_message_sent);
-    assert(at == 42);
-    at = 0;
-    decode_participant_input_warning_message(participant_input_warning_message_got);
-    assert(at == 42);
-    equal_participant_input_warning_message(participant_input_warning_message_got, participant_input_warning_message_sent)
-  }
-}
-
 /* Start Of Day Message: encoded, read back, and compared */
 proctype check_start_of_day_message() {
   StartOfDayMessage start_of_day_message_sent;
@@ -9298,7 +9047,6 @@ init {
   :: run check_return_market_closed_message()
   :: run check_reject_message()
   :: run check_sequence_acknowledgement_message()
-  :: run check_participant_input_warning_message()
   :: run check_start_of_day_message()
   :: run check_end_of_day_message()
   :: run check_sequence_inquiry_response_message()
