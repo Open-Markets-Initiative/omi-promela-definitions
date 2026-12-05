@@ -4989,6 +4989,65 @@ inline equal_trade_inquiry_message(trade_inquiry_message_read, trade_inquiry_mes
   skip
 }
 
+/* ---- Box Sign Off Message: 2 bytes ------------------------------------------- */
+
+/* Signs the box off the gateway server */
+typedef BoxSignOffMessage {
+  byte box_id[2]
+};
+
+int box_sign_off_message_at;
+
+/* every byte of Box Sign Off Message set to one value */
+inline fill_box_sign_off_message(box_sign_off_message_record, box_sign_off_message_value) {
+  box_sign_off_message_at = 0;
+  do
+  :: box_sign_off_message_at < 2 -> box_sign_off_message_record.box_id[box_sign_off_message_at] = box_sign_off_message_value; box_sign_off_message_at = box_sign_off_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Box Sign Off Message set to where it lies, so a field read out of place says so */
+inline ramp_box_sign_off_message(box_sign_off_message_record, box_sign_off_message_base) {
+  box_sign_off_message_at = 0;
+  do
+  :: box_sign_off_message_at < 2 -> box_sign_off_message_record.box_id[box_sign_off_message_at] = (box_sign_off_message_base + 0 + box_sign_off_message_at + 1) % 256; box_sign_off_message_at = box_sign_off_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Box Sign Off Message to the wire, 2 bytes from where the cursor stands */
+inline encode_box_sign_off_message(box_sign_off_message_record) {
+  box_sign_off_message_at = 0;
+  do
+  :: box_sign_off_message_at < 2 -> wire[at] = box_sign_off_message_record.box_id[box_sign_off_message_at]; at = at + 1; box_sign_off_message_at = box_sign_off_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Box Sign Off Message off the wire, 2 bytes from where the cursor stands */
+inline decode_box_sign_off_message(box_sign_off_message_record) {
+  box_sign_off_message_at = 0;
+  do
+  :: box_sign_off_message_at < 2 -> box_sign_off_message_record.box_id[box_sign_off_message_at] = wire[at]; at = at + 1; box_sign_off_message_at = box_sign_off_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Box Sign Off Message is what was written, byte for byte */
+inline equal_box_sign_off_message(box_sign_off_message_read, box_sign_off_message_written) {
+  box_sign_off_message_at = 0;
+  do
+  :: box_sign_off_message_at < 2 -> assert(box_sign_off_message_read.box_id[box_sign_off_message_at] == box_sign_off_message_written.box_id[box_sign_off_message_at]); box_sign_off_message_at = box_sign_off_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Contract Desc Tr: 26 bytes ---------------------------------------------- */
 
 /* CONTRACT_DESC_TR */
@@ -6371,6 +6430,37 @@ proctype check_trade_inquiry_message() {
   }
 }
 
+/* Box Sign Off Message: encoded, read back, and compared */
+proctype check_box_sign_off_message() {
+  BoxSignOffMessage box_sign_off_message_sent;
+  BoxSignOffMessage box_sign_off_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_box_sign_off_message(box_sign_off_message_sent, 0)
+  :: pattern == 1 -> fill_box_sign_off_message(box_sign_off_message_sent, 32)
+  :: pattern == 2 -> fill_box_sign_off_message(box_sign_off_message_sent, 255)
+  :: else -> ramp_box_sign_off_message(box_sign_off_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_box_sign_off_message(box_sign_off_message_sent);
+    assert(at == 2);
+    at = 0;
+    decode_box_sign_off_message(box_sign_off_message_got);
+    assert(at == 2);
+    equal_box_sign_off_message(box_sign_off_message_got, box_sign_off_message_sent)
+  }
+}
+
 /* Contract Desc Tr: encoded, read back, and compared */
 proctype check_contract_desc_tr() {
   ContractDescTr contract_desc_tr_sent;
@@ -6470,6 +6560,7 @@ init {
   :: run check_error_response_message()
   :: run check_reset_user_password_response_message()
   :: run check_trade_inquiry_message()
+  :: run check_box_sign_off_message()
   :: run check_contract_desc_tr()
   :: run check_quick_acknowledgement_message()
   fi

@@ -2484,6 +2484,357 @@ inline equal_trade_cancel_out_message(trade_cancel_out_message_read, trade_cance
   skip
 }
 
+/* ---- Bcast Cont Msg Message: 204 bytes --------------------------------------- */
+
+/* Signals the start or end of an outage on one or all streams */
+typedef BcastContMsgMessage {
+  byte stream_number[2];
+  byte status[2];
+  byte reserved_200[200]
+};
+
+int bcast_cont_msg_message_at;
+
+/* every byte of Bcast Cont Msg Message set to one value */
+inline fill_bcast_cont_msg_message(bcast_cont_msg_message_record, bcast_cont_msg_message_value) {
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.stream_number[bcast_cont_msg_message_at] = bcast_cont_msg_message_value; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.status[bcast_cont_msg_message_at] = bcast_cont_msg_message_value; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 200 -> bcast_cont_msg_message_record.reserved_200[bcast_cont_msg_message_at] = bcast_cont_msg_message_value; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Bcast Cont Msg Message set to where it lies, so a field read out of place says so */
+inline ramp_bcast_cont_msg_message(bcast_cont_msg_message_record, bcast_cont_msg_message_base) {
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.stream_number[bcast_cont_msg_message_at] = (bcast_cont_msg_message_base + 0 + bcast_cont_msg_message_at + 1) % 256; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.status[bcast_cont_msg_message_at] = (bcast_cont_msg_message_base + 2 + bcast_cont_msg_message_at + 1) % 256; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 200 -> bcast_cont_msg_message_record.reserved_200[bcast_cont_msg_message_at] = (bcast_cont_msg_message_base + 4 + bcast_cont_msg_message_at + 1) % 256; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Bcast Cont Msg Message to the wire, 204 bytes from where the cursor stands */
+inline encode_bcast_cont_msg_message(bcast_cont_msg_message_record) {
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> wire[at] = bcast_cont_msg_message_record.stream_number[bcast_cont_msg_message_at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> wire[at] = bcast_cont_msg_message_record.status[bcast_cont_msg_message_at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 200 -> wire[at] = bcast_cont_msg_message_record.reserved_200[bcast_cont_msg_message_at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Bcast Cont Msg Message off the wire, 204 bytes from where the cursor stands */
+inline decode_bcast_cont_msg_message(bcast_cont_msg_message_record) {
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.stream_number[bcast_cont_msg_message_at] = wire[at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> bcast_cont_msg_message_record.status[bcast_cont_msg_message_at] = wire[at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 200 -> bcast_cont_msg_message_record.reserved_200[bcast_cont_msg_message_at] = wire[at]; at = at + 1; bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Bcast Cont Msg Message is what was written, byte for byte */
+inline equal_bcast_cont_msg_message(bcast_cont_msg_message_read, bcast_cont_msg_message_written) {
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> assert(bcast_cont_msg_message_read.stream_number[bcast_cont_msg_message_at] == bcast_cont_msg_message_written.stream_number[bcast_cont_msg_message_at]); bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 2 -> assert(bcast_cont_msg_message_read.status[bcast_cont_msg_message_at] == bcast_cont_msg_message_written.status[bcast_cont_msg_message_at]); bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  bcast_cont_msg_message_at = 0;
+  do
+  :: bcast_cont_msg_message_at < 200 -> assert(bcast_cont_msg_message_read.reserved_200[bcast_cont_msg_message_at] == bcast_cont_msg_message_written.reserved_200[bcast_cont_msg_message_at]); bcast_cont_msg_message_at = bcast_cont_msg_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Ctrl Msg To Trader Message: 250 bytes ----------------------------------- */
+
+/* Member specific message sent to a trader from NSEIL-Control */
+typedef CtrlMsgToTraderMessage {
+  byte trader_id[4];
+  byte action_code[3];
+  byte reserved_1;
+  byte broad_cast_message_length[2];
+  byte broad_cast_message[239];
+  byte second_reserved_1
+};
+
+int ctrl_msg_to_trader_message_at;
+
+/* every byte of Ctrl Msg To Trader Message set to one value */
+inline fill_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_record, ctrl_msg_to_trader_message_value) {
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 4 -> ctrl_msg_to_trader_message_record.trader_id[ctrl_msg_to_trader_message_at] = ctrl_msg_to_trader_message_value; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 3 -> ctrl_msg_to_trader_message_record.action_code[ctrl_msg_to_trader_message_at] = ctrl_msg_to_trader_message_value; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.reserved_1 = ctrl_msg_to_trader_message_value;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 2 -> ctrl_msg_to_trader_message_record.broad_cast_message_length[ctrl_msg_to_trader_message_at] = ctrl_msg_to_trader_message_value; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 239 -> ctrl_msg_to_trader_message_record.broad_cast_message[ctrl_msg_to_trader_message_at] = ctrl_msg_to_trader_message_value; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.second_reserved_1 = ctrl_msg_to_trader_message_value;
+  skip
+}
+
+/* each byte of Ctrl Msg To Trader Message set to where it lies, so a field read out of place says so */
+inline ramp_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_record, ctrl_msg_to_trader_message_base) {
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 4 -> ctrl_msg_to_trader_message_record.trader_id[ctrl_msg_to_trader_message_at] = (ctrl_msg_to_trader_message_base + 0 + ctrl_msg_to_trader_message_at + 1) % 256; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 3 -> ctrl_msg_to_trader_message_record.action_code[ctrl_msg_to_trader_message_at] = (ctrl_msg_to_trader_message_base + 4 + ctrl_msg_to_trader_message_at + 1) % 256; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.reserved_1 = (ctrl_msg_to_trader_message_base + 7 + 1) % 256;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 2 -> ctrl_msg_to_trader_message_record.broad_cast_message_length[ctrl_msg_to_trader_message_at] = (ctrl_msg_to_trader_message_base + 8 + ctrl_msg_to_trader_message_at + 1) % 256; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 239 -> ctrl_msg_to_trader_message_record.broad_cast_message[ctrl_msg_to_trader_message_at] = (ctrl_msg_to_trader_message_base + 10 + ctrl_msg_to_trader_message_at + 1) % 256; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.second_reserved_1 = (ctrl_msg_to_trader_message_base + 249 + 1) % 256;
+  skip
+}
+
+/* Ctrl Msg To Trader Message to the wire, 250 bytes from where the cursor stands */
+inline encode_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_record) {
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 4 -> wire[at] = ctrl_msg_to_trader_message_record.trader_id[ctrl_msg_to_trader_message_at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 3 -> wire[at] = ctrl_msg_to_trader_message_record.action_code[ctrl_msg_to_trader_message_at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = ctrl_msg_to_trader_message_record.reserved_1; at = at + 1;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 2 -> wire[at] = ctrl_msg_to_trader_message_record.broad_cast_message_length[ctrl_msg_to_trader_message_at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 239 -> wire[at] = ctrl_msg_to_trader_message_record.broad_cast_message[ctrl_msg_to_trader_message_at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = ctrl_msg_to_trader_message_record.second_reserved_1; at = at + 1;
+  skip
+}
+
+/* Ctrl Msg To Trader Message off the wire, 250 bytes from where the cursor stands */
+inline decode_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_record) {
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 4 -> ctrl_msg_to_trader_message_record.trader_id[ctrl_msg_to_trader_message_at] = wire[at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 3 -> ctrl_msg_to_trader_message_record.action_code[ctrl_msg_to_trader_message_at] = wire[at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.reserved_1 = wire[at]; at = at + 1;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 2 -> ctrl_msg_to_trader_message_record.broad_cast_message_length[ctrl_msg_to_trader_message_at] = wire[at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 239 -> ctrl_msg_to_trader_message_record.broad_cast_message[ctrl_msg_to_trader_message_at] = wire[at]; at = at + 1; ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_record.second_reserved_1 = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Ctrl Msg To Trader Message is what was written, byte for byte */
+inline equal_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_read, ctrl_msg_to_trader_message_written) {
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 4 -> assert(ctrl_msg_to_trader_message_read.trader_id[ctrl_msg_to_trader_message_at] == ctrl_msg_to_trader_message_written.trader_id[ctrl_msg_to_trader_message_at]); ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 3 -> assert(ctrl_msg_to_trader_message_read.action_code[ctrl_msg_to_trader_message_at] == ctrl_msg_to_trader_message_written.action_code[ctrl_msg_to_trader_message_at]); ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  assert(ctrl_msg_to_trader_message_read.reserved_1 == ctrl_msg_to_trader_message_written.reserved_1);
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 2 -> assert(ctrl_msg_to_trader_message_read.broad_cast_message_length[ctrl_msg_to_trader_message_at] == ctrl_msg_to_trader_message_written.broad_cast_message_length[ctrl_msg_to_trader_message_at]); ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  ctrl_msg_to_trader_message_at = 0;
+  do
+  :: ctrl_msg_to_trader_message_at < 239 -> assert(ctrl_msg_to_trader_message_read.broad_cast_message[ctrl_msg_to_trader_message_at] == ctrl_msg_to_trader_message_written.broad_cast_message[ctrl_msg_to_trader_message_at]); ctrl_msg_to_trader_message_at = ctrl_msg_to_trader_message_at + 1
+  :: else -> break
+  od;
+  assert(ctrl_msg_to_trader_message_read.second_reserved_1 == ctrl_msg_to_trader_message_written.second_reserved_1);
+  skip
+}
+
+/* ---- Sign Off Request Out Message: 150 bytes --------------------------------- */
+
+/* Sent when the user logs on again, with the details of the last user log off */
+typedef SignOffRequestOutMessage {
+  byte user_id[4];
+  byte reserved_145[145];
+  byte reserved_1
+};
+
+int sign_off_request_out_message_at;
+
+/* every byte of Sign Off Request Out Message set to one value */
+inline fill_sign_off_request_out_message(sign_off_request_out_message_record, sign_off_request_out_message_value) {
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 4 -> sign_off_request_out_message_record.user_id[sign_off_request_out_message_at] = sign_off_request_out_message_value; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 145 -> sign_off_request_out_message_record.reserved_145[sign_off_request_out_message_at] = sign_off_request_out_message_value; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_record.reserved_1 = sign_off_request_out_message_value;
+  skip
+}
+
+/* each byte of Sign Off Request Out Message set to where it lies, so a field read out of place says so */
+inline ramp_sign_off_request_out_message(sign_off_request_out_message_record, sign_off_request_out_message_base) {
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 4 -> sign_off_request_out_message_record.user_id[sign_off_request_out_message_at] = (sign_off_request_out_message_base + 0 + sign_off_request_out_message_at + 1) % 256; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 145 -> sign_off_request_out_message_record.reserved_145[sign_off_request_out_message_at] = (sign_off_request_out_message_base + 4 + sign_off_request_out_message_at + 1) % 256; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_record.reserved_1 = (sign_off_request_out_message_base + 149 + 1) % 256;
+  skip
+}
+
+/* Sign Off Request Out Message to the wire, 150 bytes from where the cursor stands */
+inline encode_sign_off_request_out_message(sign_off_request_out_message_record) {
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 4 -> wire[at] = sign_off_request_out_message_record.user_id[sign_off_request_out_message_at]; at = at + 1; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 145 -> wire[at] = sign_off_request_out_message_record.reserved_145[sign_off_request_out_message_at]; at = at + 1; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = sign_off_request_out_message_record.reserved_1; at = at + 1;
+  skip
+}
+
+/* Sign Off Request Out Message off the wire, 150 bytes from where the cursor stands */
+inline decode_sign_off_request_out_message(sign_off_request_out_message_record) {
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 4 -> sign_off_request_out_message_record.user_id[sign_off_request_out_message_at] = wire[at]; at = at + 1; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 145 -> sign_off_request_out_message_record.reserved_145[sign_off_request_out_message_at] = wire[at]; at = at + 1; sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_record.reserved_1 = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Sign Off Request Out Message is what was written, byte for byte */
+inline equal_sign_off_request_out_message(sign_off_request_out_message_read, sign_off_request_out_message_written) {
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 4 -> assert(sign_off_request_out_message_read.user_id[sign_off_request_out_message_at] == sign_off_request_out_message_written.user_id[sign_off_request_out_message_at]); sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  sign_off_request_out_message_at = 0;
+  do
+  :: sign_off_request_out_message_at < 145 -> assert(sign_off_request_out_message_read.reserved_145[sign_off_request_out_message_at] == sign_off_request_out_message_written.reserved_145[sign_off_request_out_message_at]); sign_off_request_out_message_at = sign_off_request_out_message_at + 1
+  :: else -> break
+  od;
+  assert(sign_off_request_out_message_read.reserved_1 == sign_off_request_out_message_written.reserved_1);
+  skip
+}
+
 /* ---- Error Response Out Message: 142 bytes ----------------------------------- */
 
 /* 2302 MS_ERROR_RESPONSE 182 I, carried in the MS_ERROR_RESPONSE structure */
@@ -3201,6 +3552,77 @@ inline equal_col_user_status_change_out_message(col_user_status_change_out_messa
   skip
 }
 
+/* ---- User Trd Mod Cxl Status Chg Out Message: 6 bytes ------------------------ */
+
+/* Response to a user trade modification or cancellation status update */
+typedef UserTrdModCxlStatusChgOutMessage {
+  byte user_id[4];
+  byte trd_mod_cxl_bit;
+  byte reserved_1
+};
+
+int user_trd_mod_cxl_status_chg_out_message_at;
+
+/* every byte of User Trd Mod Cxl Status Chg Out Message set to one value */
+inline fill_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_record, user_trd_mod_cxl_status_chg_out_message_value) {
+  user_trd_mod_cxl_status_chg_out_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_out_message_at < 4 -> user_trd_mod_cxl_status_chg_out_message_record.user_id[user_trd_mod_cxl_status_chg_out_message_at] = user_trd_mod_cxl_status_chg_out_message_value; user_trd_mod_cxl_status_chg_out_message_at = user_trd_mod_cxl_status_chg_out_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_out_message_record.trd_mod_cxl_bit = user_trd_mod_cxl_status_chg_out_message_value;
+  user_trd_mod_cxl_status_chg_out_message_record.reserved_1 = user_trd_mod_cxl_status_chg_out_message_value;
+  skip
+}
+
+/* each byte of User Trd Mod Cxl Status Chg Out Message set to where it lies, so a field read out of place says so */
+inline ramp_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_record, user_trd_mod_cxl_status_chg_out_message_base) {
+  user_trd_mod_cxl_status_chg_out_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_out_message_at < 4 -> user_trd_mod_cxl_status_chg_out_message_record.user_id[user_trd_mod_cxl_status_chg_out_message_at] = (user_trd_mod_cxl_status_chg_out_message_base + 0 + user_trd_mod_cxl_status_chg_out_message_at + 1) % 256; user_trd_mod_cxl_status_chg_out_message_at = user_trd_mod_cxl_status_chg_out_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_out_message_record.trd_mod_cxl_bit = (user_trd_mod_cxl_status_chg_out_message_base + 4 + 1) % 256;
+  user_trd_mod_cxl_status_chg_out_message_record.reserved_1 = (user_trd_mod_cxl_status_chg_out_message_base + 5 + 1) % 256;
+  skip
+}
+
+/* User Trd Mod Cxl Status Chg Out Message to the wire, 6 bytes from where the cursor stands */
+inline encode_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_record) {
+  user_trd_mod_cxl_status_chg_out_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_out_message_at < 4 -> wire[at] = user_trd_mod_cxl_status_chg_out_message_record.user_id[user_trd_mod_cxl_status_chg_out_message_at]; at = at + 1; user_trd_mod_cxl_status_chg_out_message_at = user_trd_mod_cxl_status_chg_out_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = user_trd_mod_cxl_status_chg_out_message_record.trd_mod_cxl_bit; at = at + 1;
+  wire[at] = user_trd_mod_cxl_status_chg_out_message_record.reserved_1; at = at + 1;
+  skip
+}
+
+/* User Trd Mod Cxl Status Chg Out Message off the wire, 6 bytes from where the cursor stands */
+inline decode_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_record) {
+  user_trd_mod_cxl_status_chg_out_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_out_message_at < 4 -> user_trd_mod_cxl_status_chg_out_message_record.user_id[user_trd_mod_cxl_status_chg_out_message_at] = wire[at]; at = at + 1; user_trd_mod_cxl_status_chg_out_message_at = user_trd_mod_cxl_status_chg_out_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_out_message_record.trd_mod_cxl_bit = wire[at]; at = at + 1;
+  user_trd_mod_cxl_status_chg_out_message_record.reserved_1 = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of User Trd Mod Cxl Status Chg Out Message is what was written, byte for byte */
+inline equal_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_read, user_trd_mod_cxl_status_chg_out_message_written) {
+  user_trd_mod_cxl_status_chg_out_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_out_message_at < 4 -> assert(user_trd_mod_cxl_status_chg_out_message_read.user_id[user_trd_mod_cxl_status_chg_out_message_at] == user_trd_mod_cxl_status_chg_out_message_written.user_id[user_trd_mod_cxl_status_chg_out_message_at]); user_trd_mod_cxl_status_chg_out_message_at = user_trd_mod_cxl_status_chg_out_message_at + 1
+  :: else -> break
+  od;
+  assert(user_trd_mod_cxl_status_chg_out_message_read.trd_mod_cxl_bit == user_trd_mod_cxl_status_chg_out_message_written.trd_mod_cxl_bit);
+  assert(user_trd_mod_cxl_status_chg_out_message_read.reserved_1 == user_trd_mod_cxl_status_chg_out_message_written.reserved_1);
+  skip
+}
+
 /* ---- Update Localdb Header Message: 2 bytes ---------------------------------- */
 
 /* 7307 UPDATE_LDB_HEADER 42 I, carried in the UPDATE_LDB_HEADER structure */
@@ -3860,6 +4282,99 @@ proctype check_trade_cancel_out_message() {
   }
 }
 
+/* Bcast Cont Msg Message: encoded, read back, and compared */
+proctype check_bcast_cont_msg_message() {
+  BcastContMsgMessage bcast_cont_msg_message_sent;
+  BcastContMsgMessage bcast_cont_msg_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_bcast_cont_msg_message(bcast_cont_msg_message_sent, 0)
+  :: pattern == 1 -> fill_bcast_cont_msg_message(bcast_cont_msg_message_sent, 32)
+  :: pattern == 2 -> fill_bcast_cont_msg_message(bcast_cont_msg_message_sent, 255)
+  :: else -> ramp_bcast_cont_msg_message(bcast_cont_msg_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_bcast_cont_msg_message(bcast_cont_msg_message_sent);
+    assert(at == 204);
+    at = 0;
+    decode_bcast_cont_msg_message(bcast_cont_msg_message_got);
+    assert(at == 204);
+    equal_bcast_cont_msg_message(bcast_cont_msg_message_got, bcast_cont_msg_message_sent)
+  }
+}
+
+/* Ctrl Msg To Trader Message: encoded, read back, and compared */
+proctype check_ctrl_msg_to_trader_message() {
+  CtrlMsgToTraderMessage ctrl_msg_to_trader_message_sent;
+  CtrlMsgToTraderMessage ctrl_msg_to_trader_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_sent, 0)
+  :: pattern == 1 -> fill_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_sent, 32)
+  :: pattern == 2 -> fill_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_sent, 255)
+  :: else -> ramp_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_sent);
+    assert(at == 250);
+    at = 0;
+    decode_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_got);
+    assert(at == 250);
+    equal_ctrl_msg_to_trader_message(ctrl_msg_to_trader_message_got, ctrl_msg_to_trader_message_sent)
+  }
+}
+
+/* Sign Off Request Out Message: encoded, read back, and compared */
+proctype check_sign_off_request_out_message() {
+  SignOffRequestOutMessage sign_off_request_out_message_sent;
+  SignOffRequestOutMessage sign_off_request_out_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_sign_off_request_out_message(sign_off_request_out_message_sent, 0)
+  :: pattern == 1 -> fill_sign_off_request_out_message(sign_off_request_out_message_sent, 32)
+  :: pattern == 2 -> fill_sign_off_request_out_message(sign_off_request_out_message_sent, 255)
+  :: else -> ramp_sign_off_request_out_message(sign_off_request_out_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_sign_off_request_out_message(sign_off_request_out_message_sent);
+    assert(at == 150);
+    at = 0;
+    decode_sign_off_request_out_message(sign_off_request_out_message_got);
+    assert(at == 150);
+    equal_sign_off_request_out_message(sign_off_request_out_message_got, sign_off_request_out_message_sent)
+  }
+}
+
 /* Error Response Out Message: encoded, read back, and compared */
 proctype check_error_response_out_message() {
   ErrorResponseOutMessage error_response_out_message_sent;
@@ -4077,6 +4592,37 @@ proctype check_col_user_status_change_out_message() {
   }
 }
 
+/* User Trd Mod Cxl Status Chg Out Message: encoded, read back, and compared */
+proctype check_user_trd_mod_cxl_status_chg_out_message() {
+  UserTrdModCxlStatusChgOutMessage user_trd_mod_cxl_status_chg_out_message_sent;
+  UserTrdModCxlStatusChgOutMessage user_trd_mod_cxl_status_chg_out_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_sent, 0)
+  :: pattern == 1 -> fill_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_sent, 32)
+  :: pattern == 2 -> fill_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_sent, 255)
+  :: else -> ramp_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_sent);
+    assert(at == 6);
+    at = 0;
+    decode_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_got);
+    assert(at == 6);
+    equal_user_trd_mod_cxl_status_chg_out_message(user_trd_mod_cxl_status_chg_out_message_got, user_trd_mod_cxl_status_chg_out_message_sent)
+  }
+}
+
 /* Update Localdb Header Message: encoded, read back, and compared */
 proctype check_update_localdb_header_message() {
   UpdateLocaldbHeaderMessage update_localdb_header_message_sent;
@@ -4245,6 +4791,9 @@ init {
   :: run check_contract_desc()
   :: run check_trade_error_message()
   :: run check_trade_cancel_out_message()
+  :: run check_bcast_cont_msg_message()
+  :: run check_ctrl_msg_to_trader_message()
+  :: run check_sign_off_request_out_message()
   :: run check_error_response_out_message()
   :: run check_gr_response_message()
   :: run check_user_addr_unlock_confirm_out_message()
@@ -4252,6 +4801,7 @@ init {
   :: run check_user_addr_unlock_reject_out_message()
   :: run check_reset_user_password_out_message()
   :: run check_col_user_status_change_out_message()
+  :: run check_user_trd_mod_cxl_status_chg_out_message()
   :: run check_update_localdb_header_message()
   :: run check_update_localdb_trailer_message()
   :: run check_bcast_asset_mstr_chg_message()

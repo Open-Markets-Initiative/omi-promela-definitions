@@ -2095,6 +2095,371 @@ inline equal_inner_header(inner_header_read, inner_header_written) {
   skip
 }
 
+/* ---- Contingency Broadcast Message: 204 bytes -------------------------------- */
+
+/* Signals the start or end of an outage on one or all matching engine streams */
+typedef ContingencyBroadcastMessage {
+  byte stream_number[2];
+  byte outage_status[2];
+  byte reserved_200[200]
+};
+
+int contingency_broadcast_message_at;
+
+/* every byte of Contingency Broadcast Message set to one value */
+inline fill_contingency_broadcast_message(contingency_broadcast_message_record, contingency_broadcast_message_value) {
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.stream_number[contingency_broadcast_message_at] = contingency_broadcast_message_value; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = contingency_broadcast_message_value; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 200 -> contingency_broadcast_message_record.reserved_200[contingency_broadcast_message_at] = contingency_broadcast_message_value; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Contingency Broadcast Message set to where it lies, so a field read out of place says so */
+inline ramp_contingency_broadcast_message(contingency_broadcast_message_record, contingency_broadcast_message_base) {
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.stream_number[contingency_broadcast_message_at] = (contingency_broadcast_message_base + 0 + contingency_broadcast_message_at + 1) % 256; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = (contingency_broadcast_message_base + 2 + contingency_broadcast_message_at + 1) % 256; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 200 -> contingency_broadcast_message_record.reserved_200[contingency_broadcast_message_at] = (contingency_broadcast_message_base + 4 + contingency_broadcast_message_at + 1) % 256; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Contingency Broadcast Message to the wire, 204 bytes from where the cursor stands */
+inline encode_contingency_broadcast_message(contingency_broadcast_message_record) {
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> wire[at] = contingency_broadcast_message_record.stream_number[contingency_broadcast_message_at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> wire[at] = contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 200 -> wire[at] = contingency_broadcast_message_record.reserved_200[contingency_broadcast_message_at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Contingency Broadcast Message off the wire, 204 bytes from where the cursor stands */
+inline decode_contingency_broadcast_message(contingency_broadcast_message_record) {
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.stream_number[contingency_broadcast_message_at] = wire[at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> contingency_broadcast_message_record.outage_status[contingency_broadcast_message_at] = wire[at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 200 -> contingency_broadcast_message_record.reserved_200[contingency_broadcast_message_at] = wire[at]; at = at + 1; contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Contingency Broadcast Message is what was written, byte for byte */
+inline equal_contingency_broadcast_message(contingency_broadcast_message_read, contingency_broadcast_message_written) {
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> assert(contingency_broadcast_message_read.stream_number[contingency_broadcast_message_at] == contingency_broadcast_message_written.stream_number[contingency_broadcast_message_at]); contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 2 -> assert(contingency_broadcast_message_read.outage_status[contingency_broadcast_message_at] == contingency_broadcast_message_written.outage_status[contingency_broadcast_message_at]); contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  contingency_broadcast_message_at = 0;
+  do
+  :: contingency_broadcast_message_at < 200 -> assert(contingency_broadcast_message_read.reserved_200[contingency_broadcast_message_at] == contingency_broadcast_message_written.reserved_200[contingency_broadcast_message_at]); contingency_broadcast_message_at = contingency_broadcast_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Report Header Body: 64 bytes -------------------------------------------- */
+
+/* Report Header Body */
+typedef ReportHeaderBody {
+  byte report_date[4];
+  byte user_type[2];
+  byte broker_id[5];
+  byte broker_name_char_25[25];
+  byte trader_number[2];
+  byte trader_name[26]
+};
+
+int report_header_body_at;
+
+/* every byte of Report Header Body set to one value */
+inline fill_report_header_body(report_header_body_record, report_header_body_value) {
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 4 -> report_header_body_record.report_date[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.user_type[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 5 -> report_header_body_record.broker_id[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 25 -> report_header_body_record.broker_name_char_25[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.trader_number[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 26 -> report_header_body_record.trader_name[report_header_body_at] = report_header_body_value; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Report Header Body set to where it lies, so a field read out of place says so */
+inline ramp_report_header_body(report_header_body_record, report_header_body_base) {
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 4 -> report_header_body_record.report_date[report_header_body_at] = (report_header_body_base + 0 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.user_type[report_header_body_at] = (report_header_body_base + 4 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 5 -> report_header_body_record.broker_id[report_header_body_at] = (report_header_body_base + 6 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 25 -> report_header_body_record.broker_name_char_25[report_header_body_at] = (report_header_body_base + 11 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.trader_number[report_header_body_at] = (report_header_body_base + 36 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 26 -> report_header_body_record.trader_name[report_header_body_at] = (report_header_body_base + 38 + report_header_body_at + 1) % 256; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Report Header Body to the wire, 64 bytes from where the cursor stands */
+inline encode_report_header_body(report_header_body_record) {
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 4 -> wire[at] = report_header_body_record.report_date[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> wire[at] = report_header_body_record.user_type[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 5 -> wire[at] = report_header_body_record.broker_id[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 25 -> wire[at] = report_header_body_record.broker_name_char_25[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> wire[at] = report_header_body_record.trader_number[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 26 -> wire[at] = report_header_body_record.trader_name[report_header_body_at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Report Header Body off the wire, 64 bytes from where the cursor stands */
+inline decode_report_header_body(report_header_body_record) {
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 4 -> report_header_body_record.report_date[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.user_type[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 5 -> report_header_body_record.broker_id[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 25 -> report_header_body_record.broker_name_char_25[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> report_header_body_record.trader_number[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 26 -> report_header_body_record.trader_name[report_header_body_at] = wire[at]; at = at + 1; report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Report Header Body is what was written, byte for byte */
+inline equal_report_header_body(report_header_body_read, report_header_body_written) {
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 4 -> assert(report_header_body_read.report_date[report_header_body_at] == report_header_body_written.report_date[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> assert(report_header_body_read.user_type[report_header_body_at] == report_header_body_written.user_type[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 5 -> assert(report_header_body_read.broker_id[report_header_body_at] == report_header_body_written.broker_id[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 25 -> assert(report_header_body_read.broker_name_char_25[report_header_body_at] == report_header_body_written.broker_name_char_25[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 2 -> assert(report_header_body_read.trader_number[report_header_body_at] == report_header_body_written.trader_number[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  report_header_body_at = 0;
+  do
+  :: report_header_body_at < 26 -> assert(report_header_body_read.trader_name[report_header_body_at] == report_header_body_written.trader_name[report_header_body_at]); report_header_body_at = report_header_body_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Report Trailer Body: 5 bytes -------------------------------------------- */
+
+/* Report Trailer Body */
+typedef ReportTrailerBody {
+  byte number_of_records_long_4[4];
+  byte reserved_1
+};
+
+int report_trailer_body_at;
+
+/* every byte of Report Trailer Body set to one value */
+inline fill_report_trailer_body(report_trailer_body_record, report_trailer_body_value) {
+  report_trailer_body_at = 0;
+  do
+  :: report_trailer_body_at < 4 -> report_trailer_body_record.number_of_records_long_4[report_trailer_body_at] = report_trailer_body_value; report_trailer_body_at = report_trailer_body_at + 1
+  :: else -> break
+  od;
+  report_trailer_body_record.reserved_1 = report_trailer_body_value;
+  skip
+}
+
+/* each byte of Report Trailer Body set to where it lies, so a field read out of place says so */
+inline ramp_report_trailer_body(report_trailer_body_record, report_trailer_body_base) {
+  report_trailer_body_at = 0;
+  do
+  :: report_trailer_body_at < 4 -> report_trailer_body_record.number_of_records_long_4[report_trailer_body_at] = (report_trailer_body_base + 0 + report_trailer_body_at + 1) % 256; report_trailer_body_at = report_trailer_body_at + 1
+  :: else -> break
+  od;
+  report_trailer_body_record.reserved_1 = (report_trailer_body_base + 4 + 1) % 256;
+  skip
+}
+
+/* Report Trailer Body to the wire, 5 bytes from where the cursor stands */
+inline encode_report_trailer_body(report_trailer_body_record) {
+  report_trailer_body_at = 0;
+  do
+  :: report_trailer_body_at < 4 -> wire[at] = report_trailer_body_record.number_of_records_long_4[report_trailer_body_at]; at = at + 1; report_trailer_body_at = report_trailer_body_at + 1
+  :: else -> break
+  od;
+  wire[at] = report_trailer_body_record.reserved_1; at = at + 1;
+  skip
+}
+
+/* Report Trailer Body off the wire, 5 bytes from where the cursor stands */
+inline decode_report_trailer_body(report_trailer_body_record) {
+  report_trailer_body_at = 0;
+  do
+  :: report_trailer_body_at < 4 -> report_trailer_body_record.number_of_records_long_4[report_trailer_body_at] = wire[at]; at = at + 1; report_trailer_body_at = report_trailer_body_at + 1
+  :: else -> break
+  od;
+  report_trailer_body_record.reserved_1 = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Report Trailer Body is what was written, byte for byte */
+inline equal_report_trailer_body(report_trailer_body_read, report_trailer_body_written) {
+  report_trailer_body_at = 0;
+  do
+  :: report_trailer_body_at < 4 -> assert(report_trailer_body_read.number_of_records_long_4[report_trailer_body_at] == report_trailer_body_written.number_of_records_long_4[report_trailer_body_at]); report_trailer_body_at = report_trailer_body_at + 1
+  :: else -> break
+  od;
+  assert(report_trailer_body_read.reserved_1 == report_trailer_body_written.reserved_1);
+  skip
+}
+
 /* ---- Quick Acknowledgement Message: 22 bytes --------------------------------- */
 
 /* Immediate acknowledgement of a trimmed order entry, modification or cancellation request, answered on the separate port of the gateway router server */
@@ -2813,6 +3178,99 @@ proctype check_inner_header() {
   }
 }
 
+/* Contingency Broadcast Message: encoded, read back, and compared */
+proctype check_contingency_broadcast_message() {
+  ContingencyBroadcastMessage contingency_broadcast_message_sent;
+  ContingencyBroadcastMessage contingency_broadcast_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_contingency_broadcast_message(contingency_broadcast_message_sent, 0)
+  :: pattern == 1 -> fill_contingency_broadcast_message(contingency_broadcast_message_sent, 32)
+  :: pattern == 2 -> fill_contingency_broadcast_message(contingency_broadcast_message_sent, 255)
+  :: else -> ramp_contingency_broadcast_message(contingency_broadcast_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_contingency_broadcast_message(contingency_broadcast_message_sent);
+    assert(at == 204);
+    at = 0;
+    decode_contingency_broadcast_message(contingency_broadcast_message_got);
+    assert(at == 204);
+    equal_contingency_broadcast_message(contingency_broadcast_message_got, contingency_broadcast_message_sent)
+  }
+}
+
+/* Report Header Body: encoded, read back, and compared */
+proctype check_report_header_body() {
+  ReportHeaderBody report_header_body_sent;
+  ReportHeaderBody report_header_body_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_report_header_body(report_header_body_sent, 0)
+  :: pattern == 1 -> fill_report_header_body(report_header_body_sent, 32)
+  :: pattern == 2 -> fill_report_header_body(report_header_body_sent, 255)
+  :: else -> ramp_report_header_body(report_header_body_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_report_header_body(report_header_body_sent);
+    assert(at == 64);
+    at = 0;
+    decode_report_header_body(report_header_body_got);
+    assert(at == 64);
+    equal_report_header_body(report_header_body_got, report_header_body_sent)
+  }
+}
+
+/* Report Trailer Body: encoded, read back, and compared */
+proctype check_report_trailer_body() {
+  ReportTrailerBody report_trailer_body_sent;
+  ReportTrailerBody report_trailer_body_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_report_trailer_body(report_trailer_body_sent, 0)
+  :: pattern == 1 -> fill_report_trailer_body(report_trailer_body_sent, 32)
+  :: pattern == 2 -> fill_report_trailer_body(report_trailer_body_sent, 255)
+  :: else -> ramp_report_trailer_body(report_trailer_body_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_report_trailer_body(report_trailer_body_sent);
+    assert(at == 5);
+    at = 0;
+    decode_report_trailer_body(report_trailer_body_got);
+    assert(at == 5);
+    equal_report_trailer_body(report_trailer_body_got, report_trailer_body_sent)
+  }
+}
+
 /* Quick Acknowledgement Message: encoded, read back, and compared */
 proctype check_quick_acknowledgement_message() {
   QuickAcknowledgementMessage quick_acknowledgement_message_sent;
@@ -2864,6 +3322,9 @@ init {
   :: run check_user_unlock_requested_response_message()
   :: run check_trade_modification_cancellation_status_response_message()
   :: run check_inner_header()
+  :: run check_contingency_broadcast_message()
+  :: run check_report_header_body()
+  :: run check_report_trailer_body()
   :: run check_quick_acknowledgement_message()
   fi
 }

@@ -19,6 +19,7 @@
  *   - a Composite rule
  *   - a field read in bits
  *   - a run of a stated number of entries
+ *   - a length prefix framing what follows
  *   - the dispatch that chooses a message by its type
  *
  * License: MIT No Attribution

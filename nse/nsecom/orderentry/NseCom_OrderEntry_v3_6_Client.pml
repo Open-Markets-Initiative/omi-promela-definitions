@@ -1881,6 +1881,97 @@ inline equal_col_user_status_change_in_message(col_user_status_change_in_message
   skip
 }
 
+/* ---- User Trd Mod Cxl Status Chg In Message: 12 bytes ------------------------ */
+
+/* Sets the trade modification or cancellation status of a user */
+typedef UserTrdModCxlStatusChgInMessage {
+  byte user_id[4];
+  byte trd_mod_cxl_bit;
+  byte reserved_7[7]
+};
+
+int user_trd_mod_cxl_status_chg_in_message_at;
+
+/* every byte of User Trd Mod Cxl Status Chg In Message set to one value */
+inline fill_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_record, user_trd_mod_cxl_status_chg_in_message_value) {
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 4 -> user_trd_mod_cxl_status_chg_in_message_record.user_id[user_trd_mod_cxl_status_chg_in_message_at] = user_trd_mod_cxl_status_chg_in_message_value; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_in_message_record.trd_mod_cxl_bit = user_trd_mod_cxl_status_chg_in_message_value;
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 7 -> user_trd_mod_cxl_status_chg_in_message_record.reserved_7[user_trd_mod_cxl_status_chg_in_message_at] = user_trd_mod_cxl_status_chg_in_message_value; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of User Trd Mod Cxl Status Chg In Message set to where it lies, so a field read out of place says so */
+inline ramp_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_record, user_trd_mod_cxl_status_chg_in_message_base) {
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 4 -> user_trd_mod_cxl_status_chg_in_message_record.user_id[user_trd_mod_cxl_status_chg_in_message_at] = (user_trd_mod_cxl_status_chg_in_message_base + 0 + user_trd_mod_cxl_status_chg_in_message_at + 1) % 256; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_in_message_record.trd_mod_cxl_bit = (user_trd_mod_cxl_status_chg_in_message_base + 4 + 1) % 256;
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 7 -> user_trd_mod_cxl_status_chg_in_message_record.reserved_7[user_trd_mod_cxl_status_chg_in_message_at] = (user_trd_mod_cxl_status_chg_in_message_base + 5 + user_trd_mod_cxl_status_chg_in_message_at + 1) % 256; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* User Trd Mod Cxl Status Chg In Message to the wire, 12 bytes from where the cursor stands */
+inline encode_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_record) {
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 4 -> wire[at] = user_trd_mod_cxl_status_chg_in_message_record.user_id[user_trd_mod_cxl_status_chg_in_message_at]; at = at + 1; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = user_trd_mod_cxl_status_chg_in_message_record.trd_mod_cxl_bit; at = at + 1;
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 7 -> wire[at] = user_trd_mod_cxl_status_chg_in_message_record.reserved_7[user_trd_mod_cxl_status_chg_in_message_at]; at = at + 1; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* User Trd Mod Cxl Status Chg In Message off the wire, 12 bytes from where the cursor stands */
+inline decode_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_record) {
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 4 -> user_trd_mod_cxl_status_chg_in_message_record.user_id[user_trd_mod_cxl_status_chg_in_message_at] = wire[at]; at = at + 1; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  user_trd_mod_cxl_status_chg_in_message_record.trd_mod_cxl_bit = wire[at]; at = at + 1;
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 7 -> user_trd_mod_cxl_status_chg_in_message_record.reserved_7[user_trd_mod_cxl_status_chg_in_message_at] = wire[at]; at = at + 1; user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of User Trd Mod Cxl Status Chg In Message is what was written, byte for byte */
+inline equal_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_read, user_trd_mod_cxl_status_chg_in_message_written) {
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 4 -> assert(user_trd_mod_cxl_status_chg_in_message_read.user_id[user_trd_mod_cxl_status_chg_in_message_at] == user_trd_mod_cxl_status_chg_in_message_written.user_id[user_trd_mod_cxl_status_chg_in_message_at]); user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  assert(user_trd_mod_cxl_status_chg_in_message_read.trd_mod_cxl_bit == user_trd_mod_cxl_status_chg_in_message_written.trd_mod_cxl_bit);
+  user_trd_mod_cxl_status_chg_in_message_at = 0;
+  do
+  :: user_trd_mod_cxl_status_chg_in_message_at < 7 -> assert(user_trd_mod_cxl_status_chg_in_message_read.reserved_7[user_trd_mod_cxl_status_chg_in_message_at] == user_trd_mod_cxl_status_chg_in_message_written.reserved_7[user_trd_mod_cxl_status_chg_in_message_at]); user_trd_mod_cxl_status_chg_in_message_at = user_trd_mod_cxl_status_chg_in_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- St Market Status: 8 bytes ----------------------------------------------- */
 
 /* ST_MARKET_STATUS */
@@ -2936,6 +3027,37 @@ proctype check_col_user_status_change_in_message() {
   }
 }
 
+/* User Trd Mod Cxl Status Chg In Message: encoded, read back, and compared */
+proctype check_user_trd_mod_cxl_status_chg_in_message() {
+  UserTrdModCxlStatusChgInMessage user_trd_mod_cxl_status_chg_in_message_sent;
+  UserTrdModCxlStatusChgInMessage user_trd_mod_cxl_status_chg_in_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_sent, 0)
+  :: pattern == 1 -> fill_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_sent, 32)
+  :: pattern == 2 -> fill_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_sent, 255)
+  :: else -> ramp_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_sent);
+    assert(at == 12);
+    at = 0;
+    decode_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_got);
+    assert(at == 12);
+    equal_user_trd_mod_cxl_status_chg_in_message(user_trd_mod_cxl_status_chg_in_message_got, user_trd_mod_cxl_status_chg_in_message_sent)
+  }
+}
+
 /* St Market Status: encoded, read back, and compared */
 proctype check_st_market_status() {
   StMarketStatus st_market_status_sent;
@@ -3134,6 +3256,7 @@ init {
   :: run check_user_addr_unlock_in_message()
   :: run check_reset_user_password_in_message()
   :: run check_col_user_status_change_in_message()
+  :: run check_user_trd_mod_cxl_status_chg_in_message()
   :: run check_st_market_status()
   :: run check_st_ex_market_status()
   :: run check_st_pl_market_status()

@@ -14,6 +14,7 @@
  * lies, which is what catches a field written or read out of place.
  *
  * What this definition does not state, and the model does:
+ *   - a length prefix framing what follows
  *   - a run counted by a field
  *   - a field read in bits
  *
