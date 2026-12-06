@@ -97,7 +97,7 @@ inline equal_message_header(message_header_read, message_header_written) {
 
 /* ---- System Event Message: 11 bytes ------------------------------------------ */
 
-/* Reflects the number of seconds past midnight that the Timestamp message was generated. */
+/* The system event message type is used to signal a market or data feed handler event. */
 typedef SystemEventMessage {
   byte stock_locate[2];
   byte tracking_number[2];
