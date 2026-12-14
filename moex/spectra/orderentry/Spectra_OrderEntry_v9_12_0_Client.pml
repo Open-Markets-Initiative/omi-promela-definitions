@@ -1,5 +1,5 @@
 /*
- * Moscow Exchange TWIME Spectra Order Entry
+ * Moscow Exchange Spectra Order Entry
  *
  * Generated from the binary model. Every record is a run of fields, and spin checks the two
  * claims the model's rules call for: that encoding a record writes the bytes its fields say,

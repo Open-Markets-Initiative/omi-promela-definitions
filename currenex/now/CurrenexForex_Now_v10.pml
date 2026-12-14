@@ -15,7 +15,6 @@
  *
  * What this definition does not state, and the model does:
  *   - a run filling what frames it
- *   - a field of no fixed width
  *   - a run of a stated number of entries
  *
  * License: MIT No Attribution
@@ -629,6 +628,210 @@ inline equal_instrument_info_ack_message(instrument_info_ack_message_read, instr
   :: instrument_info_ack_message_at < 2 -> assert(instrument_info_ack_message_read.instrument_index[instrument_info_ack_message_at] == instrument_info_ack_message_written.instrument_index[instrument_info_ack_message_at]); instrument_info_ack_message_at = instrument_info_ack_message_at + 1
   :: else -> break
   od;
+  skip
+}
+
+/* ---- Subscription Request Message: 11 bytes ---------------------------------- */
+
+/* Request market data for a specific instrument */
+typedef SubscriptionRequestMessage {
+  byte session_id[4];
+  byte subscription_type;
+  byte instrument_index[2];
+  byte subscribe_to_now_depth_of_book;
+  byte subscribe_to_now_paid_given_with_bucketed_size;
+  byte subscribe_to_now_wamr_with_confidence_factor;
+  byte subscribe_to_now_mid_activity_indicator
+};
+
+int subscription_request_message_at;
+
+/* every byte of Subscription Request Message set to one value */
+inline fill_subscription_request_message(subscription_request_message_record, subscription_request_message_value) {
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 4 -> subscription_request_message_record.session_id[subscription_request_message_at] = subscription_request_message_value; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscription_type = subscription_request_message_value;
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 2 -> subscription_request_message_record.instrument_index[subscription_request_message_at] = subscription_request_message_value; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscribe_to_now_depth_of_book = subscription_request_message_value;
+  subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = subscription_request_message_value;
+  subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = subscription_request_message_value;
+  subscription_request_message_record.subscribe_to_now_mid_activity_indicator = subscription_request_message_value;
+  skip
+}
+
+/* each byte of Subscription Request Message set to where it lies, so a field read out of place says so */
+inline ramp_subscription_request_message(subscription_request_message_record, subscription_request_message_base) {
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 4 -> subscription_request_message_record.session_id[subscription_request_message_at] = (subscription_request_message_base + 0 + subscription_request_message_at + 1) % 256; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscription_type = (subscription_request_message_base + 4 + 1) % 256;
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 2 -> subscription_request_message_record.instrument_index[subscription_request_message_at] = (subscription_request_message_base + 5 + subscription_request_message_at + 1) % 256; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscribe_to_now_depth_of_book = (subscription_request_message_base + 7 + 1) % 256;
+  subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = (subscription_request_message_base + 8 + 1) % 256;
+  subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = (subscription_request_message_base + 9 + 1) % 256;
+  subscription_request_message_record.subscribe_to_now_mid_activity_indicator = (subscription_request_message_base + 10 + 1) % 256;
+  skip
+}
+
+/* Subscription Request Message to the wire, 11 bytes from where the cursor stands */
+inline encode_subscription_request_message(subscription_request_message_record) {
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 4 -> wire[at] = subscription_request_message_record.session_id[subscription_request_message_at]; at = at + 1; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = subscription_request_message_record.subscription_type; at = at + 1;
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 2 -> wire[at] = subscription_request_message_record.instrument_index[subscription_request_message_at]; at = at + 1; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = subscription_request_message_record.subscribe_to_now_depth_of_book; at = at + 1;
+  wire[at] = subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size; at = at + 1;
+  wire[at] = subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor; at = at + 1;
+  wire[at] = subscription_request_message_record.subscribe_to_now_mid_activity_indicator; at = at + 1;
+  skip
+}
+
+/* Subscription Request Message off the wire, 11 bytes from where the cursor stands */
+inline decode_subscription_request_message(subscription_request_message_record) {
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 4 -> subscription_request_message_record.session_id[subscription_request_message_at] = wire[at]; at = at + 1; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscription_type = wire[at]; at = at + 1;
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 2 -> subscription_request_message_record.instrument_index[subscription_request_message_at] = wire[at]; at = at + 1; subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  subscription_request_message_record.subscribe_to_now_depth_of_book = wire[at]; at = at + 1;
+  subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = wire[at]; at = at + 1;
+  subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = wire[at]; at = at + 1;
+  subscription_request_message_record.subscribe_to_now_mid_activity_indicator = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Subscription Request Message is what was written, byte for byte */
+inline equal_subscription_request_message(subscription_request_message_read, subscription_request_message_written) {
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 4 -> assert(subscription_request_message_read.session_id[subscription_request_message_at] == subscription_request_message_written.session_id[subscription_request_message_at]); subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  assert(subscription_request_message_read.subscription_type == subscription_request_message_written.subscription_type);
+  subscription_request_message_at = 0;
+  do
+  :: subscription_request_message_at < 2 -> assert(subscription_request_message_read.instrument_index[subscription_request_message_at] == subscription_request_message_written.instrument_index[subscription_request_message_at]); subscription_request_message_at = subscription_request_message_at + 1
+  :: else -> break
+  od;
+  assert(subscription_request_message_read.subscribe_to_now_depth_of_book == subscription_request_message_written.subscribe_to_now_depth_of_book);
+  assert(subscription_request_message_read.subscribe_to_now_paid_given_with_bucketed_size == subscription_request_message_written.subscribe_to_now_paid_given_with_bucketed_size);
+  assert(subscription_request_message_read.subscribe_to_now_wamr_with_confidence_factor == subscription_request_message_written.subscribe_to_now_wamr_with_confidence_factor);
+  assert(subscription_request_message_read.subscribe_to_now_mid_activity_indicator == subscription_request_message_written.subscribe_to_now_mid_activity_indicator);
+  skip
+}
+
+/* ---- Mass Subscription Request Message: 9 bytes ------------------------------ */
+
+/* Subscribe or unsubscribe all instruments at once */
+typedef MassSubscriptionRequestMessage {
+  byte session_id[4];
+  byte subscription_type;
+  byte subscribe_to_now_depth_of_book;
+  byte subscribe_to_now_paid_given_with_bucketed_size;
+  byte subscribe_to_now_wamr_with_confidence_factor;
+  byte subscribe_to_now_mid_activity_indicator
+};
+
+int mass_subscription_request_message_at;
+
+/* every byte of Mass Subscription Request Message set to one value */
+inline fill_mass_subscription_request_message(mass_subscription_request_message_record, mass_subscription_request_message_value) {
+  mass_subscription_request_message_at = 0;
+  do
+  :: mass_subscription_request_message_at < 4 -> mass_subscription_request_message_record.session_id[mass_subscription_request_message_at] = mass_subscription_request_message_value; mass_subscription_request_message_at = mass_subscription_request_message_at + 1
+  :: else -> break
+  od;
+  mass_subscription_request_message_record.subscription_type = mass_subscription_request_message_value;
+  mass_subscription_request_message_record.subscribe_to_now_depth_of_book = mass_subscription_request_message_value;
+  mass_subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = mass_subscription_request_message_value;
+  mass_subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = mass_subscription_request_message_value;
+  mass_subscription_request_message_record.subscribe_to_now_mid_activity_indicator = mass_subscription_request_message_value;
+  skip
+}
+
+/* each byte of Mass Subscription Request Message set to where it lies, so a field read out of place says so */
+inline ramp_mass_subscription_request_message(mass_subscription_request_message_record, mass_subscription_request_message_base) {
+  mass_subscription_request_message_at = 0;
+  do
+  :: mass_subscription_request_message_at < 4 -> mass_subscription_request_message_record.session_id[mass_subscription_request_message_at] = (mass_subscription_request_message_base + 0 + mass_subscription_request_message_at + 1) % 256; mass_subscription_request_message_at = mass_subscription_request_message_at + 1
+  :: else -> break
+  od;
+  mass_subscription_request_message_record.subscription_type = (mass_subscription_request_message_base + 4 + 1) % 256;
+  mass_subscription_request_message_record.subscribe_to_now_depth_of_book = (mass_subscription_request_message_base + 5 + 1) % 256;
+  mass_subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = (mass_subscription_request_message_base + 6 + 1) % 256;
+  mass_subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = (mass_subscription_request_message_base + 7 + 1) % 256;
+  mass_subscription_request_message_record.subscribe_to_now_mid_activity_indicator = (mass_subscription_request_message_base + 8 + 1) % 256;
+  skip
+}
+
+/* Mass Subscription Request Message to the wire, 9 bytes from where the cursor stands */
+inline encode_mass_subscription_request_message(mass_subscription_request_message_record) {
+  mass_subscription_request_message_at = 0;
+  do
+  :: mass_subscription_request_message_at < 4 -> wire[at] = mass_subscription_request_message_record.session_id[mass_subscription_request_message_at]; at = at + 1; mass_subscription_request_message_at = mass_subscription_request_message_at + 1
+  :: else -> break
+  od;
+  wire[at] = mass_subscription_request_message_record.subscription_type; at = at + 1;
+  wire[at] = mass_subscription_request_message_record.subscribe_to_now_depth_of_book; at = at + 1;
+  wire[at] = mass_subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size; at = at + 1;
+  wire[at] = mass_subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor; at = at + 1;
+  wire[at] = mass_subscription_request_message_record.subscribe_to_now_mid_activity_indicator; at = at + 1;
+  skip
+}
+
+/* Mass Subscription Request Message off the wire, 9 bytes from where the cursor stands */
+inline decode_mass_subscription_request_message(mass_subscription_request_message_record) {
+  mass_subscription_request_message_at = 0;
+  do
+  :: mass_subscription_request_message_at < 4 -> mass_subscription_request_message_record.session_id[mass_subscription_request_message_at] = wire[at]; at = at + 1; mass_subscription_request_message_at = mass_subscription_request_message_at + 1
+  :: else -> break
+  od;
+  mass_subscription_request_message_record.subscription_type = wire[at]; at = at + 1;
+  mass_subscription_request_message_record.subscribe_to_now_depth_of_book = wire[at]; at = at + 1;
+  mass_subscription_request_message_record.subscribe_to_now_paid_given_with_bucketed_size = wire[at]; at = at + 1;
+  mass_subscription_request_message_record.subscribe_to_now_wamr_with_confidence_factor = wire[at]; at = at + 1;
+  mass_subscription_request_message_record.subscribe_to_now_mid_activity_indicator = wire[at]; at = at + 1;
+  skip
+}
+
+/* what was read of Mass Subscription Request Message is what was written, byte for byte */
+inline equal_mass_subscription_request_message(mass_subscription_request_message_read, mass_subscription_request_message_written) {
+  mass_subscription_request_message_at = 0;
+  do
+  :: mass_subscription_request_message_at < 4 -> assert(mass_subscription_request_message_read.session_id[mass_subscription_request_message_at] == mass_subscription_request_message_written.session_id[mass_subscription_request_message_at]); mass_subscription_request_message_at = mass_subscription_request_message_at + 1
+  :: else -> break
+  od;
+  assert(mass_subscription_request_message_read.subscription_type == mass_subscription_request_message_written.subscription_type);
+  assert(mass_subscription_request_message_read.subscribe_to_now_depth_of_book == mass_subscription_request_message_written.subscribe_to_now_depth_of_book);
+  assert(mass_subscription_request_message_read.subscribe_to_now_paid_given_with_bucketed_size == mass_subscription_request_message_written.subscribe_to_now_paid_given_with_bucketed_size);
+  assert(mass_subscription_request_message_read.subscribe_to_now_wamr_with_confidence_factor == mass_subscription_request_message_written.subscribe_to_now_wamr_with_confidence_factor);
+  assert(mass_subscription_request_message_read.subscribe_to_now_mid_activity_indicator == mass_subscription_request_message_written.subscribe_to_now_mid_activity_indicator);
   skip
 }
 
@@ -1861,6 +2064,68 @@ proctype check_instrument_info_ack_message() {
   }
 }
 
+/* Subscription Request Message: encoded, read back, and compared */
+proctype check_subscription_request_message() {
+  SubscriptionRequestMessage subscription_request_message_sent;
+  SubscriptionRequestMessage subscription_request_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_subscription_request_message(subscription_request_message_sent, 0)
+  :: pattern == 1 -> fill_subscription_request_message(subscription_request_message_sent, 32)
+  :: pattern == 2 -> fill_subscription_request_message(subscription_request_message_sent, 255)
+  :: else -> ramp_subscription_request_message(subscription_request_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_subscription_request_message(subscription_request_message_sent);
+    assert(at == 11);
+    at = 0;
+    decode_subscription_request_message(subscription_request_message_got);
+    assert(at == 11);
+    equal_subscription_request_message(subscription_request_message_got, subscription_request_message_sent)
+  }
+}
+
+/* Mass Subscription Request Message: encoded, read back, and compared */
+proctype check_mass_subscription_request_message() {
+  MassSubscriptionRequestMessage mass_subscription_request_message_sent;
+  MassSubscriptionRequestMessage mass_subscription_request_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_mass_subscription_request_message(mass_subscription_request_message_sent, 0)
+  :: pattern == 1 -> fill_mass_subscription_request_message(mass_subscription_request_message_sent, 32)
+  :: pattern == 2 -> fill_mass_subscription_request_message(mass_subscription_request_message_sent, 255)
+  :: else -> ramp_mass_subscription_request_message(mass_subscription_request_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_mass_subscription_request_message(mass_subscription_request_message_sent);
+    assert(at == 9);
+    at = 0;
+    decode_mass_subscription_request_message(mass_subscription_request_message_got);
+    assert(at == 9);
+    equal_mass_subscription_request_message(mass_subscription_request_message_got, mass_subscription_request_message_sent)
+  }
+}
+
 /* Subscription Reply Message: encoded, read back, and compared */
 proctype check_subscription_reply_message() {
   SubscriptionReplyMessage subscription_reply_message_sent;
@@ -2211,6 +2476,8 @@ init {
   :: run check_heart_beat_message()
   :: run check_instrument_info()
   :: run check_instrument_info_ack_message()
+  :: run check_subscription_request_message()
+  :: run check_mass_subscription_request_message()
   :: run check_subscription_reply_message()
   :: run check_mass_subscription_reply_message()
   :: run check_bid()
