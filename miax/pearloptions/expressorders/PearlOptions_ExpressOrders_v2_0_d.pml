@@ -3144,6 +3144,1148 @@ inline equal_self_trade_protection_designation_response(self_trade_protection_de
   skip
 }
 
+/* ---- Auto Replace Order: 56 bytes -------------------------------------------- */
+
+/* Firms can use this format to send a single AutoReplace Order in the Liquidity Unit field of the Bulk Liquidity message */
+typedef AutoReplaceOrder {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte time_in_force_tif;
+  byte order_instruction;
+  byte origin;
+  byte mvp;
+  byte price[4];
+  byte size[4];
+  byte side;
+  byte open_close;
+  byte covered_uncovered;
+  byte clearing_account[5];
+  byte cmta[4];
+  byte account[10];
+  byte additional_text[8];
+  byte reserved_2[2]
+};
+
+int auto_replace_order_at;
+
+/* every byte of Auto Replace Order set to one value */
+inline fill_auto_replace_order(auto_replace_order_record, auto_replace_order_value) {
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.client_order_id[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.mpid[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.product_id[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.time_in_force_tif = auto_replace_order_value;
+  auto_replace_order_record.order_instruction = auto_replace_order_value;
+  auto_replace_order_record.origin = auto_replace_order_value;
+  auto_replace_order_record.mvp = auto_replace_order_value;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.price[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.size[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.side = auto_replace_order_value;
+  auto_replace_order_record.open_close = auto_replace_order_value;
+  auto_replace_order_record.covered_uncovered = auto_replace_order_value;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 5 -> auto_replace_order_record.clearing_account[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.cmta[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 10 -> auto_replace_order_record.account[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 8 -> auto_replace_order_record.additional_text[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 2 -> auto_replace_order_record.reserved_2[auto_replace_order_at] = auto_replace_order_value; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Auto Replace Order set to where it lies, so a field read out of place says so */
+inline ramp_auto_replace_order(auto_replace_order_record, auto_replace_order_base) {
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.client_order_id[auto_replace_order_at] = (auto_replace_order_base + 0 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.mpid[auto_replace_order_at] = (auto_replace_order_base + 4 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.product_id[auto_replace_order_at] = (auto_replace_order_base + 8 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.time_in_force_tif = (auto_replace_order_base + 12 + 1) % 256;
+  auto_replace_order_record.order_instruction = (auto_replace_order_base + 13 + 1) % 256;
+  auto_replace_order_record.origin = (auto_replace_order_base + 14 + 1) % 256;
+  auto_replace_order_record.mvp = (auto_replace_order_base + 15 + 1) % 256;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.price[auto_replace_order_at] = (auto_replace_order_base + 16 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.size[auto_replace_order_at] = (auto_replace_order_base + 20 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.side = (auto_replace_order_base + 24 + 1) % 256;
+  auto_replace_order_record.open_close = (auto_replace_order_base + 25 + 1) % 256;
+  auto_replace_order_record.covered_uncovered = (auto_replace_order_base + 26 + 1) % 256;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 5 -> auto_replace_order_record.clearing_account[auto_replace_order_at] = (auto_replace_order_base + 27 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.cmta[auto_replace_order_at] = (auto_replace_order_base + 32 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 10 -> auto_replace_order_record.account[auto_replace_order_at] = (auto_replace_order_base + 36 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 8 -> auto_replace_order_record.additional_text[auto_replace_order_at] = (auto_replace_order_base + 46 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 2 -> auto_replace_order_record.reserved_2[auto_replace_order_at] = (auto_replace_order_base + 54 + auto_replace_order_at + 1) % 256; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Auto Replace Order to the wire, 56 bytes from where the cursor stands */
+inline encode_auto_replace_order(auto_replace_order_record) {
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.client_order_id[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.mpid[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.product_id[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  wire[at] = auto_replace_order_record.time_in_force_tif; at = at + 1;
+  wire[at] = auto_replace_order_record.order_instruction; at = at + 1;
+  wire[at] = auto_replace_order_record.origin; at = at + 1;
+  wire[at] = auto_replace_order_record.mvp; at = at + 1;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.price[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.size[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  wire[at] = auto_replace_order_record.side; at = at + 1;
+  wire[at] = auto_replace_order_record.open_close; at = at + 1;
+  wire[at] = auto_replace_order_record.covered_uncovered; at = at + 1;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 5 -> wire[at] = auto_replace_order_record.clearing_account[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> wire[at] = auto_replace_order_record.cmta[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 10 -> wire[at] = auto_replace_order_record.account[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 8 -> wire[at] = auto_replace_order_record.additional_text[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 2 -> wire[at] = auto_replace_order_record.reserved_2[auto_replace_order_at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Auto Replace Order off the wire, 56 bytes from where the cursor stands */
+inline decode_auto_replace_order(auto_replace_order_record) {
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.client_order_id[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.mpid[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.product_id[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.time_in_force_tif = wire[at]; at = at + 1;
+  auto_replace_order_record.order_instruction = wire[at]; at = at + 1;
+  auto_replace_order_record.origin = wire[at]; at = at + 1;
+  auto_replace_order_record.mvp = wire[at]; at = at + 1;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.price[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.size[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_record.side = wire[at]; at = at + 1;
+  auto_replace_order_record.open_close = wire[at]; at = at + 1;
+  auto_replace_order_record.covered_uncovered = wire[at]; at = at + 1;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 5 -> auto_replace_order_record.clearing_account[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> auto_replace_order_record.cmta[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 10 -> auto_replace_order_record.account[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 8 -> auto_replace_order_record.additional_text[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 2 -> auto_replace_order_record.reserved_2[auto_replace_order_at] = wire[at]; at = at + 1; auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Auto Replace Order is what was written, byte for byte */
+inline equal_auto_replace_order(auto_replace_order_read, auto_replace_order_written) {
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.client_order_id[auto_replace_order_at] == auto_replace_order_written.client_order_id[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.mpid[auto_replace_order_at] == auto_replace_order_written.mpid[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.product_id[auto_replace_order_at] == auto_replace_order_written.product_id[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  assert(auto_replace_order_read.time_in_force_tif == auto_replace_order_written.time_in_force_tif);
+  assert(auto_replace_order_read.order_instruction == auto_replace_order_written.order_instruction);
+  assert(auto_replace_order_read.origin == auto_replace_order_written.origin);
+  assert(auto_replace_order_read.mvp == auto_replace_order_written.mvp);
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.price[auto_replace_order_at] == auto_replace_order_written.price[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.size[auto_replace_order_at] == auto_replace_order_written.size[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  assert(auto_replace_order_read.side == auto_replace_order_written.side);
+  assert(auto_replace_order_read.open_close == auto_replace_order_written.open_close);
+  assert(auto_replace_order_read.covered_uncovered == auto_replace_order_written.covered_uncovered);
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 5 -> assert(auto_replace_order_read.clearing_account[auto_replace_order_at] == auto_replace_order_written.clearing_account[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 4 -> assert(auto_replace_order_read.cmta[auto_replace_order_at] == auto_replace_order_written.cmta[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 10 -> assert(auto_replace_order_read.account[auto_replace_order_at] == auto_replace_order_written.account[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 8 -> assert(auto_replace_order_read.additional_text[auto_replace_order_at] == auto_replace_order_written.additional_text[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  auto_replace_order_at = 0;
+  do
+  :: auto_replace_order_at < 2 -> assert(auto_replace_order_read.reserved_2[auto_replace_order_at] == auto_replace_order_written.reserved_2[auto_replace_order_at]); auto_replace_order_at = auto_replace_order_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Standard Order New: 56 bytes -------------------------------------------- */
+
+/* Firms can use this format to send a single Standard Order in the Liquidity Unit field of the Bulk Liquidity message */
+typedef StandardOrderNew {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte time_in_force_tif;
+  byte order_instruction;
+  byte origin;
+  byte mvp;
+  byte price[4];
+  byte size[4];
+  byte side;
+  byte open_close;
+  byte covered_uncovered;
+  byte clearing_account[5];
+  byte cmta[4];
+  byte account[10];
+  byte additional_text[8];
+  byte reserved_2[2]
+};
+
+int standard_order_new_at;
+
+/* every byte of Standard Order New set to one value */
+inline fill_standard_order_new(standard_order_new_record, standard_order_new_value) {
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.client_order_id[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.mpid[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.product_id[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.time_in_force_tif = standard_order_new_value;
+  standard_order_new_record.order_instruction = standard_order_new_value;
+  standard_order_new_record.origin = standard_order_new_value;
+  standard_order_new_record.mvp = standard_order_new_value;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.price[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.size[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.side = standard_order_new_value;
+  standard_order_new_record.open_close = standard_order_new_value;
+  standard_order_new_record.covered_uncovered = standard_order_new_value;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 5 -> standard_order_new_record.clearing_account[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.cmta[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 10 -> standard_order_new_record.account[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 8 -> standard_order_new_record.additional_text[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 2 -> standard_order_new_record.reserved_2[standard_order_new_at] = standard_order_new_value; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Standard Order New set to where it lies, so a field read out of place says so */
+inline ramp_standard_order_new(standard_order_new_record, standard_order_new_base) {
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.client_order_id[standard_order_new_at] = (standard_order_new_base + 0 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.mpid[standard_order_new_at] = (standard_order_new_base + 4 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.product_id[standard_order_new_at] = (standard_order_new_base + 8 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.time_in_force_tif = (standard_order_new_base + 12 + 1) % 256;
+  standard_order_new_record.order_instruction = (standard_order_new_base + 13 + 1) % 256;
+  standard_order_new_record.origin = (standard_order_new_base + 14 + 1) % 256;
+  standard_order_new_record.mvp = (standard_order_new_base + 15 + 1) % 256;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.price[standard_order_new_at] = (standard_order_new_base + 16 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.size[standard_order_new_at] = (standard_order_new_base + 20 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.side = (standard_order_new_base + 24 + 1) % 256;
+  standard_order_new_record.open_close = (standard_order_new_base + 25 + 1) % 256;
+  standard_order_new_record.covered_uncovered = (standard_order_new_base + 26 + 1) % 256;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 5 -> standard_order_new_record.clearing_account[standard_order_new_at] = (standard_order_new_base + 27 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.cmta[standard_order_new_at] = (standard_order_new_base + 32 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 10 -> standard_order_new_record.account[standard_order_new_at] = (standard_order_new_base + 36 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 8 -> standard_order_new_record.additional_text[standard_order_new_at] = (standard_order_new_base + 46 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 2 -> standard_order_new_record.reserved_2[standard_order_new_at] = (standard_order_new_base + 54 + standard_order_new_at + 1) % 256; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order New to the wire, 56 bytes from where the cursor stands */
+inline encode_standard_order_new(standard_order_new_record) {
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.client_order_id[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.mpid[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.product_id[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  wire[at] = standard_order_new_record.time_in_force_tif; at = at + 1;
+  wire[at] = standard_order_new_record.order_instruction; at = at + 1;
+  wire[at] = standard_order_new_record.origin; at = at + 1;
+  wire[at] = standard_order_new_record.mvp; at = at + 1;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.price[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.size[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  wire[at] = standard_order_new_record.side; at = at + 1;
+  wire[at] = standard_order_new_record.open_close; at = at + 1;
+  wire[at] = standard_order_new_record.covered_uncovered; at = at + 1;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 5 -> wire[at] = standard_order_new_record.clearing_account[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> wire[at] = standard_order_new_record.cmta[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 10 -> wire[at] = standard_order_new_record.account[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 8 -> wire[at] = standard_order_new_record.additional_text[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 2 -> wire[at] = standard_order_new_record.reserved_2[standard_order_new_at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order New off the wire, 56 bytes from where the cursor stands */
+inline decode_standard_order_new(standard_order_new_record) {
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.client_order_id[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.mpid[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.product_id[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.time_in_force_tif = wire[at]; at = at + 1;
+  standard_order_new_record.order_instruction = wire[at]; at = at + 1;
+  standard_order_new_record.origin = wire[at]; at = at + 1;
+  standard_order_new_record.mvp = wire[at]; at = at + 1;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.price[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.size[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_record.side = wire[at]; at = at + 1;
+  standard_order_new_record.open_close = wire[at]; at = at + 1;
+  standard_order_new_record.covered_uncovered = wire[at]; at = at + 1;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 5 -> standard_order_new_record.clearing_account[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> standard_order_new_record.cmta[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 10 -> standard_order_new_record.account[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 8 -> standard_order_new_record.additional_text[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 2 -> standard_order_new_record.reserved_2[standard_order_new_at] = wire[at]; at = at + 1; standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Standard Order New is what was written, byte for byte */
+inline equal_standard_order_new(standard_order_new_read, standard_order_new_written) {
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.client_order_id[standard_order_new_at] == standard_order_new_written.client_order_id[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.mpid[standard_order_new_at] == standard_order_new_written.mpid[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.product_id[standard_order_new_at] == standard_order_new_written.product_id[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  assert(standard_order_new_read.time_in_force_tif == standard_order_new_written.time_in_force_tif);
+  assert(standard_order_new_read.order_instruction == standard_order_new_written.order_instruction);
+  assert(standard_order_new_read.origin == standard_order_new_written.origin);
+  assert(standard_order_new_read.mvp == standard_order_new_written.mvp);
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.price[standard_order_new_at] == standard_order_new_written.price[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.size[standard_order_new_at] == standard_order_new_written.size[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  assert(standard_order_new_read.side == standard_order_new_written.side);
+  assert(standard_order_new_read.open_close == standard_order_new_written.open_close);
+  assert(standard_order_new_read.covered_uncovered == standard_order_new_written.covered_uncovered);
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 5 -> assert(standard_order_new_read.clearing_account[standard_order_new_at] == standard_order_new_written.clearing_account[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 4 -> assert(standard_order_new_read.cmta[standard_order_new_at] == standard_order_new_written.cmta[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 10 -> assert(standard_order_new_read.account[standard_order_new_at] == standard_order_new_written.account[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 8 -> assert(standard_order_new_read.additional_text[standard_order_new_at] == standard_order_new_written.additional_text[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  standard_order_new_at = 0;
+  do
+  :: standard_order_new_at < 2 -> assert(standard_order_new_read.reserved_2[standard_order_new_at] == standard_order_new_written.reserved_2[standard_order_new_at]); standard_order_new_at = standard_order_new_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Standard Order Cancel Replace: 56 bytes --------------------------------- */
+
+/* Firms can use this format to send a single Standard Order Cancel/Replace in the Liquidity Unit field of the Bulk Liquidity message */
+typedef StandardOrderCancelReplace {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte target_client_order_id[4];
+  byte time_in_force_tif;
+  byte order_instruction;
+  byte origin;
+  byte mvp;
+  byte price[4];
+  byte size[4];
+  byte side;
+  byte open_close;
+  byte covered_uncovered;
+  byte clearing_account[5];
+  byte cmta[4];
+  byte reserved_16[16]
+};
+
+int standard_order_cancel_replace_at;
+
+/* every byte of Standard Order Cancel Replace set to one value */
+inline fill_standard_order_cancel_replace(standard_order_cancel_replace_record, standard_order_cancel_replace_value) {
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.client_order_id[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.mpid[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.product_id[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.target_client_order_id[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.time_in_force_tif = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_record.order_instruction = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_record.origin = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_record.mvp = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.price[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.size[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.side = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_record.open_close = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_record.covered_uncovered = standard_order_cancel_replace_value;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 5 -> standard_order_cancel_replace_record.clearing_account[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.cmta[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 16 -> standard_order_cancel_replace_record.reserved_16[standard_order_cancel_replace_at] = standard_order_cancel_replace_value; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Standard Order Cancel Replace set to where it lies, so a field read out of place says so */
+inline ramp_standard_order_cancel_replace(standard_order_cancel_replace_record, standard_order_cancel_replace_base) {
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.client_order_id[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 0 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.mpid[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 4 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.product_id[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 8 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.target_client_order_id[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 12 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.time_in_force_tif = (standard_order_cancel_replace_base + 16 + 1) % 256;
+  standard_order_cancel_replace_record.order_instruction = (standard_order_cancel_replace_base + 17 + 1) % 256;
+  standard_order_cancel_replace_record.origin = (standard_order_cancel_replace_base + 18 + 1) % 256;
+  standard_order_cancel_replace_record.mvp = (standard_order_cancel_replace_base + 19 + 1) % 256;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.price[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 20 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.size[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 24 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.side = (standard_order_cancel_replace_base + 28 + 1) % 256;
+  standard_order_cancel_replace_record.open_close = (standard_order_cancel_replace_base + 29 + 1) % 256;
+  standard_order_cancel_replace_record.covered_uncovered = (standard_order_cancel_replace_base + 30 + 1) % 256;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 5 -> standard_order_cancel_replace_record.clearing_account[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 31 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.cmta[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 36 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 16 -> standard_order_cancel_replace_record.reserved_16[standard_order_cancel_replace_at] = (standard_order_cancel_replace_base + 40 + standard_order_cancel_replace_at + 1) % 256; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel Replace to the wire, 56 bytes from where the cursor stands */
+inline encode_standard_order_cancel_replace(standard_order_cancel_replace_record) {
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.client_order_id[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.mpid[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.product_id[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.target_client_order_id[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  wire[at] = standard_order_cancel_replace_record.time_in_force_tif; at = at + 1;
+  wire[at] = standard_order_cancel_replace_record.order_instruction; at = at + 1;
+  wire[at] = standard_order_cancel_replace_record.origin; at = at + 1;
+  wire[at] = standard_order_cancel_replace_record.mvp; at = at + 1;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.price[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.size[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  wire[at] = standard_order_cancel_replace_record.side; at = at + 1;
+  wire[at] = standard_order_cancel_replace_record.open_close; at = at + 1;
+  wire[at] = standard_order_cancel_replace_record.covered_uncovered; at = at + 1;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 5 -> wire[at] = standard_order_cancel_replace_record.clearing_account[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> wire[at] = standard_order_cancel_replace_record.cmta[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 16 -> wire[at] = standard_order_cancel_replace_record.reserved_16[standard_order_cancel_replace_at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel Replace off the wire, 56 bytes from where the cursor stands */
+inline decode_standard_order_cancel_replace(standard_order_cancel_replace_record) {
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.client_order_id[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.mpid[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.product_id[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.target_client_order_id[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.time_in_force_tif = wire[at]; at = at + 1;
+  standard_order_cancel_replace_record.order_instruction = wire[at]; at = at + 1;
+  standard_order_cancel_replace_record.origin = wire[at]; at = at + 1;
+  standard_order_cancel_replace_record.mvp = wire[at]; at = at + 1;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.price[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.size[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_record.side = wire[at]; at = at + 1;
+  standard_order_cancel_replace_record.open_close = wire[at]; at = at + 1;
+  standard_order_cancel_replace_record.covered_uncovered = wire[at]; at = at + 1;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 5 -> standard_order_cancel_replace_record.clearing_account[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> standard_order_cancel_replace_record.cmta[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 16 -> standard_order_cancel_replace_record.reserved_16[standard_order_cancel_replace_at] = wire[at]; at = at + 1; standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Standard Order Cancel Replace is what was written, byte for byte */
+inline equal_standard_order_cancel_replace(standard_order_cancel_replace_read, standard_order_cancel_replace_written) {
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.client_order_id[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.client_order_id[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.mpid[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.mpid[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.product_id[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.product_id[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.target_client_order_id[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.target_client_order_id[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  assert(standard_order_cancel_replace_read.time_in_force_tif == standard_order_cancel_replace_written.time_in_force_tif);
+  assert(standard_order_cancel_replace_read.order_instruction == standard_order_cancel_replace_written.order_instruction);
+  assert(standard_order_cancel_replace_read.origin == standard_order_cancel_replace_written.origin);
+  assert(standard_order_cancel_replace_read.mvp == standard_order_cancel_replace_written.mvp);
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.price[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.price[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.size[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.size[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  assert(standard_order_cancel_replace_read.side == standard_order_cancel_replace_written.side);
+  assert(standard_order_cancel_replace_read.open_close == standard_order_cancel_replace_written.open_close);
+  assert(standard_order_cancel_replace_read.covered_uncovered == standard_order_cancel_replace_written.covered_uncovered);
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 5 -> assert(standard_order_cancel_replace_read.clearing_account[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.clearing_account[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 4 -> assert(standard_order_cancel_replace_read.cmta[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.cmta[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_replace_at = 0;
+  do
+  :: standard_order_cancel_replace_at < 16 -> assert(standard_order_cancel_replace_read.reserved_16[standard_order_cancel_replace_at] == standard_order_cancel_replace_written.reserved_16[standard_order_cancel_replace_at]); standard_order_cancel_replace_at = standard_order_cancel_replace_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Standard Order Cancel: 56 bytes ----------------------------------------- */
+
+/* Firms can use this format to send a single Standard Order Cancel in the Liquidity Unit field of the Bulk Liquidity message */
+typedef StandardOrderCancel {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte target_client_order_id[4];
+  byte reserved_40[40]
+};
+
+int standard_order_cancel_at;
+
+/* every byte of Standard Order Cancel set to one value */
+inline fill_standard_order_cancel(standard_order_cancel_record, standard_order_cancel_value) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Standard Order Cancel set to where it lies, so a field read out of place says so */
+inline ramp_standard_order_cancel(standard_order_cancel_record, standard_order_cancel_base) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = (standard_order_cancel_base + 0 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = (standard_order_cancel_base + 4 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = (standard_order_cancel_base + 8 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = (standard_order_cancel_base + 12 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = (standard_order_cancel_base + 16 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel to the wire, 56 bytes from where the cursor stands */
+inline encode_standard_order_cancel(standard_order_cancel_record) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.client_order_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.mpid[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.product_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.target_client_order_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> wire[at] = standard_order_cancel_record.reserved_40[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel off the wire, 56 bytes from where the cursor stands */
+inline decode_standard_order_cancel(standard_order_cancel_record) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Standard Order Cancel is what was written, byte for byte */
+inline equal_standard_order_cancel(standard_order_cancel_read, standard_order_cancel_written) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.client_order_id[standard_order_cancel_at] == standard_order_cancel_written.client_order_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.mpid[standard_order_cancel_at] == standard_order_cancel_written.mpid[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.product_id[standard_order_cancel_at] == standard_order_cancel_written.product_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.target_client_order_id[standard_order_cancel_at] == standard_order_cancel_written.target_client_order_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> assert(standard_order_cancel_read.reserved_40[standard_order_cancel_at] == standard_order_cancel_written.reserved_40[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Liquidity Mass Cancel Request: 35 bytes --------------------------------- */
 
 /* Firms can use this message format to request the cancelation of all orders for an MPID for all series for an underlying */
@@ -5664,6 +6806,130 @@ proctype check_self_trade_protection_designation_response() {
   }
 }
 
+/* Auto Replace Order: encoded, read back, and compared */
+proctype check_auto_replace_order() {
+  AutoReplaceOrder auto_replace_order_sent;
+  AutoReplaceOrder auto_replace_order_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_auto_replace_order(auto_replace_order_sent, 0)
+  :: pattern == 1 -> fill_auto_replace_order(auto_replace_order_sent, 32)
+  :: pattern == 2 -> fill_auto_replace_order(auto_replace_order_sent, 255)
+  :: else -> ramp_auto_replace_order(auto_replace_order_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_auto_replace_order(auto_replace_order_sent);
+    assert(at == 56);
+    at = 0;
+    decode_auto_replace_order(auto_replace_order_got);
+    assert(at == 56);
+    equal_auto_replace_order(auto_replace_order_got, auto_replace_order_sent)
+  }
+}
+
+/* Standard Order New: encoded, read back, and compared */
+proctype check_standard_order_new() {
+  StandardOrderNew standard_order_new_sent;
+  StandardOrderNew standard_order_new_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_standard_order_new(standard_order_new_sent, 0)
+  :: pattern == 1 -> fill_standard_order_new(standard_order_new_sent, 32)
+  :: pattern == 2 -> fill_standard_order_new(standard_order_new_sent, 255)
+  :: else -> ramp_standard_order_new(standard_order_new_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_standard_order_new(standard_order_new_sent);
+    assert(at == 56);
+    at = 0;
+    decode_standard_order_new(standard_order_new_got);
+    assert(at == 56);
+    equal_standard_order_new(standard_order_new_got, standard_order_new_sent)
+  }
+}
+
+/* Standard Order Cancel Replace: encoded, read back, and compared */
+proctype check_standard_order_cancel_replace() {
+  StandardOrderCancelReplace standard_order_cancel_replace_sent;
+  StandardOrderCancelReplace standard_order_cancel_replace_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_standard_order_cancel_replace(standard_order_cancel_replace_sent, 0)
+  :: pattern == 1 -> fill_standard_order_cancel_replace(standard_order_cancel_replace_sent, 32)
+  :: pattern == 2 -> fill_standard_order_cancel_replace(standard_order_cancel_replace_sent, 255)
+  :: else -> ramp_standard_order_cancel_replace(standard_order_cancel_replace_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_standard_order_cancel_replace(standard_order_cancel_replace_sent);
+    assert(at == 56);
+    at = 0;
+    decode_standard_order_cancel_replace(standard_order_cancel_replace_got);
+    assert(at == 56);
+    equal_standard_order_cancel_replace(standard_order_cancel_replace_got, standard_order_cancel_replace_sent)
+  }
+}
+
+/* Standard Order Cancel: encoded, read back, and compared */
+proctype check_standard_order_cancel() {
+  StandardOrderCancel standard_order_cancel_sent;
+  StandardOrderCancel standard_order_cancel_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_standard_order_cancel(standard_order_cancel_sent, 0)
+  :: pattern == 1 -> fill_standard_order_cancel(standard_order_cancel_sent, 32)
+  :: pattern == 2 -> fill_standard_order_cancel(standard_order_cancel_sent, 255)
+  :: else -> ramp_standard_order_cancel(standard_order_cancel_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_standard_order_cancel(standard_order_cancel_sent);
+    assert(at == 56);
+    at = 0;
+    decode_standard_order_cancel(standard_order_cancel_got);
+    assert(at == 56);
+    equal_standard_order_cancel(standard_order_cancel_got, standard_order_cancel_sent)
+  }
+}
+
 /* Liquidity Mass Cancel Request: encoded, read back, and compared */
 proctype check_liquidity_mass_cancel_request() {
   LiquidityMassCancelRequest liquidity_mass_cancel_request_sent;
@@ -6059,6 +7325,10 @@ init {
   :: run check_series_assignment_response()
   :: run check_self_trade_protection_designation_request()
   :: run check_self_trade_protection_designation_response()
+  :: run check_auto_replace_order()
+  :: run check_standard_order_new()
+  :: run check_standard_order_cancel_replace()
+  :: run check_standard_order_cancel()
   :: run check_liquidity_mass_cancel_request()
   :: run check_liquidity_mass_cancel_response()
   :: run check_liquidity_protection_reset_request()

@@ -233,7 +233,7 @@ inline equal_logout_message(logout_message_read, logout_message_written) {
 
 /* ---- Incremental Packet Header: 12 bytes ------------------------------------- */
 
-/* MarketDataDummyMessage */
+/* Start time of transaction processing in matching and the trading session identifier */
 typedef IncrementalPacketHeader {
   byte transact_time[8];
   byte exchange_trading_session_id_optional[4]

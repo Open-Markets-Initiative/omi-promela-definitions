@@ -170,6 +170,143 @@ inline equal_message_header(message_header_read, message_header_written) {
   skip
 }
 
+/* ---- Time Reference Message: 16 bytes ---------------------------------------- */
+
+/* Sent when the trading day crosses the midnight ET boundary; the Time field in subsequent Time messages resets to the seconds from the most recent midnight ET. The PDF prints no field table for this message: the layout is read from the Time Reference Message Example (C1 Only), 18 bytes, with types from the Data Types section. */
+typedef TimeReferenceMessage {
+  byte midnight_reference[4];
+  byte time[4];
+  byte time_offset[4];
+  byte trade_date[4]
+};
+
+int time_reference_message_at;
+
+/* every byte of Time Reference Message set to one value */
+inline fill_time_reference_message(time_reference_message_record, time_reference_message_value) {
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.midnight_reference[time_reference_message_at] = time_reference_message_value; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time[time_reference_message_at] = time_reference_message_value; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time_offset[time_reference_message_at] = time_reference_message_value; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.trade_date[time_reference_message_at] = time_reference_message_value; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Time Reference Message set to where it lies, so a field read out of place says so */
+inline ramp_time_reference_message(time_reference_message_record, time_reference_message_base) {
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.midnight_reference[time_reference_message_at] = (time_reference_message_base + 0 + time_reference_message_at + 1) % 256; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time[time_reference_message_at] = (time_reference_message_base + 4 + time_reference_message_at + 1) % 256; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time_offset[time_reference_message_at] = (time_reference_message_base + 8 + time_reference_message_at + 1) % 256; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.trade_date[time_reference_message_at] = (time_reference_message_base + 12 + time_reference_message_at + 1) % 256; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Time Reference Message to the wire, 16 bytes from where the cursor stands */
+inline encode_time_reference_message(time_reference_message_record) {
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> wire[at] = time_reference_message_record.midnight_reference[time_reference_message_at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> wire[at] = time_reference_message_record.time[time_reference_message_at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> wire[at] = time_reference_message_record.time_offset[time_reference_message_at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> wire[at] = time_reference_message_record.trade_date[time_reference_message_at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Time Reference Message off the wire, 16 bytes from where the cursor stands */
+inline decode_time_reference_message(time_reference_message_record) {
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.midnight_reference[time_reference_message_at] = wire[at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time[time_reference_message_at] = wire[at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.time_offset[time_reference_message_at] = wire[at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> time_reference_message_record.trade_date[time_reference_message_at] = wire[at]; at = at + 1; time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Time Reference Message is what was written, byte for byte */
+inline equal_time_reference_message(time_reference_message_read, time_reference_message_written) {
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> assert(time_reference_message_read.midnight_reference[time_reference_message_at] == time_reference_message_written.midnight_reference[time_reference_message_at]); time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> assert(time_reference_message_read.time[time_reference_message_at] == time_reference_message_written.time[time_reference_message_at]); time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> assert(time_reference_message_read.time_offset[time_reference_message_at] == time_reference_message_written.time_offset[time_reference_message_at]); time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  time_reference_message_at = 0;
+  do
+  :: time_reference_message_at < 4 -> assert(time_reference_message_read.trade_date[time_reference_message_at] == time_reference_message_written.trade_date[time_reference_message_at]); time_reference_message_at = time_reference_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Time Message: 8 bytes --------------------------------------------------- */
 
 /* A Time message is immediately generated and sent when there is a PITCH event for a given clock second. If there is no PITCH event for a given clock second, then no Time message is sent for that second. The Time field is the number of seconds relative to midnight Eastern Time. All subsequent time offset fields for the same unit will use the new Time value as the base until another Time message is received for the same unit. The Time message will also include the Epoch Time field, which is the current time represented as the number of whole seconds since the Epoch (midnight January 1, 1970). A given trading day may span multiple calendar days. Market data recipients must prepare for a crossing of the midnight ET boundary. At such time, a new Time Reference message will be sent and the Time field in subsequent Time messages will reset to reflect the number of seconds from the most recent midnight ET time. */
@@ -3879,6 +4016,37 @@ proctype check_message_header() {
   }
 }
 
+/* Time Reference Message: encoded, read back, and compared */
+proctype check_time_reference_message() {
+  TimeReferenceMessage time_reference_message_sent;
+  TimeReferenceMessage time_reference_message_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_time_reference_message(time_reference_message_sent, 0)
+  :: pattern == 1 -> fill_time_reference_message(time_reference_message_sent, 32)
+  :: pattern == 2 -> fill_time_reference_message(time_reference_message_sent, 255)
+  :: else -> ramp_time_reference_message(time_reference_message_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_time_reference_message(time_reference_message_sent);
+    assert(at == 16);
+    at = 0;
+    decode_time_reference_message(time_reference_message_got);
+    assert(at == 16);
+    equal_time_reference_message(time_reference_message_got, time_reference_message_sent)
+  }
+}
+
 /* Time Message: encoded, read back, and compared */
 proctype check_time_message() {
   TimeMessage time_message_sent;
@@ -4659,6 +4827,7 @@ init {
   if
   :: run check_packet_header()
   :: run check_message_header()
+  :: run check_time_reference_message()
   :: run check_time_message()
   :: run check_unit_clear_message()
   :: run check_transaction_begin_message()

@@ -3509,6 +3509,169 @@ inline equal_self_trade_protection_designation_response(self_trade_protection_de
   skip
 }
 
+/* ---- Standard Order Cancel: 56 bytes ----------------------------------------- */
+
+/* Firms can use this format to send a single Standard Order Cancel in the Liquidity Unit field of the Bulk Liquidity message */
+typedef StandardOrderCancel {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte target_client_order_id[4];
+  byte reserved_40[40]
+};
+
+int standard_order_cancel_at;
+
+/* every byte of Standard Order Cancel set to one value */
+inline fill_standard_order_cancel(standard_order_cancel_record, standard_order_cancel_value) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = standard_order_cancel_value; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Standard Order Cancel set to where it lies, so a field read out of place says so */
+inline ramp_standard_order_cancel(standard_order_cancel_record, standard_order_cancel_base) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = (standard_order_cancel_base + 0 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = (standard_order_cancel_base + 4 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = (standard_order_cancel_base + 8 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = (standard_order_cancel_base + 12 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = (standard_order_cancel_base + 16 + standard_order_cancel_at + 1) % 256; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel to the wire, 56 bytes from where the cursor stands */
+inline encode_standard_order_cancel(standard_order_cancel_record) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.client_order_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.mpid[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.product_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> wire[at] = standard_order_cancel_record.target_client_order_id[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> wire[at] = standard_order_cancel_record.reserved_40[standard_order_cancel_at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Order Cancel off the wire, 56 bytes from where the cursor stands */
+inline decode_standard_order_cancel(standard_order_cancel_record) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.client_order_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.mpid[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.product_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> standard_order_cancel_record.target_client_order_id[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> standard_order_cancel_record.reserved_40[standard_order_cancel_at] = wire[at]; at = at + 1; standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Standard Order Cancel is what was written, byte for byte */
+inline equal_standard_order_cancel(standard_order_cancel_read, standard_order_cancel_written) {
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.client_order_id[standard_order_cancel_at] == standard_order_cancel_written.client_order_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.mpid[standard_order_cancel_at] == standard_order_cancel_written.mpid[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.product_id[standard_order_cancel_at] == standard_order_cancel_written.product_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 4 -> assert(standard_order_cancel_read.target_client_order_id[standard_order_cancel_at] == standard_order_cancel_written.target_client_order_id[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_order_cancel_at = 0;
+  do
+  :: standard_order_cancel_at < 40 -> assert(standard_order_cancel_read.reserved_40[standard_order_cancel_at] == standard_order_cancel_written.reserved_40[standard_order_cancel_at]); standard_order_cancel_at = standard_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Liquidity Mass Cancel Response: 9 bytes --------------------------------- */
 
 /* This message format will be used to inform the firm about the status of their previous Mass Cancel request */
@@ -5749,6 +5912,37 @@ proctype check_self_trade_protection_designation_response() {
   }
 }
 
+/* Standard Order Cancel: encoded, read back, and compared */
+proctype check_standard_order_cancel() {
+  StandardOrderCancel standard_order_cancel_sent;
+  StandardOrderCancel standard_order_cancel_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_standard_order_cancel(standard_order_cancel_sent, 0)
+  :: pattern == 1 -> fill_standard_order_cancel(standard_order_cancel_sent, 32)
+  :: pattern == 2 -> fill_standard_order_cancel(standard_order_cancel_sent, 255)
+  :: else -> ramp_standard_order_cancel(standard_order_cancel_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_standard_order_cancel(standard_order_cancel_sent);
+    assert(at == 56);
+    at = 0;
+    decode_standard_order_cancel(standard_order_cancel_got);
+    assert(at == 56);
+    equal_standard_order_cancel(standard_order_cancel_got, standard_order_cancel_sent)
+  }
+}
+
 /* Liquidity Mass Cancel Response: encoded, read back, and compared */
 proctype check_liquidity_mass_cancel_response() {
   LiquidityMassCancelResponse liquidity_mass_cancel_response_sent;
@@ -6082,6 +6276,7 @@ init {
   :: run check_series_assignment_response()
   :: run check_self_trade_protection_designation_request()
   :: run check_self_trade_protection_designation_response()
+  :: run check_standard_order_cancel()
   :: run check_liquidity_mass_cancel_response()
   :: run check_liquidity_protection_reset_response()
   :: run check_single_side_liquidity_protection_reset_request()

@@ -353,11 +353,11 @@ inline equal_replay_rejected_message(replay_rejected_message_read, replay_reject
   skip
 }
 
-/* ---- Replay Complete Message: 8 bytes ---------------------------------------- */
+/* ---- Replay Complete Message: 4 bytes ---------------------------------------- */
 
 /* Memx Tcp Replay Complete Message */
 typedef ReplayCompleteMessage {
-  byte message_count[8]
+  byte message_count[4]
 };
 
 int replay_complete_message_at;
@@ -366,7 +366,7 @@ int replay_complete_message_at;
 inline fill_replay_complete_message(replay_complete_message_record, replay_complete_message_value) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = replay_complete_message_value; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = replay_complete_message_value; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -376,27 +376,27 @@ inline fill_replay_complete_message(replay_complete_message_record, replay_compl
 inline ramp_replay_complete_message(replay_complete_message_record, replay_complete_message_base) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = (replay_complete_message_base + 0 + replay_complete_message_at + 1) % 256; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = (replay_complete_message_base + 0 + replay_complete_message_at + 1) % 256; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Replay Complete Message to the wire, 8 bytes from where the cursor stands */
+/* Replay Complete Message to the wire, 4 bytes from where the cursor stands */
 inline encode_replay_complete_message(replay_complete_message_record) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> wire[at] = replay_complete_message_record.message_count[replay_complete_message_at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> wire[at] = replay_complete_message_record.message_count[replay_complete_message_at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Replay Complete Message off the wire, 8 bytes from where the cursor stands */
+/* Replay Complete Message off the wire, 4 bytes from where the cursor stands */
 inline decode_replay_complete_message(replay_complete_message_record) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = wire[at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = wire[at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -406,7 +406,7 @@ inline decode_replay_complete_message(replay_complete_message_record) {
 inline equal_replay_complete_message(replay_complete_message_read, replay_complete_message_written) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> assert(replay_complete_message_read.message_count[replay_complete_message_at] == replay_complete_message_written.message_count[replay_complete_message_at]); replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> assert(replay_complete_message_read.message_count[replay_complete_message_at] == replay_complete_message_written.message_count[replay_complete_message_at]); replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -4468,10 +4468,10 @@ proctype check_replay_complete_message() {
   atomic {
     at = 0;
     encode_replay_complete_message(replay_complete_message_sent);
-    assert(at == 8);
+    assert(at == 4);
     at = 0;
     decode_replay_complete_message(replay_complete_message_got);
-    assert(at == 8);
+    assert(at == 4);
     equal_replay_complete_message(replay_complete_message_got, replay_complete_message_sent)
   }
 }

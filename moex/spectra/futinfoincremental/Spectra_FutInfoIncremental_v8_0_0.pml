@@ -36,7 +36,7 @@ int at;
 
 /* ---- Incremental Packet Header: 12 bytes ------------------------------------- */
 
-/* MarketDataDummyMessage */
+/* Start time of transaction processing in matching and the trading session identifier */
 typedef IncrementalPacketHeader {
   byte transact_time[8];
   byte exchange_trading_session_id_optional[4]

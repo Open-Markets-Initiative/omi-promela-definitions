@@ -2330,10 +2330,10 @@ inline equal_width_update(width_update_read, width_update_written) {
   skip
 }
 
-/* ---- Auction Update Message: 62 bytes ---------------------------------------- */
+/* ---- Options Auction Update Message: 62 bytes -------------------------------- */
 
-/* On the BYX Exchange, Auction Update messages will be sent out at a randomized time between the start of an auction period and the end of the auction period minus 1 millisecond to inform participants that a Periodic Auction is taking place */
-typedef AuctionUpdateMessage {
+/* Options Auction Update messages are used to disseminate price and size information and Composite Market bid and offer prices during Opening and Re-Opening (halt) auctions on the Cboe Options Exchange. Options Auction Update messages are sent every five seconds during an opening period provided that one of the field values has changed. When no values have changed, a message is sent once every 60 seconds. Refer to the Cboe Options Opening Process specification for more information. */
+typedef OptionsAuctionUpdateMessage {
   byte time_offset[4];
   byte symbol_extended[8];
   byte auction_type;
@@ -2347,263 +2347,263 @@ typedef AuctionUpdateMessage {
   byte composite_market_offer_price[8]
 };
 
-int auction_update_message_at;
+int options_auction_update_message_at;
 
-/* every byte of Auction Update Message set to one value */
-inline fill_auction_update_message(auction_update_message_record, auction_update_message_value) {
-  auction_update_message_at = 0;
+/* every byte of Options Auction Update Message set to one value */
+inline fill_options_auction_update_message(options_auction_update_message_record, options_auction_update_message_value) {
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.time_offset[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.time_offset[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.symbol_extended[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.symbol_extended[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.auction_type = auction_update_message_value;
-  auction_update_message_at = 0;
+  options_auction_update_message_record.auction_type = options_auction_update_message_value;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.reference_price[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.reference_price[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.buy_contracts[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.buy_contracts[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.sell_contracts[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.sell_contracts[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.indicative_price[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.indicative_price[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.auction_only_price[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.auction_only_price[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.opening_condition = auction_update_message_value;
-  auction_update_message_at = 0;
+  options_auction_update_message_record.opening_condition = options_auction_update_message_value;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_bid_price[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_bid_price[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_offer_price[auction_update_message_at] = auction_update_message_value; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_offer_price[options_auction_update_message_at] = options_auction_update_message_value; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* each byte of Auction Update Message set to where it lies, so a field read out of place says so */
-inline ramp_auction_update_message(auction_update_message_record, auction_update_message_base) {
-  auction_update_message_at = 0;
+/* each byte of Options Auction Update Message set to where it lies, so a field read out of place says so */
+inline ramp_options_auction_update_message(options_auction_update_message_record, options_auction_update_message_base) {
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.time_offset[auction_update_message_at] = (auction_update_message_base + 0 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.time_offset[options_auction_update_message_at] = (options_auction_update_message_base + 0 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.symbol_extended[auction_update_message_at] = (auction_update_message_base + 4 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.symbol_extended[options_auction_update_message_at] = (options_auction_update_message_base + 4 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.auction_type = (auction_update_message_base + 12 + 1) % 256;
-  auction_update_message_at = 0;
+  options_auction_update_message_record.auction_type = (options_auction_update_message_base + 12 + 1) % 256;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.reference_price[auction_update_message_at] = (auction_update_message_base + 13 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.reference_price[options_auction_update_message_at] = (options_auction_update_message_base + 13 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.buy_contracts[auction_update_message_at] = (auction_update_message_base + 21 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.buy_contracts[options_auction_update_message_at] = (options_auction_update_message_base + 21 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.sell_contracts[auction_update_message_at] = (auction_update_message_base + 25 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.sell_contracts[options_auction_update_message_at] = (options_auction_update_message_base + 25 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.indicative_price[auction_update_message_at] = (auction_update_message_base + 29 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.indicative_price[options_auction_update_message_at] = (options_auction_update_message_base + 29 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.auction_only_price[auction_update_message_at] = (auction_update_message_base + 37 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.auction_only_price[options_auction_update_message_at] = (options_auction_update_message_base + 37 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.opening_condition = (auction_update_message_base + 45 + 1) % 256;
-  auction_update_message_at = 0;
+  options_auction_update_message_record.opening_condition = (options_auction_update_message_base + 45 + 1) % 256;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_bid_price[auction_update_message_at] = (auction_update_message_base + 46 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_bid_price[options_auction_update_message_at] = (options_auction_update_message_base + 46 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_offer_price[auction_update_message_at] = (auction_update_message_base + 54 + auction_update_message_at + 1) % 256; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Auction Update Message to the wire, 62 bytes from where the cursor stands */
-inline encode_auction_update_message(auction_update_message_record) {
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 4 -> wire[at] = auction_update_message_record.time_offset[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.symbol_extended[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = auction_update_message_record.auction_type; at = at + 1;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.reference_price[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 4 -> wire[at] = auction_update_message_record.buy_contracts[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 4 -> wire[at] = auction_update_message_record.sell_contracts[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.indicative_price[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.auction_only_price[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = auction_update_message_record.opening_condition; at = at + 1;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.composite_market_bid_price[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
-  :: else -> break
-  od;
-  auction_update_message_at = 0;
-  do
-  :: auction_update_message_at < 8 -> wire[at] = auction_update_message_record.composite_market_offer_price[auction_update_message_at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_offer_price[options_auction_update_message_at] = (options_auction_update_message_base + 54 + options_auction_update_message_at + 1) % 256; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Auction Update Message off the wire, 62 bytes from where the cursor stands */
-inline decode_auction_update_message(auction_update_message_record) {
-  auction_update_message_at = 0;
+/* Options Auction Update Message to the wire, 62 bytes from where the cursor stands */
+inline encode_options_auction_update_message(options_auction_update_message_record) {
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.time_offset[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> wire[at] = options_auction_update_message_record.time_offset[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.symbol_extended[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.symbol_extended[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.auction_type = wire[at]; at = at + 1;
-  auction_update_message_at = 0;
+  wire[at] = options_auction_update_message_record.auction_type; at = at + 1;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.reference_price[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.reference_price[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.buy_contracts[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> wire[at] = options_auction_update_message_record.buy_contracts[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> auction_update_message_record.sell_contracts[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> wire[at] = options_auction_update_message_record.sell_contracts[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.indicative_price[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.indicative_price[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.auction_only_price[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.auction_only_price[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_record.opening_condition = wire[at]; at = at + 1;
-  auction_update_message_at = 0;
+  wire[at] = options_auction_update_message_record.opening_condition; at = at + 1;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_bid_price[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.composite_market_bid_price[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> auction_update_message_record.composite_market_offer_price[auction_update_message_at] = wire[at]; at = at + 1; auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> wire[at] = options_auction_update_message_record.composite_market_offer_price[options_auction_update_message_at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* what was read of Auction Update Message is what was written, byte for byte */
-inline equal_auction_update_message(auction_update_message_read, auction_update_message_written) {
-  auction_update_message_at = 0;
+/* Options Auction Update Message off the wire, 62 bytes from where the cursor stands */
+inline decode_options_auction_update_message(options_auction_update_message_record) {
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> assert(auction_update_message_read.time_offset[auction_update_message_at] == auction_update_message_written.time_offset[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.time_offset[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.symbol_extended[auction_update_message_at] == auction_update_message_written.symbol_extended[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.symbol_extended[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  assert(auction_update_message_read.auction_type == auction_update_message_written.auction_type);
-  auction_update_message_at = 0;
+  options_auction_update_message_record.auction_type = wire[at]; at = at + 1;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.reference_price[auction_update_message_at] == auction_update_message_written.reference_price[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.reference_price[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> assert(auction_update_message_read.buy_contracts[auction_update_message_at] == auction_update_message_written.buy_contracts[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.buy_contracts[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 4 -> assert(auction_update_message_read.sell_contracts[auction_update_message_at] == auction_update_message_written.sell_contracts[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 4 -> options_auction_update_message_record.sell_contracts[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.indicative_price[auction_update_message_at] == auction_update_message_written.indicative_price[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.indicative_price[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.auction_only_price[auction_update_message_at] == auction_update_message_written.auction_only_price[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.auction_only_price[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  assert(auction_update_message_read.opening_condition == auction_update_message_written.opening_condition);
-  auction_update_message_at = 0;
+  options_auction_update_message_record.opening_condition = wire[at]; at = at + 1;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.composite_market_bid_price[auction_update_message_at] == auction_update_message_written.composite_market_bid_price[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_bid_price[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
-  auction_update_message_at = 0;
+  options_auction_update_message_at = 0;
   do
-  :: auction_update_message_at < 8 -> assert(auction_update_message_read.composite_market_offer_price[auction_update_message_at] == auction_update_message_written.composite_market_offer_price[auction_update_message_at]); auction_update_message_at = auction_update_message_at + 1
+  :: options_auction_update_message_at < 8 -> options_auction_update_message_record.composite_market_offer_price[options_auction_update_message_at] = wire[at]; at = at + 1; options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Options Auction Update Message is what was written, byte for byte */
+inline equal_options_auction_update_message(options_auction_update_message_read, options_auction_update_message_written) {
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 4 -> assert(options_auction_update_message_read.time_offset[options_auction_update_message_at] == options_auction_update_message_written.time_offset[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.symbol_extended[options_auction_update_message_at] == options_auction_update_message_written.symbol_extended[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  assert(options_auction_update_message_read.auction_type == options_auction_update_message_written.auction_type);
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.reference_price[options_auction_update_message_at] == options_auction_update_message_written.reference_price[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 4 -> assert(options_auction_update_message_read.buy_contracts[options_auction_update_message_at] == options_auction_update_message_written.buy_contracts[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 4 -> assert(options_auction_update_message_read.sell_contracts[options_auction_update_message_at] == options_auction_update_message_written.sell_contracts[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.indicative_price[options_auction_update_message_at] == options_auction_update_message_written.indicative_price[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.auction_only_price[options_auction_update_message_at] == options_auction_update_message_written.auction_only_price[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  assert(options_auction_update_message_read.opening_condition == options_auction_update_message_written.opening_condition);
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.composite_market_bid_price[options_auction_update_message_at] == options_auction_update_message_written.composite_market_bid_price[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
+  :: else -> break
+  od;
+  options_auction_update_message_at = 0;
+  do
+  :: options_auction_update_message_at < 8 -> assert(options_auction_update_message_read.composite_market_offer_price[options_auction_update_message_at] == options_auction_update_message_written.composite_market_offer_price[options_auction_update_message_at]); options_auction_update_message_at = options_auction_update_message_at + 1
   :: else -> break
   od;
   skip
@@ -2615,7 +2615,7 @@ inline equal_auction_update_message(auction_update_message_read, auction_update_
 typedef AuctionSummaryMessage {
   byte time_offset[4];
   byte symbol_extended[8];
-  byte auction_opening_type;
+  byte auction_type;
   byte price[8];
   byte shares_contracts[4]
 };
@@ -2634,7 +2634,7 @@ inline fill_auction_summary_message(auction_summary_message_record, auction_summ
   :: auction_summary_message_at < 8 -> auction_summary_message_record.symbol_extended[auction_summary_message_at] = auction_summary_message_value; auction_summary_message_at = auction_summary_message_at + 1
   :: else -> break
   od;
-  auction_summary_message_record.auction_opening_type = auction_summary_message_value;
+  auction_summary_message_record.auction_type = auction_summary_message_value;
   auction_summary_message_at = 0;
   do
   :: auction_summary_message_at < 8 -> auction_summary_message_record.price[auction_summary_message_at] = auction_summary_message_value; auction_summary_message_at = auction_summary_message_at + 1
@@ -2660,7 +2660,7 @@ inline ramp_auction_summary_message(auction_summary_message_record, auction_summ
   :: auction_summary_message_at < 8 -> auction_summary_message_record.symbol_extended[auction_summary_message_at] = (auction_summary_message_base + 4 + auction_summary_message_at + 1) % 256; auction_summary_message_at = auction_summary_message_at + 1
   :: else -> break
   od;
-  auction_summary_message_record.auction_opening_type = (auction_summary_message_base + 12 + 1) % 256;
+  auction_summary_message_record.auction_type = (auction_summary_message_base + 12 + 1) % 256;
   auction_summary_message_at = 0;
   do
   :: auction_summary_message_at < 8 -> auction_summary_message_record.price[auction_summary_message_at] = (auction_summary_message_base + 13 + auction_summary_message_at + 1) % 256; auction_summary_message_at = auction_summary_message_at + 1
@@ -2686,7 +2686,7 @@ inline encode_auction_summary_message(auction_summary_message_record) {
   :: auction_summary_message_at < 8 -> wire[at] = auction_summary_message_record.symbol_extended[auction_summary_message_at]; at = at + 1; auction_summary_message_at = auction_summary_message_at + 1
   :: else -> break
   od;
-  wire[at] = auction_summary_message_record.auction_opening_type; at = at + 1;
+  wire[at] = auction_summary_message_record.auction_type; at = at + 1;
   auction_summary_message_at = 0;
   do
   :: auction_summary_message_at < 8 -> wire[at] = auction_summary_message_record.price[auction_summary_message_at]; at = at + 1; auction_summary_message_at = auction_summary_message_at + 1
@@ -2712,7 +2712,7 @@ inline decode_auction_summary_message(auction_summary_message_record) {
   :: auction_summary_message_at < 8 -> auction_summary_message_record.symbol_extended[auction_summary_message_at] = wire[at]; at = at + 1; auction_summary_message_at = auction_summary_message_at + 1
   :: else -> break
   od;
-  auction_summary_message_record.auction_opening_type = wire[at]; at = at + 1;
+  auction_summary_message_record.auction_type = wire[at]; at = at + 1;
   auction_summary_message_at = 0;
   do
   :: auction_summary_message_at < 8 -> auction_summary_message_record.price[auction_summary_message_at] = wire[at]; at = at + 1; auction_summary_message_at = auction_summary_message_at + 1
@@ -2738,7 +2738,7 @@ inline equal_auction_summary_message(auction_summary_message_read, auction_summa
   :: auction_summary_message_at < 8 -> assert(auction_summary_message_read.symbol_extended[auction_summary_message_at] == auction_summary_message_written.symbol_extended[auction_summary_message_at]); auction_summary_message_at = auction_summary_message_at + 1
   :: else -> break
   od;
-  assert(auction_summary_message_read.auction_opening_type == auction_summary_message_written.auction_opening_type);
+  assert(auction_summary_message_read.auction_type == auction_summary_message_written.auction_type);
   auction_summary_message_at = 0;
   do
   :: auction_summary_message_at < 8 -> assert(auction_summary_message_read.price[auction_summary_message_at] == auction_summary_message_written.price[auction_summary_message_at]); auction_summary_message_at = auction_summary_message_at + 1
@@ -2759,7 +2759,7 @@ typedef AuctionNotificationMessage {
   byte time_offset[4];
   byte symbol[6];
   byte auction_id[8];
-  byte auction_notification_type;
+  byte auction_type;
   byte side;
   byte price[8];
   byte contracts[4];
@@ -2788,7 +2788,7 @@ inline fill_auction_notification_message(auction_notification_message_record, au
   :: auction_notification_message_at < 8 -> auction_notification_message_record.auction_id[auction_notification_message_at] = auction_notification_message_value; auction_notification_message_at = auction_notification_message_at + 1
   :: else -> break
   od;
-  auction_notification_message_record.auction_notification_type = auction_notification_message_value;
+  auction_notification_message_record.auction_type = auction_notification_message_value;
   auction_notification_message_record.side = auction_notification_message_value;
   auction_notification_message_at = 0;
   do
@@ -2836,7 +2836,7 @@ inline ramp_auction_notification_message(auction_notification_message_record, au
   :: auction_notification_message_at < 8 -> auction_notification_message_record.auction_id[auction_notification_message_at] = (auction_notification_message_base + 10 + auction_notification_message_at + 1) % 256; auction_notification_message_at = auction_notification_message_at + 1
   :: else -> break
   od;
-  auction_notification_message_record.auction_notification_type = (auction_notification_message_base + 18 + 1) % 256;
+  auction_notification_message_record.auction_type = (auction_notification_message_base + 18 + 1) % 256;
   auction_notification_message_record.side = (auction_notification_message_base + 19 + 1) % 256;
   auction_notification_message_at = 0;
   do
@@ -2884,7 +2884,7 @@ inline encode_auction_notification_message(auction_notification_message_record) 
   :: auction_notification_message_at < 8 -> wire[at] = auction_notification_message_record.auction_id[auction_notification_message_at]; at = at + 1; auction_notification_message_at = auction_notification_message_at + 1
   :: else -> break
   od;
-  wire[at] = auction_notification_message_record.auction_notification_type; at = at + 1;
+  wire[at] = auction_notification_message_record.auction_type; at = at + 1;
   wire[at] = auction_notification_message_record.side; at = at + 1;
   auction_notification_message_at = 0;
   do
@@ -2932,7 +2932,7 @@ inline decode_auction_notification_message(auction_notification_message_record) 
   :: auction_notification_message_at < 8 -> auction_notification_message_record.auction_id[auction_notification_message_at] = wire[at]; at = at + 1; auction_notification_message_at = auction_notification_message_at + 1
   :: else -> break
   od;
-  auction_notification_message_record.auction_notification_type = wire[at]; at = at + 1;
+  auction_notification_message_record.auction_type = wire[at]; at = at + 1;
   auction_notification_message_record.side = wire[at]; at = at + 1;
   auction_notification_message_at = 0;
   do
@@ -2980,7 +2980,7 @@ inline equal_auction_notification_message(auction_notification_message_read, auc
   :: auction_notification_message_at < 8 -> assert(auction_notification_message_read.auction_id[auction_notification_message_at] == auction_notification_message_written.auction_id[auction_notification_message_at]); auction_notification_message_at = auction_notification_message_at + 1
   :: else -> break
   od;
-  assert(auction_notification_message_read.auction_notification_type == auction_notification_message_written.auction_notification_type);
+  assert(auction_notification_message_read.auction_type == auction_notification_message_written.auction_type);
   assert(auction_notification_message_read.side == auction_notification_message_written.side);
   auction_notification_message_at = 0;
   do
@@ -4161,10 +4161,10 @@ proctype check_width_update() {
   }
 }
 
-/* Auction Update Message: encoded, read back, and compared */
-proctype check_auction_update_message() {
-  AuctionUpdateMessage auction_update_message_sent;
-  AuctionUpdateMessage auction_update_message_got;
+/* Options Auction Update Message: encoded, read back, and compared */
+proctype check_options_auction_update_message() {
+  OptionsAuctionUpdateMessage options_auction_update_message_sent;
+  OptionsAuctionUpdateMessage options_auction_update_message_got;
   int pattern;
 
   if
@@ -4175,20 +4175,20 @@ proctype check_auction_update_message() {
   fi;
 
   if
-  :: pattern == 0 -> fill_auction_update_message(auction_update_message_sent, 0)
-  :: pattern == 1 -> fill_auction_update_message(auction_update_message_sent, 32)
-  :: pattern == 2 -> fill_auction_update_message(auction_update_message_sent, 255)
-  :: else -> ramp_auction_update_message(auction_update_message_sent, 0)
+  :: pattern == 0 -> fill_options_auction_update_message(options_auction_update_message_sent, 0)
+  :: pattern == 1 -> fill_options_auction_update_message(options_auction_update_message_sent, 32)
+  :: pattern == 2 -> fill_options_auction_update_message(options_auction_update_message_sent, 255)
+  :: else -> ramp_options_auction_update_message(options_auction_update_message_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_auction_update_message(auction_update_message_sent);
+    encode_options_auction_update_message(options_auction_update_message_sent);
     assert(at == 62);
     at = 0;
-    decode_auction_update_message(auction_update_message_got);
+    decode_options_auction_update_message(options_auction_update_message_got);
     assert(at == 62);
-    equal_auction_update_message(auction_update_message_got, auction_update_message_sent)
+    equal_options_auction_update_message(options_auction_update_message_got, options_auction_update_message_sent)
   }
 }
 
@@ -4401,7 +4401,7 @@ init {
   :: run check_symbol_mapping_message()
   :: run check_trading_status_message()
   :: run check_width_update()
-  :: run check_auction_update_message()
+  :: run check_options_auction_update_message()
   :: run check_auction_summary_message()
   :: run check_auction_notification_message()
   :: run check_auction_cancel_message()

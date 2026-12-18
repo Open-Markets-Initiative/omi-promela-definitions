@@ -96,49 +96,6 @@ inline equal_common_header(common_header_read, common_header_written) {
   skip
 }
 
-/* ---- Login Request Message: 2 bytes ------------------------------------------ */
-
-/* Memx Tcp Login message */
-typedef LoginRequestMessage {
-  byte token_type;
-  byte token
-};
-
-/* every byte of Login Request Message set to one value */
-inline fill_login_request_message(login_request_message_record, login_request_message_value) {
-  login_request_message_record.token_type = login_request_message_value;
-  login_request_message_record.token = login_request_message_value;
-  skip
-}
-
-/* each byte of Login Request Message set to where it lies, so a field read out of place says so */
-inline ramp_login_request_message(login_request_message_record, login_request_message_base) {
-  login_request_message_record.token_type = (login_request_message_base + 0 + 1) % 256;
-  login_request_message_record.token = (login_request_message_base + 1 + 1) % 256;
-  skip
-}
-
-/* Login Request Message to the wire, 2 bytes from where the cursor stands */
-inline encode_login_request_message(login_request_message_record) {
-  wire[at] = login_request_message_record.token_type; at = at + 1;
-  wire[at] = login_request_message_record.token; at = at + 1;
-  skip
-}
-
-/* Login Request Message off the wire, 2 bytes from where the cursor stands */
-inline decode_login_request_message(login_request_message_record) {
-  login_request_message_record.token_type = wire[at]; at = at + 1;
-  login_request_message_record.token = wire[at]; at = at + 1;
-  skip
-}
-
-/* what was read of Login Request Message is what was written, byte for byte */
-inline equal_login_request_message(login_request_message_read, login_request_message_written) {
-  assert(login_request_message_read.token_type == login_request_message_written.token_type);
-  assert(login_request_message_read.token == login_request_message_written.token);
-  skip
-}
-
 /* ---- Replay Request Message: 20 bytes ---------------------------------------- */
 
 /* Memx Tcp Replay Request message */
@@ -746,11 +703,11 @@ inline equal_replay_rejected_message(replay_rejected_message_read, replay_reject
   skip
 }
 
-/* ---- Replay Complete Message: 8 bytes ---------------------------------------- */
+/* ---- Replay Complete Message: 4 bytes ---------------------------------------- */
 
 /* Memx Tcp Replay Complete Message */
 typedef ReplayCompleteMessage {
-  byte message_count[8]
+  byte message_count[4]
 };
 
 int replay_complete_message_at;
@@ -759,7 +716,7 @@ int replay_complete_message_at;
 inline fill_replay_complete_message(replay_complete_message_record, replay_complete_message_value) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = replay_complete_message_value; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = replay_complete_message_value; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -769,27 +726,27 @@ inline fill_replay_complete_message(replay_complete_message_record, replay_compl
 inline ramp_replay_complete_message(replay_complete_message_record, replay_complete_message_base) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = (replay_complete_message_base + 0 + replay_complete_message_at + 1) % 256; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = (replay_complete_message_base + 0 + replay_complete_message_at + 1) % 256; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Replay Complete Message to the wire, 8 bytes from where the cursor stands */
+/* Replay Complete Message to the wire, 4 bytes from where the cursor stands */
 inline encode_replay_complete_message(replay_complete_message_record) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> wire[at] = replay_complete_message_record.message_count[replay_complete_message_at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> wire[at] = replay_complete_message_record.message_count[replay_complete_message_at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Replay Complete Message off the wire, 8 bytes from where the cursor stands */
+/* Replay Complete Message off the wire, 4 bytes from where the cursor stands */
 inline decode_replay_complete_message(replay_complete_message_record) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> replay_complete_message_record.message_count[replay_complete_message_at] = wire[at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> replay_complete_message_record.message_count[replay_complete_message_at] = wire[at]; at = at + 1; replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -799,7 +756,7 @@ inline decode_replay_complete_message(replay_complete_message_record) {
 inline equal_replay_complete_message(replay_complete_message_read, replay_complete_message_written) {
   replay_complete_message_at = 0;
   do
-  :: replay_complete_message_at < 8 -> assert(replay_complete_message_read.message_count[replay_complete_message_at] == replay_complete_message_written.message_count[replay_complete_message_at]); replay_complete_message_at = replay_complete_message_at + 1
+  :: replay_complete_message_at < 4 -> assert(replay_complete_message_read.message_count[replay_complete_message_at] == replay_complete_message_written.message_count[replay_complete_message_at]); replay_complete_message_at = replay_complete_message_at + 1
   :: else -> break
   od;
   skip
@@ -1016,37 +973,6 @@ proctype check_common_header() {
     decode_common_header(common_header_got);
     assert(at == 3);
     equal_common_header(common_header_got, common_header_sent)
-  }
-}
-
-/* Login Request Message: encoded, read back, and compared */
-proctype check_login_request_message() {
-  LoginRequestMessage login_request_message_sent;
-  LoginRequestMessage login_request_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_login_request_message(login_request_message_sent, 0)
-  :: pattern == 1 -> fill_login_request_message(login_request_message_sent, 32)
-  :: pattern == 2 -> fill_login_request_message(login_request_message_sent, 255)
-  :: else -> ramp_login_request_message(login_request_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_login_request_message(login_request_message_sent);
-    assert(at == 2);
-    at = 0;
-    decode_login_request_message(login_request_message_got);
-    assert(at == 2);
-    equal_login_request_message(login_request_message_got, login_request_message_sent)
   }
 }
 
@@ -1352,10 +1278,10 @@ proctype check_replay_complete_message() {
   atomic {
     at = 0;
     encode_replay_complete_message(replay_complete_message_sent);
-    assert(at == 8);
+    assert(at == 4);
     at = 0;
     decode_replay_complete_message(replay_complete_message_got);
-    assert(at == 8);
+    assert(at == 4);
     equal_replay_complete_message(replay_complete_message_got, replay_complete_message_sent)
   }
 }
@@ -1457,7 +1383,6 @@ proctype check_stream_complete_message() {
 init {
   if
   :: run check_common_header()
-  :: run check_login_request_message()
   :: run check_replay_request_message()
   :: run check_replay_all_request_message()
   :: run check_stream_request_message()

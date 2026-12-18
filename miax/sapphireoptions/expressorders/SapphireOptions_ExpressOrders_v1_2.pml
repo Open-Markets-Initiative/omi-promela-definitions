@@ -3429,6 +3429,169 @@ inline equal_series_assignment_response(series_assignment_response_read, series_
   skip
 }
 
+/* ---- Standard Binary Order Cancel: 39 bytes ---------------------------------- */
+
+/* Firms can use this format to send a single Cancel of a Standard Order in the Liquidity Unit field of the Bulk Liquidity message */
+typedef StandardBinaryOrderCancel {
+  byte client_order_id[4];
+  byte mpid[4];
+  byte product_id[4];
+  byte target_client_order_id[4];
+  byte reserved_23[23]
+};
+
+int standard_binary_order_cancel_at;
+
+/* every byte of Standard Binary Order Cancel set to one value */
+inline fill_standard_binary_order_cancel(standard_binary_order_cancel_record, standard_binary_order_cancel_value) {
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.client_order_id[standard_binary_order_cancel_at] = standard_binary_order_cancel_value; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.mpid[standard_binary_order_cancel_at] = standard_binary_order_cancel_value; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.product_id[standard_binary_order_cancel_at] = standard_binary_order_cancel_value; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.target_client_order_id[standard_binary_order_cancel_at] = standard_binary_order_cancel_value; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 23 -> standard_binary_order_cancel_record.reserved_23[standard_binary_order_cancel_at] = standard_binary_order_cancel_value; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* each byte of Standard Binary Order Cancel set to where it lies, so a field read out of place says so */
+inline ramp_standard_binary_order_cancel(standard_binary_order_cancel_record, standard_binary_order_cancel_base) {
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.client_order_id[standard_binary_order_cancel_at] = (standard_binary_order_cancel_base + 0 + standard_binary_order_cancel_at + 1) % 256; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.mpid[standard_binary_order_cancel_at] = (standard_binary_order_cancel_base + 4 + standard_binary_order_cancel_at + 1) % 256; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.product_id[standard_binary_order_cancel_at] = (standard_binary_order_cancel_base + 8 + standard_binary_order_cancel_at + 1) % 256; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.target_client_order_id[standard_binary_order_cancel_at] = (standard_binary_order_cancel_base + 12 + standard_binary_order_cancel_at + 1) % 256; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 23 -> standard_binary_order_cancel_record.reserved_23[standard_binary_order_cancel_at] = (standard_binary_order_cancel_base + 16 + standard_binary_order_cancel_at + 1) % 256; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Binary Order Cancel to the wire, 39 bytes from where the cursor stands */
+inline encode_standard_binary_order_cancel(standard_binary_order_cancel_record) {
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> wire[at] = standard_binary_order_cancel_record.client_order_id[standard_binary_order_cancel_at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> wire[at] = standard_binary_order_cancel_record.mpid[standard_binary_order_cancel_at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> wire[at] = standard_binary_order_cancel_record.product_id[standard_binary_order_cancel_at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> wire[at] = standard_binary_order_cancel_record.target_client_order_id[standard_binary_order_cancel_at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 23 -> wire[at] = standard_binary_order_cancel_record.reserved_23[standard_binary_order_cancel_at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* Standard Binary Order Cancel off the wire, 39 bytes from where the cursor stands */
+inline decode_standard_binary_order_cancel(standard_binary_order_cancel_record) {
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.client_order_id[standard_binary_order_cancel_at] = wire[at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.mpid[standard_binary_order_cancel_at] = wire[at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.product_id[standard_binary_order_cancel_at] = wire[at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> standard_binary_order_cancel_record.target_client_order_id[standard_binary_order_cancel_at] = wire[at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 23 -> standard_binary_order_cancel_record.reserved_23[standard_binary_order_cancel_at] = wire[at]; at = at + 1; standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Standard Binary Order Cancel is what was written, byte for byte */
+inline equal_standard_binary_order_cancel(standard_binary_order_cancel_read, standard_binary_order_cancel_written) {
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> assert(standard_binary_order_cancel_read.client_order_id[standard_binary_order_cancel_at] == standard_binary_order_cancel_written.client_order_id[standard_binary_order_cancel_at]); standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> assert(standard_binary_order_cancel_read.mpid[standard_binary_order_cancel_at] == standard_binary_order_cancel_written.mpid[standard_binary_order_cancel_at]); standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> assert(standard_binary_order_cancel_read.product_id[standard_binary_order_cancel_at] == standard_binary_order_cancel_written.product_id[standard_binary_order_cancel_at]); standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 4 -> assert(standard_binary_order_cancel_read.target_client_order_id[standard_binary_order_cancel_at] == standard_binary_order_cancel_written.target_client_order_id[standard_binary_order_cancel_at]); standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  standard_binary_order_cancel_at = 0;
+  do
+  :: standard_binary_order_cancel_at < 23 -> assert(standard_binary_order_cancel_read.reserved_23[standard_binary_order_cancel_at] == standard_binary_order_cancel_written.reserved_23[standard_binary_order_cancel_at]); standard_binary_order_cancel_at = standard_binary_order_cancel_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
 /* ---- Complex Binary Order Request: 51 bytes ---------------------------------- */
 
 /* This is the format for a Complex Binary Order message that can be sent to match with a resting Complex orders on the complex book */
@@ -5174,6 +5337,37 @@ proctype check_series_assignment_response() {
   }
 }
 
+/* Standard Binary Order Cancel: encoded, read back, and compared */
+proctype check_standard_binary_order_cancel() {
+  StandardBinaryOrderCancel standard_binary_order_cancel_sent;
+  StandardBinaryOrderCancel standard_binary_order_cancel_got;
+  int pattern;
+
+  if
+  :: pattern = 0
+  :: pattern = 1
+  :: pattern = 2
+  :: pattern = 3
+  fi;
+
+  if
+  :: pattern == 0 -> fill_standard_binary_order_cancel(standard_binary_order_cancel_sent, 0)
+  :: pattern == 1 -> fill_standard_binary_order_cancel(standard_binary_order_cancel_sent, 32)
+  :: pattern == 2 -> fill_standard_binary_order_cancel(standard_binary_order_cancel_sent, 255)
+  :: else -> ramp_standard_binary_order_cancel(standard_binary_order_cancel_sent, 0)
+  fi;
+
+  atomic {
+    at = 0;
+    encode_standard_binary_order_cancel(standard_binary_order_cancel_sent);
+    assert(at == 39);
+    at = 0;
+    decode_standard_binary_order_cancel(standard_binary_order_cancel_got);
+    assert(at == 39);
+    equal_standard_binary_order_cancel(standard_binary_order_cancel_got, standard_binary_order_cancel_sent)
+  }
+}
+
 /* Complex Binary Order Request: encoded, read back, and compared */
 proctype check_complex_binary_order_request() {
   ComplexBinaryOrderRequest complex_binary_order_request_sent;
@@ -5476,6 +5670,7 @@ init {
   :: run check_arm2_underlying_level_protection_settings_update_response()
   :: run check_series_assignment_request()
   :: run check_series_assignment_response()
+  :: run check_standard_binary_order_cancel()
   :: run check_complex_binary_order_request()
   :: run check_liquidity_mass_cancel_response()
   :: run check_liquidity_protection_reset_response()

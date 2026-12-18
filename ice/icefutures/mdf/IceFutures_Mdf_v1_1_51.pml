@@ -2225,7 +2225,7 @@ inline equal_open_price_message(open_price_message_read, open_price_message_writ
 
 /* ---- Close Price Message: 20 bytes ------------------------------------------- */
 
-/* Close Price Message */
+/* Currently IFLX, IFLL and IFLO support a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today. */
 typedef ClosePriceMessage {
   byte market_id[4];
   byte close_price[8];
@@ -2706,18 +2706,18 @@ inline equal_index_prices_message(index_prices_message_read, index_prices_messag
 
 /* ---- End Of Day Market Summary Message: 80 bytes ----------------------------- */
 
-/* The message is streamed to client when market is closed and settlement price is available for the current trading day. */
+/* The message is streamed to client when market is closed, and settlement price is available for the current trading day. This message is supported for both options and non-options markets. */
 typedef EndOfDayMarketSummaryMessage {
   byte market_id[4];
-  byte volume[4];
+  byte end_of_day_volume[4];
   byte block_volume[4];
   byte efs_volume[4];
   byte efp_volume[4];
   byte opening_price[8];
   byte high[8];
   byte low[8];
-  byte vwap[8];
-  byte settlement_price_with_deal_price_precision[8];
+  byte end_of_day_vwap[8];
+  byte end_of_day_settlement_price_with_deal_price_precision[8];
   byte open_interest[4];
   byte message_date_time[8];
   byte settlement_price[8]
@@ -2734,7 +2734,7 @@ inline fill_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2769,12 +2769,12 @@ inline fill_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2804,7 +2804,7 @@ inline ramp_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 4 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 4 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2839,12 +2839,12 @@ inline ramp_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 44 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 44 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 52 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 52 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2874,7 +2874,7 @@ inline encode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> wire[at] = end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2909,12 +2909,12 @@ inline encode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2944,7 +2944,7 @@ inline decode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2979,12 +2979,12 @@ inline decode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3014,7 +3014,7 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> assert(end_of_day_market_summary_message_read.volume[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.volume[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> assert(end_of_day_market_summary_message_read.end_of_day_volume[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_volume[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3049,12 +3049,12 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.vwap[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.vwap[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.end_of_day_vwap[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_vwap[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3077,7 +3077,7 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
 
 /* ---- Market Event Message: 13 bytes ------------------------------------------ */
 
-/* End of Day Market Summary Message */
+/* Market Event Message */
 typedef MarketEventMessage {
   byte market_id[4];
   byte event_type;
@@ -6346,7 +6346,7 @@ inline equal_message_bundle_marker(message_bundle_marker_read, message_bundle_ma
 
 /* ---- Fixing Transition Message: 26 bytes ------------------------------------- */
 
-/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market. */
+/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated when there is a transition of the fixing market. */
 typedef FixingTransitionMessage {
   byte market_id[4];
   byte fixing_status;
@@ -6495,7 +6495,7 @@ inline equal_fixing_transition_message(fixing_transition_message_read, fixing_tr
 
 /* ---- Fixing Lockdown Message: 79 bytes --------------------------------------- */
 
-/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market. */
+/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold and Silver Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published. */
 typedef FixingLockdownMessage {
   byte market_id[4];
   byte auction_date[10];

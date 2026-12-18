@@ -2482,7 +2482,7 @@ inline equal_open_price_message(open_price_message_read, open_price_message_writ
 
 /* ---- Close Price Message: 20 bytes ------------------------------------------- */
 
-/* Close Price Message */
+/* Currently IFLX, IFLL and IFLO supports a close price published thru the iMpact Price feed and WebICE when the market closes. For IFLL and IFLO, the close price is an anchor price per market at the time market closes. For IFLX, it is merely a copy of the markets’ settlement price. Beginning 22 February 2016 ICE will no longer publish a close price on the front end systems for IFLX. All exchange web reports will display close price as Last traded price per market, as we do for IFUS Ags. IFLL and IFLO will continue to publish close price as it does today. */
 typedef ClosePriceMessage {
   byte market_id[4];
   byte close_price[8];
@@ -2931,18 +2931,18 @@ inline equal_marker_index_prices(marker_index_prices_read, marker_index_prices_w
 
 /* ---- End Of Day Market Summary Message: 80 bytes ----------------------------- */
 
-/* End of Day Market Summary Message */
+/* The message is streamed to client when market is closed and settlement price is available for the current trading day. This message is supported for both options and non-options markets. */
 typedef EndOfDayMarketSummaryMessage {
   byte market_id[4];
-  byte volume[4];
+  byte end_of_day_volume[4];
   byte block_volume[4];
   byte efs_volume[4];
   byte efp_volume[4];
   byte opening_price[8];
   byte high[8];
   byte low[8];
-  byte vwap[8];
-  byte settlement_price_with_deal_price_precision[8];
+  byte end_of_day_vwap[8];
+  byte end_of_day_settlement_price_with_deal_price_precision[8];
   byte open_interest[4];
   byte message_date_time[8];
   byte settlement_price[8]
@@ -2959,7 +2959,7 @@ inline fill_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -2994,12 +2994,12 @@ inline fill_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = end_of_day_market_summary_message_value; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3029,7 +3029,7 @@ inline ramp_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 4 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 4 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3064,12 +3064,12 @@ inline ramp_end_of_day_market_summary_message(end_of_day_market_summary_message_
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 44 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 44 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 52 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = (end_of_day_market_summary_message_base + 52 + end_of_day_market_summary_message_at + 1) % 256; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3099,7 +3099,7 @@ inline encode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> wire[at] = end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3134,12 +3134,12 @@ inline encode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> wire[at] = end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3169,7 +3169,7 @@ inline decode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.volume[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> end_of_day_market_summary_message_record.end_of_day_volume[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3204,12 +3204,12 @@ inline decode_end_of_day_market_summary_message(end_of_day_market_summary_messag
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.vwap[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_vwap[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> end_of_day_market_summary_message_record.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] = wire[at]; at = at + 1; end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3239,7 +3239,7 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 4 -> assert(end_of_day_market_summary_message_read.volume[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.volume[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 4 -> assert(end_of_day_market_summary_message_read.end_of_day_volume[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_volume[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3274,12 +3274,12 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.vwap[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.vwap[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.end_of_day_vwap[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_vwap[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
   do
-  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
+  :: end_of_day_market_summary_message_at < 8 -> assert(end_of_day_market_summary_message_read.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at] == end_of_day_market_summary_message_written.end_of_day_settlement_price_with_deal_price_precision[end_of_day_market_summary_message_at]); end_of_day_market_summary_message_at = end_of_day_market_summary_message_at + 1
   :: else -> break
   od;
   end_of_day_market_summary_message_at = 0;
@@ -3302,7 +3302,7 @@ inline equal_end_of_day_market_summary_message(end_of_day_market_summary_message
 
 /* ---- Market Event Message: 13 bytes ------------------------------------------ */
 
-/* End of Day Market Summary Message */
+/* Market Event Message */
 typedef MarketEventMessage {
   byte market_id[4];
   byte event_type;
@@ -5582,7 +5582,7 @@ inline equal_fixing_transition_message(fixing_transition_message_read, fixing_tr
 
 /* ---- Fixing Lockdown Message: 78 bytes --------------------------------------- */
 
-/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated when there is a transition of the fixing market. */
+/* This message supports ICE Benchmark Administration’s (IBA) electronic Gold Auction and it is disseminated at the end of each auction round, and again once the auction end, and the final price is published. */
 typedef FixingLockdownMessage {
   byte market_id[4];
   byte auction_date[10];
@@ -7705,24 +7705,24 @@ inline equal_option_settlement_price_message(option_settlement_price_message_rea
 
 /* ---- Old Style Options Trade And Market Stats Message: 83 bytes -------------- */
 
-/* Option settlement prices could be official or unofficial. For a given market, the exchange usually sends out unofficial price before the official one. */
+/* Old style options markets are not pre-defined and do not have their own market IDs. Deals and market statistics for old style options will be sent out via this message type. These messages can be ignored if clients are not interested in old style options. Currently it is only used for OTC options (except Henry Hub). */
 typedef OldStyleOptionsTradeAndMarketStatsMessage {
-  byte underlying_market_id[4];
-  byte trade_id[8];
-  byte price[8];
+  byte old_style_underlying_market_id[4];
+  byte old_style_trade_id[8];
+  byte old_style_price[8];
   byte quantity[4];
-  byte off_market_trade_indicator;
+  byte old_style_off_market_trade_type;
   byte transact_date_time[8];
-  byte option_type;
-  byte strike_price[8];
+  byte old_style_option_type;
+  byte old_style_strike_price[8];
   byte event_code;
   byte total_volume[4];
-  byte block_volume[4];
-  byte efs_volume[4];
-  byte efp_volume[4];
-  byte high[8];
-  byte low[8];
-  byte vwap[8]
+  byte old_style_block_volume[4];
+  byte old_style_efs_volume[4];
+  byte old_style_efp_volume[4];
+  byte old_style_high[8];
+  byte old_style_low[8];
+  byte old_style_vwap[8]
 };
 
 int old_style_options_trade_and_market_stats_message_at;
@@ -7731,17 +7731,17 @@ int old_style_options_trade_and_market_stats_message_at;
 inline fill_old_style_options_trade_and_market_stats_message(old_style_options_trade_and_market_stats_message_record, old_style_options_trade_and_market_stats_message_value) {
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.underlying_market_id[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.trade_id[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_trade_id[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.price[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_price[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
@@ -7749,16 +7749,16 @@ inline fill_old_style_options_trade_and_market_stats_message(old_style_options_t
   :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.quantity[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.off_market_trade_indicator = old_style_options_trade_and_market_stats_message_value;
+  old_style_options_trade_and_market_stats_message_record.old_style_off_market_trade_type = old_style_options_trade_and_market_stats_message_value;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
   :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.transact_date_time[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.option_type = old_style_options_trade_and_market_stats_message_value;
+  old_style_options_trade_and_market_stats_message_record.old_style_option_type = old_style_options_trade_and_market_stats_message_value;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.strike_price[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_strike_price[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_record.event_code = old_style_options_trade_and_market_stats_message_value;
@@ -7769,32 +7769,32 @@ inline fill_old_style_options_trade_and_market_stats_message(old_style_options_t
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.block_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_block_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efs_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efp_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.high[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_high[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.low[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_low[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.vwap[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_vwap[old_style_options_trade_and_market_stats_message_at] = old_style_options_trade_and_market_stats_message_value; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   skip
@@ -7804,17 +7804,17 @@ inline fill_old_style_options_trade_and_market_stats_message(old_style_options_t
 inline ramp_old_style_options_trade_and_market_stats_message(old_style_options_trade_and_market_stats_message_record, old_style_options_trade_and_market_stats_message_base) {
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.underlying_market_id[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 0 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 0 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.trade_id[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 4 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_trade_id[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 4 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.price[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 12 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_price[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 12 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
@@ -7822,16 +7822,16 @@ inline ramp_old_style_options_trade_and_market_stats_message(old_style_options_t
   :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.quantity[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 20 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.off_market_trade_indicator = (old_style_options_trade_and_market_stats_message_base + 24 + 1) % 256;
+  old_style_options_trade_and_market_stats_message_record.old_style_off_market_trade_type = (old_style_options_trade_and_market_stats_message_base + 24 + 1) % 256;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
   :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.transact_date_time[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 25 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.option_type = (old_style_options_trade_and_market_stats_message_base + 33 + 1) % 256;
+  old_style_options_trade_and_market_stats_message_record.old_style_option_type = (old_style_options_trade_and_market_stats_message_base + 33 + 1) % 256;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.strike_price[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 34 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_strike_price[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 34 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_record.event_code = (old_style_options_trade_and_market_stats_message_base + 42 + 1) % 256;
@@ -7842,32 +7842,32 @@ inline ramp_old_style_options_trade_and_market_stats_message(old_style_options_t
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.block_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 47 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_block_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 47 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efs_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 51 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 51 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efp_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 55 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 55 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.high[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 59 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_high[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 59 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.low[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 67 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_low[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 67 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.vwap[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 75 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_vwap[old_style_options_trade_and_market_stats_message_at] = (old_style_options_trade_and_market_stats_message_base + 75 + old_style_options_trade_and_market_stats_message_at + 1) % 256; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   skip
@@ -7877,17 +7877,17 @@ inline ramp_old_style_options_trade_and_market_stats_message(old_style_options_t
 inline encode_old_style_options_trade_and_market_stats_message(old_style_options_trade_and_market_stats_message_record) {
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.underlying_market_id[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.trade_id[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_trade_id[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.price[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_price[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
@@ -7895,16 +7895,16 @@ inline encode_old_style_options_trade_and_market_stats_message(old_style_options
   :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.quantity[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  wire[at] = old_style_options_trade_and_market_stats_message_record.off_market_trade_indicator; at = at + 1;
+  wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_off_market_trade_type; at = at + 1;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
   :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.transact_date_time[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  wire[at] = old_style_options_trade_and_market_stats_message_record.option_type; at = at + 1;
+  wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_option_type; at = at + 1;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.strike_price[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_strike_price[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   wire[at] = old_style_options_trade_and_market_stats_message_record.event_code; at = at + 1;
@@ -7915,32 +7915,32 @@ inline encode_old_style_options_trade_and_market_stats_message(old_style_options
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.block_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_block_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.efs_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.efp_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.high[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_high[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.low[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_low[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.vwap[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> wire[at] = old_style_options_trade_and_market_stats_message_record.old_style_vwap[old_style_options_trade_and_market_stats_message_at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   skip
@@ -7950,17 +7950,17 @@ inline encode_old_style_options_trade_and_market_stats_message(old_style_options
 inline decode_old_style_options_trade_and_market_stats_message(old_style_options_trade_and_market_stats_message_record) {
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.underlying_market_id[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.trade_id[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_trade_id[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.price[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_price[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
@@ -7968,16 +7968,16 @@ inline decode_old_style_options_trade_and_market_stats_message(old_style_options
   :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.quantity[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.off_market_trade_indicator = wire[at]; at = at + 1;
+  old_style_options_trade_and_market_stats_message_record.old_style_off_market_trade_type = wire[at]; at = at + 1;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
   :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.transact_date_time[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  old_style_options_trade_and_market_stats_message_record.option_type = wire[at]; at = at + 1;
+  old_style_options_trade_and_market_stats_message_record.old_style_option_type = wire[at]; at = at + 1;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.strike_price[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_strike_price[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_record.event_code = wire[at]; at = at + 1;
@@ -7988,32 +7988,32 @@ inline decode_old_style_options_trade_and_market_stats_message(old_style_options
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.block_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_block_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efs_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.efp_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> old_style_options_trade_and_market_stats_message_record.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.high[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_high[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.low[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_low[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.vwap[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> old_style_options_trade_and_market_stats_message_record.old_style_vwap[old_style_options_trade_and_market_stats_message_at] = wire[at]; at = at + 1; old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   skip
@@ -8023,17 +8023,17 @@ inline decode_old_style_options_trade_and_market_stats_message(old_style_options
 inline equal_old_style_options_trade_and_market_stats_message(old_style_options_trade_and_market_stats_message_read, old_style_options_trade_and_market_stats_message_written) {
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.underlying_market_id[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.underlying_market_id[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_underlying_market_id[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.trade_id[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.trade_id[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_trade_id[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_trade_id[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.price[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.price[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_price[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_price[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
@@ -8041,16 +8041,16 @@ inline equal_old_style_options_trade_and_market_stats_message(old_style_options_
   :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.quantity[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.quantity[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  assert(old_style_options_trade_and_market_stats_message_read.off_market_trade_indicator == old_style_options_trade_and_market_stats_message_written.off_market_trade_indicator);
+  assert(old_style_options_trade_and_market_stats_message_read.old_style_off_market_trade_type == old_style_options_trade_and_market_stats_message_written.old_style_off_market_trade_type);
   old_style_options_trade_and_market_stats_message_at = 0;
   do
   :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.transact_date_time[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.transact_date_time[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
-  assert(old_style_options_trade_and_market_stats_message_read.option_type == old_style_options_trade_and_market_stats_message_written.option_type);
+  assert(old_style_options_trade_and_market_stats_message_read.old_style_option_type == old_style_options_trade_and_market_stats_message_written.old_style_option_type);
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.strike_price[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.strike_price[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_strike_price[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_strike_price[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   assert(old_style_options_trade_and_market_stats_message_read.event_code == old_style_options_trade_and_market_stats_message_written.event_code);
@@ -8061,32 +8061,32 @@ inline equal_old_style_options_trade_and_market_stats_message(old_style_options_
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.block_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.block_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_block_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_block_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.efs_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.efs_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_efs_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.efp_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.efp_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 4 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_efp_volume[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.high[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.high[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_high[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_high[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.low[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.low[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_low[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_low[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   old_style_options_trade_and_market_stats_message_at = 0;
   do
-  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.vwap[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.vwap[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
+  :: old_style_options_trade_and_market_stats_message_at < 8 -> assert(old_style_options_trade_and_market_stats_message_read.old_style_vwap[old_style_options_trade_and_market_stats_message_at] == old_style_options_trade_and_market_stats_message_written.old_style_vwap[old_style_options_trade_and_market_stats_message_at]); old_style_options_trade_and_market_stats_message_at = old_style_options_trade_and_market_stats_message_at + 1
   :: else -> break
   od;
   skip

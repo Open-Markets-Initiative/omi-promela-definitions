@@ -1351,7 +1351,7 @@ typedef ConsolidatedSymbolClearMessage {
   byte source_time[4];
   byte source_time_ns[4];
   byte symbol_index[4];
-  byte next_source_seq_num[4];
+  byte next_source_seq_number[4];
   byte market_id[2]
 };
 
@@ -1376,7 +1376,7 @@ inline fill_consolidated_symbol_clear_message(consolidated_symbol_clear_message_
   od;
   consolidated_symbol_clear_message_at = 0;
   do
-  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_num[consolidated_symbol_clear_message_at] = consolidated_symbol_clear_message_value; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
+  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_number[consolidated_symbol_clear_message_at] = consolidated_symbol_clear_message_value; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
   :: else -> break
   od;
   consolidated_symbol_clear_message_at = 0;
@@ -1406,7 +1406,7 @@ inline ramp_consolidated_symbol_clear_message(consolidated_symbol_clear_message_
   od;
   consolidated_symbol_clear_message_at = 0;
   do
-  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_num[consolidated_symbol_clear_message_at] = (consolidated_symbol_clear_message_base + 12 + consolidated_symbol_clear_message_at + 1) % 256; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
+  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_number[consolidated_symbol_clear_message_at] = (consolidated_symbol_clear_message_base + 12 + consolidated_symbol_clear_message_at + 1) % 256; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
   :: else -> break
   od;
   consolidated_symbol_clear_message_at = 0;
@@ -1436,7 +1436,7 @@ inline encode_consolidated_symbol_clear_message(consolidated_symbol_clear_messag
   od;
   consolidated_symbol_clear_message_at = 0;
   do
-  :: consolidated_symbol_clear_message_at < 4 -> wire[at] = consolidated_symbol_clear_message_record.next_source_seq_num[consolidated_symbol_clear_message_at]; at = at + 1; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
+  :: consolidated_symbol_clear_message_at < 4 -> wire[at] = consolidated_symbol_clear_message_record.next_source_seq_number[consolidated_symbol_clear_message_at]; at = at + 1; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
   :: else -> break
   od;
   consolidated_symbol_clear_message_at = 0;
@@ -1466,7 +1466,7 @@ inline decode_consolidated_symbol_clear_message(consolidated_symbol_clear_messag
   od;
   consolidated_symbol_clear_message_at = 0;
   do
-  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_num[consolidated_symbol_clear_message_at] = wire[at]; at = at + 1; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
+  :: consolidated_symbol_clear_message_at < 4 -> consolidated_symbol_clear_message_record.next_source_seq_number[consolidated_symbol_clear_message_at] = wire[at]; at = at + 1; consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
   :: else -> break
   od;
   consolidated_symbol_clear_message_at = 0;
@@ -1496,7 +1496,7 @@ inline equal_consolidated_symbol_clear_message(consolidated_symbol_clear_message
   od;
   consolidated_symbol_clear_message_at = 0;
   do
-  :: consolidated_symbol_clear_message_at < 4 -> assert(consolidated_symbol_clear_message_read.next_source_seq_num[consolidated_symbol_clear_message_at] == consolidated_symbol_clear_message_written.next_source_seq_num[consolidated_symbol_clear_message_at]); consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
+  :: consolidated_symbol_clear_message_at < 4 -> assert(consolidated_symbol_clear_message_read.next_source_seq_number[consolidated_symbol_clear_message_at] == consolidated_symbol_clear_message_written.next_source_seq_number[consolidated_symbol_clear_message_at]); consolidated_symbol_clear_message_at = consolidated_symbol_clear_message_at + 1
   :: else -> break
   od;
   consolidated_symbol_clear_message_at = 0;
@@ -1509,12 +1509,12 @@ inline equal_consolidated_symbol_clear_message(consolidated_symbol_clear_message
 
 /* ---- Consolidated Security Status Message: 42 bytes -------------------------- */
 
-/* This message informs clients of changes in the status of a specific security, such as Trading Halts, Short Sale Restriction state changes, etc. */
+/* This message is sent on both the BBO feed and the Trades feed. This message will be sent to inform the subscribers of Trading Halts on the securities traded. The Market ID allows clients to know which exchange is involved. */
 typedef ConsolidatedSecurityStatusMessage {
   byte source_time[4];
   byte source_time_ns[4];
   byte symbol_index[4];
-  byte symbol_seq_num[4];
+  byte symbol_seq_number[4];
   byte security_status;
   byte halt_condition;
   byte market_id[2];
@@ -1550,7 +1550,7 @@ inline fill_consolidated_security_status_message(consolidated_security_status_me
   od;
   consolidated_security_status_message_at = 0;
   do
-  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_num[consolidated_security_status_message_at] = consolidated_security_status_message_value; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
+  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_number[consolidated_security_status_message_at] = consolidated_security_status_message_value; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
   :: else -> break
   od;
   consolidated_security_status_message_record.security_status = consolidated_security_status_message_value;
@@ -1611,7 +1611,7 @@ inline ramp_consolidated_security_status_message(consolidated_security_status_me
   od;
   consolidated_security_status_message_at = 0;
   do
-  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_num[consolidated_security_status_message_at] = (consolidated_security_status_message_base + 12 + consolidated_security_status_message_at + 1) % 256; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
+  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_number[consolidated_security_status_message_at] = (consolidated_security_status_message_base + 12 + consolidated_security_status_message_at + 1) % 256; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
   :: else -> break
   od;
   consolidated_security_status_message_record.security_status = (consolidated_security_status_message_base + 16 + 1) % 256;
@@ -1672,7 +1672,7 @@ inline encode_consolidated_security_status_message(consolidated_security_status_
   od;
   consolidated_security_status_message_at = 0;
   do
-  :: consolidated_security_status_message_at < 4 -> wire[at] = consolidated_security_status_message_record.symbol_seq_num[consolidated_security_status_message_at]; at = at + 1; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
+  :: consolidated_security_status_message_at < 4 -> wire[at] = consolidated_security_status_message_record.symbol_seq_number[consolidated_security_status_message_at]; at = at + 1; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
   :: else -> break
   od;
   wire[at] = consolidated_security_status_message_record.security_status; at = at + 1;
@@ -1733,7 +1733,7 @@ inline decode_consolidated_security_status_message(consolidated_security_status_
   od;
   consolidated_security_status_message_at = 0;
   do
-  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_num[consolidated_security_status_message_at] = wire[at]; at = at + 1; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
+  :: consolidated_security_status_message_at < 4 -> consolidated_security_status_message_record.symbol_seq_number[consolidated_security_status_message_at] = wire[at]; at = at + 1; consolidated_security_status_message_at = consolidated_security_status_message_at + 1
   :: else -> break
   od;
   consolidated_security_status_message_record.security_status = wire[at]; at = at + 1;
@@ -1794,7 +1794,7 @@ inline equal_consolidated_security_status_message(consolidated_security_status_m
   od;
   consolidated_security_status_message_at = 0;
   do
-  :: consolidated_security_status_message_at < 4 -> assert(consolidated_security_status_message_read.symbol_seq_num[consolidated_security_status_message_at] == consolidated_security_status_message_written.symbol_seq_num[consolidated_security_status_message_at]); consolidated_security_status_message_at = consolidated_security_status_message_at + 1
+  :: consolidated_security_status_message_at < 4 -> assert(consolidated_security_status_message_read.symbol_seq_number[consolidated_security_status_message_at] == consolidated_security_status_message_written.symbol_seq_number[consolidated_security_status_message_at]); consolidated_security_status_message_at = consolidated_security_status_message_at + 1
   :: else -> break
   od;
   assert(consolidated_security_status_message_read.security_status == consolidated_security_status_message_written.security_status);
@@ -1836,446 +1836,6 @@ inline equal_consolidated_security_status_message(consolidated_security_status_m
   skip
 }
 
-/* ---- Bqt Message: 31 bytes --------------------------------------------------- */
-
-/* This message is sent when an event causes a change in one or both sides of the BBO. */
-typedef BqtMessage {
-  byte symbol_index[4];
-  byte symbol_seq_number[4];
-  byte ask_price[4];
-  byte ask_volume[4];
-  byte bid_price[4];
-  byte bid_volume[4];
-  byte ask_quote_condition;
-  byte bid_quote_condition;
-  byte retail_pricing_indicator;
-  byte market_id_of_best_ask[2];
-  byte market_id_of_best_bid[2]
-};
-
-int bqt_message_at;
-
-/* every byte of Bqt Message set to one value */
-inline fill_bqt_message(bqt_message_record, bqt_message_value) {
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_index[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_seq_number[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_price[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_volume[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_price[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_volume[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_record.ask_quote_condition = bqt_message_value;
-  bqt_message_record.bid_quote_condition = bqt_message_value;
-  bqt_message_record.retail_pricing_indicator = bqt_message_value;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_ask[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_bid[bqt_message_at] = bqt_message_value; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Bqt Message set to where it lies, so a field read out of place says so */
-inline ramp_bqt_message(bqt_message_record, bqt_message_base) {
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_index[bqt_message_at] = (bqt_message_base + 0 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_seq_number[bqt_message_at] = (bqt_message_base + 4 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_price[bqt_message_at] = (bqt_message_base + 8 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_volume[bqt_message_at] = (bqt_message_base + 12 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_price[bqt_message_at] = (bqt_message_base + 16 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_volume[bqt_message_at] = (bqt_message_base + 20 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_record.ask_quote_condition = (bqt_message_base + 24 + 1) % 256;
-  bqt_message_record.bid_quote_condition = (bqt_message_base + 25 + 1) % 256;
-  bqt_message_record.retail_pricing_indicator = (bqt_message_base + 26 + 1) % 256;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_ask[bqt_message_at] = (bqt_message_base + 27 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_bid[bqt_message_at] = (bqt_message_base + 29 + bqt_message_at + 1) % 256; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Bqt Message to the wire, 31 bytes from where the cursor stands */
-inline encode_bqt_message(bqt_message_record) {
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.symbol_index[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.symbol_seq_number[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.ask_price[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.ask_volume[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.bid_price[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> wire[at] = bqt_message_record.bid_volume[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = bqt_message_record.ask_quote_condition; at = at + 1;
-  wire[at] = bqt_message_record.bid_quote_condition; at = at + 1;
-  wire[at] = bqt_message_record.retail_pricing_indicator; at = at + 1;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> wire[at] = bqt_message_record.market_id_of_best_ask[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> wire[at] = bqt_message_record.market_id_of_best_bid[bqt_message_at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Bqt Message off the wire, 31 bytes from where the cursor stands */
-inline decode_bqt_message(bqt_message_record) {
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_index[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.symbol_seq_number[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_price[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.ask_volume[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_price[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> bqt_message_record.bid_volume[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_record.ask_quote_condition = wire[at]; at = at + 1;
-  bqt_message_record.bid_quote_condition = wire[at]; at = at + 1;
-  bqt_message_record.retail_pricing_indicator = wire[at]; at = at + 1;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_ask[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> bqt_message_record.market_id_of_best_bid[bqt_message_at] = wire[at]; at = at + 1; bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Bqt Message is what was written, byte for byte */
-inline equal_bqt_message(bqt_message_read, bqt_message_written) {
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.symbol_index[bqt_message_at] == bqt_message_written.symbol_index[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.symbol_seq_number[bqt_message_at] == bqt_message_written.symbol_seq_number[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.ask_price[bqt_message_at] == bqt_message_written.ask_price[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.ask_volume[bqt_message_at] == bqt_message_written.ask_volume[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.bid_price[bqt_message_at] == bqt_message_written.bid_price[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 4 -> assert(bqt_message_read.bid_volume[bqt_message_at] == bqt_message_written.bid_volume[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  assert(bqt_message_read.ask_quote_condition == bqt_message_written.ask_quote_condition);
-  assert(bqt_message_read.bid_quote_condition == bqt_message_written.bid_quote_condition);
-  assert(bqt_message_read.retail_pricing_indicator == bqt_message_written.retail_pricing_indicator);
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> assert(bqt_message_read.market_id_of_best_ask[bqt_message_at] == bqt_message_written.market_id_of_best_ask[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  bqt_message_at = 0;
-  do
-  :: bqt_message_at < 2 -> assert(bqt_message_read.market_id_of_best_bid[bqt_message_at] == bqt_message_written.market_id_of_best_bid[bqt_message_at]); bqt_message_at = bqt_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* ---- Consolidated Single Sided Quote Message: 21 bytes ----------------------- */
-
-/* This message is sent when an event causes a change in only one side of a BBO. */
-typedef ConsolidatedSingleSidedQuoteMessage {
-  byte symbol_index[4];
-  byte symbol_seq_number[4];
-  byte side;
-  byte price[4];
-  byte volume[4];
-  byte quote_condition;
-  byte rpi_indicator;
-  byte market_id[2]
-};
-
-int consolidated_single_sided_quote_message_at;
-
-/* every byte of Consolidated Single Sided Quote Message set to one value */
-inline fill_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_record, consolidated_single_sided_quote_message_value) {
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_index[consolidated_single_sided_quote_message_at] = consolidated_single_sided_quote_message_value; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_seq_number[consolidated_single_sided_quote_message_at] = consolidated_single_sided_quote_message_value; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.side = consolidated_single_sided_quote_message_value;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.price[consolidated_single_sided_quote_message_at] = consolidated_single_sided_quote_message_value; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.volume[consolidated_single_sided_quote_message_at] = consolidated_single_sided_quote_message_value; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.quote_condition = consolidated_single_sided_quote_message_value;
-  consolidated_single_sided_quote_message_record.rpi_indicator = consolidated_single_sided_quote_message_value;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 2 -> consolidated_single_sided_quote_message_record.market_id[consolidated_single_sided_quote_message_at] = consolidated_single_sided_quote_message_value; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Consolidated Single Sided Quote Message set to where it lies, so a field read out of place says so */
-inline ramp_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_record, consolidated_single_sided_quote_message_base) {
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_index[consolidated_single_sided_quote_message_at] = (consolidated_single_sided_quote_message_base + 0 + consolidated_single_sided_quote_message_at + 1) % 256; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_seq_number[consolidated_single_sided_quote_message_at] = (consolidated_single_sided_quote_message_base + 4 + consolidated_single_sided_quote_message_at + 1) % 256; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.side = (consolidated_single_sided_quote_message_base + 8 + 1) % 256;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.price[consolidated_single_sided_quote_message_at] = (consolidated_single_sided_quote_message_base + 9 + consolidated_single_sided_quote_message_at + 1) % 256; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.volume[consolidated_single_sided_quote_message_at] = (consolidated_single_sided_quote_message_base + 13 + consolidated_single_sided_quote_message_at + 1) % 256; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.quote_condition = (consolidated_single_sided_quote_message_base + 17 + 1) % 256;
-  consolidated_single_sided_quote_message_record.rpi_indicator = (consolidated_single_sided_quote_message_base + 18 + 1) % 256;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 2 -> consolidated_single_sided_quote_message_record.market_id[consolidated_single_sided_quote_message_at] = (consolidated_single_sided_quote_message_base + 19 + consolidated_single_sided_quote_message_at + 1) % 256; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Consolidated Single Sided Quote Message to the wire, 21 bytes from where the cursor stands */
-inline encode_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_record) {
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> wire[at] = consolidated_single_sided_quote_message_record.symbol_index[consolidated_single_sided_quote_message_at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> wire[at] = consolidated_single_sided_quote_message_record.symbol_seq_number[consolidated_single_sided_quote_message_at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = consolidated_single_sided_quote_message_record.side; at = at + 1;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> wire[at] = consolidated_single_sided_quote_message_record.price[consolidated_single_sided_quote_message_at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> wire[at] = consolidated_single_sided_quote_message_record.volume[consolidated_single_sided_quote_message_at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = consolidated_single_sided_quote_message_record.quote_condition; at = at + 1;
-  wire[at] = consolidated_single_sided_quote_message_record.rpi_indicator; at = at + 1;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 2 -> wire[at] = consolidated_single_sided_quote_message_record.market_id[consolidated_single_sided_quote_message_at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Consolidated Single Sided Quote Message off the wire, 21 bytes from where the cursor stands */
-inline decode_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_record) {
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_index[consolidated_single_sided_quote_message_at] = wire[at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.symbol_seq_number[consolidated_single_sided_quote_message_at] = wire[at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.side = wire[at]; at = at + 1;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.price[consolidated_single_sided_quote_message_at] = wire[at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> consolidated_single_sided_quote_message_record.volume[consolidated_single_sided_quote_message_at] = wire[at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_record.quote_condition = wire[at]; at = at + 1;
-  consolidated_single_sided_quote_message_record.rpi_indicator = wire[at]; at = at + 1;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 2 -> consolidated_single_sided_quote_message_record.market_id[consolidated_single_sided_quote_message_at] = wire[at]; at = at + 1; consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Consolidated Single Sided Quote Message is what was written, byte for byte */
-inline equal_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_read, consolidated_single_sided_quote_message_written) {
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> assert(consolidated_single_sided_quote_message_read.symbol_index[consolidated_single_sided_quote_message_at] == consolidated_single_sided_quote_message_written.symbol_index[consolidated_single_sided_quote_message_at]); consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> assert(consolidated_single_sided_quote_message_read.symbol_seq_number[consolidated_single_sided_quote_message_at] == consolidated_single_sided_quote_message_written.symbol_seq_number[consolidated_single_sided_quote_message_at]); consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  assert(consolidated_single_sided_quote_message_read.side == consolidated_single_sided_quote_message_written.side);
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> assert(consolidated_single_sided_quote_message_read.price[consolidated_single_sided_quote_message_at] == consolidated_single_sided_quote_message_written.price[consolidated_single_sided_quote_message_at]); consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 4 -> assert(consolidated_single_sided_quote_message_read.volume[consolidated_single_sided_quote_message_at] == consolidated_single_sided_quote_message_written.volume[consolidated_single_sided_quote_message_at]); consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  assert(consolidated_single_sided_quote_message_read.quote_condition == consolidated_single_sided_quote_message_written.quote_condition);
-  assert(consolidated_single_sided_quote_message_read.rpi_indicator == consolidated_single_sided_quote_message_written.rpi_indicator);
-  consolidated_single_sided_quote_message_at = 0;
-  do
-  :: consolidated_single_sided_quote_message_at < 2 -> assert(consolidated_single_sided_quote_message_read.market_id[consolidated_single_sided_quote_message_at] == consolidated_single_sided_quote_message_written.market_id[consolidated_single_sided_quote_message_at]); consolidated_single_sided_quote_message_at = consolidated_single_sided_quote_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
 /* ---- Consolidated Trade Message: 34 bytes ------------------------------------ */
 
 /* The Trade messages provided on the Trades feed are the same Trade messages provided to the Cta. All Trades are passed through and marked with the originating Market ID. */
@@ -2283,7 +1843,7 @@ typedef ConsolidatedTradeMessage {
   byte source_time[4];
   byte source_time_ns[4];
   byte symbol_index[4];
-  byte symbol_seq_num[4];
+  byte symbol_seq_number[4];
   byte trade_id[4];
   byte price[4];
   byte volume[4];
@@ -2315,7 +1875,7 @@ inline fill_consolidated_trade_message(consolidated_trade_message_record, consol
   od;
   consolidated_trade_message_at = 0;
   do
-  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_num[consolidated_trade_message_at] = consolidated_trade_message_value; consolidated_trade_message_at = consolidated_trade_message_at + 1
+  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_number[consolidated_trade_message_at] = consolidated_trade_message_value; consolidated_trade_message_at = consolidated_trade_message_at + 1
   :: else -> break
   od;
   consolidated_trade_message_at = 0;
@@ -2364,7 +1924,7 @@ inline ramp_consolidated_trade_message(consolidated_trade_message_record, consol
   od;
   consolidated_trade_message_at = 0;
   do
-  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_num[consolidated_trade_message_at] = (consolidated_trade_message_base + 12 + consolidated_trade_message_at + 1) % 256; consolidated_trade_message_at = consolidated_trade_message_at + 1
+  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_number[consolidated_trade_message_at] = (consolidated_trade_message_base + 12 + consolidated_trade_message_at + 1) % 256; consolidated_trade_message_at = consolidated_trade_message_at + 1
   :: else -> break
   od;
   consolidated_trade_message_at = 0;
@@ -2413,7 +1973,7 @@ inline encode_consolidated_trade_message(consolidated_trade_message_record) {
   od;
   consolidated_trade_message_at = 0;
   do
-  :: consolidated_trade_message_at < 4 -> wire[at] = consolidated_trade_message_record.symbol_seq_num[consolidated_trade_message_at]; at = at + 1; consolidated_trade_message_at = consolidated_trade_message_at + 1
+  :: consolidated_trade_message_at < 4 -> wire[at] = consolidated_trade_message_record.symbol_seq_number[consolidated_trade_message_at]; at = at + 1; consolidated_trade_message_at = consolidated_trade_message_at + 1
   :: else -> break
   od;
   consolidated_trade_message_at = 0;
@@ -2462,7 +2022,7 @@ inline decode_consolidated_trade_message(consolidated_trade_message_record) {
   od;
   consolidated_trade_message_at = 0;
   do
-  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_num[consolidated_trade_message_at] = wire[at]; at = at + 1; consolidated_trade_message_at = consolidated_trade_message_at + 1
+  :: consolidated_trade_message_at < 4 -> consolidated_trade_message_record.symbol_seq_number[consolidated_trade_message_at] = wire[at]; at = at + 1; consolidated_trade_message_at = consolidated_trade_message_at + 1
   :: else -> break
   od;
   consolidated_trade_message_at = 0;
@@ -2511,7 +2071,7 @@ inline equal_consolidated_trade_message(consolidated_trade_message_read, consoli
   od;
   consolidated_trade_message_at = 0;
   do
-  :: consolidated_trade_message_at < 4 -> assert(consolidated_trade_message_read.symbol_seq_num[consolidated_trade_message_at] == consolidated_trade_message_written.symbol_seq_num[consolidated_trade_message_at]); consolidated_trade_message_at = consolidated_trade_message_at + 1
+  :: consolidated_trade_message_at < 4 -> assert(consolidated_trade_message_read.symbol_seq_number[consolidated_trade_message_at] == consolidated_trade_message_written.symbol_seq_number[consolidated_trade_message_at]); consolidated_trade_message_at = consolidated_trade_message_at + 1
   :: else -> break
   od;
   consolidated_trade_message_at = 0;
@@ -2541,10 +2101,10 @@ inline equal_consolidated_trade_message(consolidated_trade_message_read, consoli
   skip
 }
 
-/* ---- Consolidated Trade Cancel Message: 22 bytes ----------------------------- */
+/* ---- Consolidated Trade Cancel Bust Message: 22 bytes ------------------------ */
 
 /* This message is sent when a trade is cancelled */
-typedef ConsolidatedTradeCancelMessage {
+typedef ConsolidatedTradeCancelBustMessage {
   byte source_time[4];
   byte source_time_ns[4];
   byte symbol_index[4];
@@ -2553,178 +2113,178 @@ typedef ConsolidatedTradeCancelMessage {
   byte market_id[2]
 };
 
-int consolidated_trade_cancel_message_at;
+int consolidated_trade_cancel_bust_message_at;
 
-/* every byte of Consolidated Trade Cancel Message set to one value */
-inline fill_consolidated_trade_cancel_message(consolidated_trade_cancel_message_record, consolidated_trade_cancel_message_value) {
-  consolidated_trade_cancel_message_at = 0;
+/* every byte of Consolidated Trade Cancel Bust Message set to one value */
+inline fill_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_record, consolidated_trade_cancel_bust_message_value) {
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time_ns[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time_ns[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_index[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_index[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_seq_number[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_seq_number[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.trade_id[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.trade_id[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 2 -> consolidated_trade_cancel_message_record.market_id[consolidated_trade_cancel_message_at] = consolidated_trade_cancel_message_value; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 2 -> consolidated_trade_cancel_bust_message_record.market_id[consolidated_trade_cancel_bust_message_at] = consolidated_trade_cancel_bust_message_value; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* each byte of Consolidated Trade Cancel Message set to where it lies, so a field read out of place says so */
-inline ramp_consolidated_trade_cancel_message(consolidated_trade_cancel_message_record, consolidated_trade_cancel_message_base) {
-  consolidated_trade_cancel_message_at = 0;
+/* each byte of Consolidated Trade Cancel Bust Message set to where it lies, so a field read out of place says so */
+inline ramp_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_record, consolidated_trade_cancel_bust_message_base) {
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 0 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 0 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time_ns[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 4 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time_ns[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 4 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_index[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 8 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_index[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 8 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_seq_number[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 12 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_seq_number[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 12 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.trade_id[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 16 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.trade_id[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 16 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 2 -> consolidated_trade_cancel_message_record.market_id[consolidated_trade_cancel_message_at] = (consolidated_trade_cancel_message_base + 20 + consolidated_trade_cancel_message_at + 1) % 256; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Consolidated Trade Cancel Message to the wire, 22 bytes from where the cursor stands */
-inline encode_consolidated_trade_cancel_message(consolidated_trade_cancel_message_record) {
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 4 -> wire[at] = consolidated_trade_cancel_message_record.source_time[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 4 -> wire[at] = consolidated_trade_cancel_message_record.source_time_ns[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 4 -> wire[at] = consolidated_trade_cancel_message_record.symbol_index[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 4 -> wire[at] = consolidated_trade_cancel_message_record.symbol_seq_number[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 4 -> wire[at] = consolidated_trade_cancel_message_record.trade_id[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
-  :: else -> break
-  od;
-  consolidated_trade_cancel_message_at = 0;
-  do
-  :: consolidated_trade_cancel_message_at < 2 -> wire[at] = consolidated_trade_cancel_message_record.market_id[consolidated_trade_cancel_message_at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 2 -> consolidated_trade_cancel_bust_message_record.market_id[consolidated_trade_cancel_bust_message_at] = (consolidated_trade_cancel_bust_message_base + 20 + consolidated_trade_cancel_bust_message_at + 1) % 256; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Consolidated Trade Cancel Message off the wire, 22 bytes from where the cursor stands */
-inline decode_consolidated_trade_cancel_message(consolidated_trade_cancel_message_record) {
-  consolidated_trade_cancel_message_at = 0;
+/* Consolidated Trade Cancel Bust Message to the wire, 22 bytes from where the cursor stands */
+inline encode_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_record) {
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> wire[at] = consolidated_trade_cancel_bust_message_record.source_time[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.source_time_ns[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> wire[at] = consolidated_trade_cancel_bust_message_record.source_time_ns[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_index[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> wire[at] = consolidated_trade_cancel_bust_message_record.symbol_index[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.symbol_seq_number[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> wire[at] = consolidated_trade_cancel_bust_message_record.symbol_seq_number[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> consolidated_trade_cancel_message_record.trade_id[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> wire[at] = consolidated_trade_cancel_bust_message_record.trade_id[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 2 -> consolidated_trade_cancel_message_record.market_id[consolidated_trade_cancel_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 2 -> wire[at] = consolidated_trade_cancel_bust_message_record.market_id[consolidated_trade_cancel_bust_message_at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* what was read of Consolidated Trade Cancel Message is what was written, byte for byte */
-inline equal_consolidated_trade_cancel_message(consolidated_trade_cancel_message_read, consolidated_trade_cancel_message_written) {
-  consolidated_trade_cancel_message_at = 0;
+/* Consolidated Trade Cancel Bust Message off the wire, 22 bytes from where the cursor stands */
+inline decode_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_record) {
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> assert(consolidated_trade_cancel_message_read.source_time[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.source_time[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> assert(consolidated_trade_cancel_message_read.source_time_ns[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.source_time_ns[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.source_time_ns[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> assert(consolidated_trade_cancel_message_read.symbol_index[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.symbol_index[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_index[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> assert(consolidated_trade_cancel_message_read.symbol_seq_number[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.symbol_seq_number[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.symbol_seq_number[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 4 -> assert(consolidated_trade_cancel_message_read.trade_id[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.trade_id[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 4 -> consolidated_trade_cancel_bust_message_record.trade_id[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
-  consolidated_trade_cancel_message_at = 0;
+  consolidated_trade_cancel_bust_message_at = 0;
   do
-  :: consolidated_trade_cancel_message_at < 2 -> assert(consolidated_trade_cancel_message_read.market_id[consolidated_trade_cancel_message_at] == consolidated_trade_cancel_message_written.market_id[consolidated_trade_cancel_message_at]); consolidated_trade_cancel_message_at = consolidated_trade_cancel_message_at + 1
+  :: consolidated_trade_cancel_bust_message_at < 2 -> consolidated_trade_cancel_bust_message_record.market_id[consolidated_trade_cancel_bust_message_at] = wire[at]; at = at + 1; consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Consolidated Trade Cancel Bust Message is what was written, byte for byte */
+inline equal_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_read, consolidated_trade_cancel_bust_message_written) {
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 4 -> assert(consolidated_trade_cancel_bust_message_read.source_time[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.source_time[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 4 -> assert(consolidated_trade_cancel_bust_message_read.source_time_ns[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.source_time_ns[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 4 -> assert(consolidated_trade_cancel_bust_message_read.symbol_index[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.symbol_index[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 4 -> assert(consolidated_trade_cancel_bust_message_read.symbol_seq_number[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.symbol_seq_number[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 4 -> assert(consolidated_trade_cancel_bust_message_read.trade_id[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.trade_id[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
+  :: else -> break
+  od;
+  consolidated_trade_cancel_bust_message_at = 0;
+  do
+  :: consolidated_trade_cancel_bust_message_at < 2 -> assert(consolidated_trade_cancel_bust_message_read.market_id[consolidated_trade_cancel_bust_message_at] == consolidated_trade_cancel_bust_message_written.market_id[consolidated_trade_cancel_bust_message_at]); consolidated_trade_cancel_bust_message_at = consolidated_trade_cancel_bust_message_at + 1
   :: else -> break
   od;
   skip
@@ -3549,68 +3109,6 @@ proctype check_consolidated_security_status_message() {
   }
 }
 
-/* Bqt Message: encoded, read back, and compared */
-proctype check_bqt_message() {
-  BqtMessage bqt_message_sent;
-  BqtMessage bqt_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_bqt_message(bqt_message_sent, 0)
-  :: pattern == 1 -> fill_bqt_message(bqt_message_sent, 32)
-  :: pattern == 2 -> fill_bqt_message(bqt_message_sent, 255)
-  :: else -> ramp_bqt_message(bqt_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_bqt_message(bqt_message_sent);
-    assert(at == 31);
-    at = 0;
-    decode_bqt_message(bqt_message_got);
-    assert(at == 31);
-    equal_bqt_message(bqt_message_got, bqt_message_sent)
-  }
-}
-
-/* Consolidated Single Sided Quote Message: encoded, read back, and compared */
-proctype check_consolidated_single_sided_quote_message() {
-  ConsolidatedSingleSidedQuoteMessage consolidated_single_sided_quote_message_sent;
-  ConsolidatedSingleSidedQuoteMessage consolidated_single_sided_quote_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_sent, 0)
-  :: pattern == 1 -> fill_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_sent, 32)
-  :: pattern == 2 -> fill_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_sent, 255)
-  :: else -> ramp_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_sent);
-    assert(at == 21);
-    at = 0;
-    decode_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_got);
-    assert(at == 21);
-    equal_consolidated_single_sided_quote_message(consolidated_single_sided_quote_message_got, consolidated_single_sided_quote_message_sent)
-  }
-}
-
 /* Consolidated Trade Message: encoded, read back, and compared */
 proctype check_consolidated_trade_message() {
   ConsolidatedTradeMessage consolidated_trade_message_sent;
@@ -3642,10 +3140,10 @@ proctype check_consolidated_trade_message() {
   }
 }
 
-/* Consolidated Trade Cancel Message: encoded, read back, and compared */
-proctype check_consolidated_trade_cancel_message() {
-  ConsolidatedTradeCancelMessage consolidated_trade_cancel_message_sent;
-  ConsolidatedTradeCancelMessage consolidated_trade_cancel_message_got;
+/* Consolidated Trade Cancel Bust Message: encoded, read back, and compared */
+proctype check_consolidated_trade_cancel_bust_message() {
+  ConsolidatedTradeCancelBustMessage consolidated_trade_cancel_bust_message_sent;
+  ConsolidatedTradeCancelBustMessage consolidated_trade_cancel_bust_message_got;
   int pattern;
 
   if
@@ -3656,20 +3154,20 @@ proctype check_consolidated_trade_cancel_message() {
   fi;
 
   if
-  :: pattern == 0 -> fill_consolidated_trade_cancel_message(consolidated_trade_cancel_message_sent, 0)
-  :: pattern == 1 -> fill_consolidated_trade_cancel_message(consolidated_trade_cancel_message_sent, 32)
-  :: pattern == 2 -> fill_consolidated_trade_cancel_message(consolidated_trade_cancel_message_sent, 255)
-  :: else -> ramp_consolidated_trade_cancel_message(consolidated_trade_cancel_message_sent, 0)
+  :: pattern == 0 -> fill_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_sent, 0)
+  :: pattern == 1 -> fill_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_sent, 32)
+  :: pattern == 2 -> fill_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_sent, 255)
+  :: else -> ramp_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_consolidated_trade_cancel_message(consolidated_trade_cancel_message_sent);
+    encode_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_sent);
     assert(at == 22);
     at = 0;
-    decode_consolidated_trade_cancel_message(consolidated_trade_cancel_message_got);
+    decode_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_got);
     assert(at == 22);
-    equal_consolidated_trade_cancel_message(consolidated_trade_cancel_message_got, consolidated_trade_cancel_message_sent)
+    equal_consolidated_trade_cancel_bust_message(consolidated_trade_cancel_bust_message_got, consolidated_trade_cancel_bust_message_sent)
   }
 }
 
@@ -3751,10 +3249,8 @@ init {
   :: run check_message_unavailable_message()
   :: run check_consolidated_symbol_clear_message()
   :: run check_consolidated_security_status_message()
-  :: run check_bqt_message()
-  :: run check_consolidated_single_sided_quote_message()
   :: run check_consolidated_trade_message()
-  :: run check_consolidated_trade_cancel_message()
+  :: run check_consolidated_trade_cancel_bust_message()
   :: run check_consolidated_trade_correction_message()
   :: run check_consolidated_volume_message()
   fi

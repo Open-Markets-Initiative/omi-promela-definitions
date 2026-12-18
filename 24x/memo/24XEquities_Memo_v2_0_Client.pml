@@ -15,6 +15,7 @@
  *
  * What this definition does not state, and the model does:
  *   - a Reassemble rule
+ *   - a length prefix framing what follows
  *   - the dispatch that chooses a message by its type
  *   - a field read in bits
  *   - a block whose stated length holds more than its fields
@@ -96,49 +97,6 @@ inline equal_common_header(common_header_read, common_header_written) {
   :: common_header_at < 2 -> assert(common_header_read.message_length[common_header_at] == common_header_written.message_length[common_header_at]); common_header_at = common_header_at + 1
   :: else -> break
   od;
-  skip
-}
-
-/* ---- Login Request Message: 2 bytes ------------------------------------------ */
-
-/* 24X Tcp Login message */
-typedef LoginRequestMessage {
-  byte token_type;
-  byte token
-};
-
-/* every byte of Login Request Message set to one value */
-inline fill_login_request_message(login_request_message_record, login_request_message_value) {
-  login_request_message_record.token_type = login_request_message_value;
-  login_request_message_record.token = login_request_message_value;
-  skip
-}
-
-/* each byte of Login Request Message set to where it lies, so a field read out of place says so */
-inline ramp_login_request_message(login_request_message_record, login_request_message_base) {
-  login_request_message_record.token_type = (login_request_message_base + 0 + 1) % 256;
-  login_request_message_record.token = (login_request_message_base + 1 + 1) % 256;
-  skip
-}
-
-/* Login Request Message to the wire, 2 bytes from where the cursor stands */
-inline encode_login_request_message(login_request_message_record) {
-  wire[at] = login_request_message_record.token_type; at = at + 1;
-  wire[at] = login_request_message_record.token; at = at + 1;
-  skip
-}
-
-/* Login Request Message off the wire, 2 bytes from where the cursor stands */
-inline decode_login_request_message(login_request_message_record) {
-  login_request_message_record.token_type = wire[at]; at = at + 1;
-  login_request_message_record.token = wire[at]; at = at + 1;
-  skip
-}
-
-/* what was read of Login Request Message is what was written, byte for byte */
-inline equal_login_request_message(login_request_message_read, login_request_message_written) {
-  assert(login_request_message_read.token_type == login_request_message_written.token_type);
-  assert(login_request_message_read.token == login_request_message_written.token);
   skip
 }
 
@@ -1219,37 +1177,6 @@ proctype check_common_header() {
   }
 }
 
-/* Login Request Message: encoded, read back, and compared */
-proctype check_login_request_message() {
-  LoginRequestMessage login_request_message_sent;
-  LoginRequestMessage login_request_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_login_request_message(login_request_message_sent, 0)
-  :: pattern == 1 -> fill_login_request_message(login_request_message_sent, 32)
-  :: pattern == 2 -> fill_login_request_message(login_request_message_sent, 255)
-  :: else -> ramp_login_request_message(login_request_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_login_request_message(login_request_message_sent);
-    assert(at == 2);
-    at = 0;
-    decode_login_request_message(login_request_message_got);
-    assert(at == 2);
-    equal_login_request_message(login_request_message_got, login_request_message_sent)
-  }
-}
-
 /* Replay Request Message: encoded, read back, and compared */
 proctype check_replay_request_message() {
   ReplayRequestMessage replay_request_message_sent;
@@ -1502,7 +1429,6 @@ proctype check_mass_cancel_request_message() {
 init {
   if
   :: run check_common_header()
-  :: run check_login_request_message()
   :: run check_replay_request_message()
   :: run check_replay_all_request_message()
   :: run check_stream_request_message()

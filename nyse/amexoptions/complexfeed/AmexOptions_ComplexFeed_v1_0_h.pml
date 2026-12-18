@@ -524,7 +524,7 @@ typedef SymbolIndexMappingMessage {
   byte market_id[2];
   byte system_id;
   byte exchange_code;
-  byte price_scale_code;
+  byte symbol_price_scale_code;
   byte security_type;
   byte lot_size[2];
   byte prev_close_price[4];
@@ -559,7 +559,7 @@ inline fill_symbol_index_mapping_message(symbol_index_mapping_message_record, sy
   od;
   symbol_index_mapping_message_record.system_id = symbol_index_mapping_message_value;
   symbol_index_mapping_message_record.exchange_code = symbol_index_mapping_message_value;
-  symbol_index_mapping_message_record.price_scale_code = symbol_index_mapping_message_value;
+  symbol_index_mapping_message_record.symbol_price_scale_code = symbol_index_mapping_message_value;
   symbol_index_mapping_message_record.security_type = symbol_index_mapping_message_value;
   symbol_index_mapping_message_at = 0;
   do
@@ -613,7 +613,7 @@ inline ramp_symbol_index_mapping_message(symbol_index_mapping_message_record, sy
   od;
   symbol_index_mapping_message_record.system_id = (symbol_index_mapping_message_base + 18 + 1) % 256;
   symbol_index_mapping_message_record.exchange_code = (symbol_index_mapping_message_base + 19 + 1) % 256;
-  symbol_index_mapping_message_record.price_scale_code = (symbol_index_mapping_message_base + 20 + 1) % 256;
+  symbol_index_mapping_message_record.symbol_price_scale_code = (symbol_index_mapping_message_base + 20 + 1) % 256;
   symbol_index_mapping_message_record.security_type = (symbol_index_mapping_message_base + 21 + 1) % 256;
   symbol_index_mapping_message_at = 0;
   do
@@ -667,7 +667,7 @@ inline encode_symbol_index_mapping_message(symbol_index_mapping_message_record) 
   od;
   wire[at] = symbol_index_mapping_message_record.system_id; at = at + 1;
   wire[at] = symbol_index_mapping_message_record.exchange_code; at = at + 1;
-  wire[at] = symbol_index_mapping_message_record.price_scale_code; at = at + 1;
+  wire[at] = symbol_index_mapping_message_record.symbol_price_scale_code; at = at + 1;
   wire[at] = symbol_index_mapping_message_record.security_type; at = at + 1;
   symbol_index_mapping_message_at = 0;
   do
@@ -721,7 +721,7 @@ inline decode_symbol_index_mapping_message(symbol_index_mapping_message_record) 
   od;
   symbol_index_mapping_message_record.system_id = wire[at]; at = at + 1;
   symbol_index_mapping_message_record.exchange_code = wire[at]; at = at + 1;
-  symbol_index_mapping_message_record.price_scale_code = wire[at]; at = at + 1;
+  symbol_index_mapping_message_record.symbol_price_scale_code = wire[at]; at = at + 1;
   symbol_index_mapping_message_record.security_type = wire[at]; at = at + 1;
   symbol_index_mapping_message_at = 0;
   do
@@ -775,7 +775,7 @@ inline equal_symbol_index_mapping_message(symbol_index_mapping_message_read, sym
   od;
   assert(symbol_index_mapping_message_read.system_id == symbol_index_mapping_message_written.system_id);
   assert(symbol_index_mapping_message_read.exchange_code == symbol_index_mapping_message_written.exchange_code);
-  assert(symbol_index_mapping_message_read.price_scale_code == symbol_index_mapping_message_written.price_scale_code);
+  assert(symbol_index_mapping_message_read.symbol_price_scale_code == symbol_index_mapping_message_written.symbol_price_scale_code);
   assert(symbol_index_mapping_message_read.security_type == symbol_index_mapping_message_written.security_type);
   symbol_index_mapping_message_at = 0;
   do
