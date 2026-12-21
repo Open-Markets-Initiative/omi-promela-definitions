@@ -657,10 +657,10 @@ inline equal_group_size_encoding(group_size_encoding_read, group_size_encoding_w
   skip
 }
 
-/* ---- Snapshot Full Refresh Header 30 Message: 34 bytes ----------------------- */
+/* ---- Snapshot Full Refresh Header Message: 34 bytes -------------------------- */
 
 /* SnapshotFullRefresh_Header_30Message */
-typedef SnapshotFullRefreshHeader30Message {
+typedef SnapshotFullRefreshHeaderMessage {
   byte security_id[8];
   byte last_msg_seq_num_processed[4];
   byte tot_num_reports[4];
@@ -672,262 +672,262 @@ typedef SnapshotFullRefreshHeader30Message {
   byte last_sequence_version[2]
 };
 
-int snapshot_full_refresh_header30_message_at;
+int snapshot_full_refresh_header_message_at;
 
-/* every byte of Snapshot Full Refresh Header 30 Message set to one value */
-inline fill_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_record, snapshot_full_refresh_header30_message_value) {
-  snapshot_full_refresh_header30_message_at = 0;
+/* every byte of Snapshot Full Refresh Header Message set to one value */
+inline fill_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_record, snapshot_full_refresh_header_message_value) {
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 8 -> snapshot_full_refresh_header30_message_record.security_id[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 8 -> snapshot_full_refresh_header_message_record.security_id[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_reports[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_reports[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_bids[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_bids[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_offers[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_offers[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.tot_num_stats[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.tot_num_stats[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.offset_26_padding_2[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.offset_26_padding_2[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_rpt_seq[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_rpt_seq[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.last_sequence_version[snapshot_full_refresh_header30_message_at] = snapshot_full_refresh_header30_message_value; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.last_sequence_version[snapshot_full_refresh_header_message_at] = snapshot_full_refresh_header_message_value; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* each byte of Snapshot Full Refresh Header 30 Message set to where it lies, so a field read out of place says so */
-inline ramp_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_record, snapshot_full_refresh_header30_message_base) {
-  snapshot_full_refresh_header30_message_at = 0;
+/* each byte of Snapshot Full Refresh Header Message set to where it lies, so a field read out of place says so */
+inline ramp_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_record, snapshot_full_refresh_header_message_base) {
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 8 -> snapshot_full_refresh_header30_message_record.security_id[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 0 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 8 -> snapshot_full_refresh_header_message_record.security_id[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 0 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 8 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 8 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_reports[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 12 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_reports[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 12 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_bids[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 16 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_bids[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 16 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_offers[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 20 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_offers[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 20 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.tot_num_stats[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 24 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.tot_num_stats[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 24 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.offset_26_padding_2[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 26 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.offset_26_padding_2[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 26 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_rpt_seq[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 28 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_rpt_seq[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 28 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.last_sequence_version[snapshot_full_refresh_header30_message_at] = (snapshot_full_refresh_header30_message_base + 32 + snapshot_full_refresh_header30_message_at + 1) % 256; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Snapshot Full Refresh Header 30 Message to the wire, 34 bytes from where the cursor stands */
-inline encode_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_record) {
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 8 -> wire[at] = snapshot_full_refresh_header30_message_record.security_id[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> wire[at] = snapshot_full_refresh_header30_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> wire[at] = snapshot_full_refresh_header30_message_record.tot_num_reports[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> wire[at] = snapshot_full_refresh_header30_message_record.tot_num_bids[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> wire[at] = snapshot_full_refresh_header30_message_record.tot_num_offers[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> wire[at] = snapshot_full_refresh_header30_message_record.tot_num_stats[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> wire[at] = snapshot_full_refresh_header30_message_record.offset_26_padding_2[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> wire[at] = snapshot_full_refresh_header30_message_record.last_rpt_seq[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> wire[at] = snapshot_full_refresh_header30_message_record.last_sequence_version[snapshot_full_refresh_header30_message_at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.last_sequence_version[snapshot_full_refresh_header_message_at] = (snapshot_full_refresh_header_message_base + 32 + snapshot_full_refresh_header_message_at + 1) % 256; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Snapshot Full Refresh Header 30 Message off the wire, 34 bytes from where the cursor stands */
-inline decode_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_record) {
-  snapshot_full_refresh_header30_message_at = 0;
+/* Snapshot Full Refresh Header Message to the wire, 34 bytes from where the cursor stands */
+inline encode_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_record) {
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 8 -> snapshot_full_refresh_header30_message_record.security_id[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 8 -> wire[at] = snapshot_full_refresh_header_message_record.security_id[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> wire[at] = snapshot_full_refresh_header_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_reports[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> wire[at] = snapshot_full_refresh_header_message_record.tot_num_reports[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_bids[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> wire[at] = snapshot_full_refresh_header_message_record.tot_num_bids[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.tot_num_offers[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> wire[at] = snapshot_full_refresh_header_message_record.tot_num_offers[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.tot_num_stats[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> wire[at] = snapshot_full_refresh_header_message_record.tot_num_stats[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.offset_26_padding_2[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> wire[at] = snapshot_full_refresh_header_message_record.offset_26_padding_2[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 4 -> snapshot_full_refresh_header30_message_record.last_rpt_seq[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 4 -> wire[at] = snapshot_full_refresh_header_message_record.last_rpt_seq[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
-  snapshot_full_refresh_header30_message_at = 0;
+  snapshot_full_refresh_header_message_at = 0;
   do
-  :: snapshot_full_refresh_header30_message_at < 2 -> snapshot_full_refresh_header30_message_record.last_sequence_version[snapshot_full_refresh_header30_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Snapshot Full Refresh Header 30 Message is what was written, byte for byte */
-inline equal_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_read, snapshot_full_refresh_header30_message_written) {
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 8 -> assert(snapshot_full_refresh_header30_message_read.security_id[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.security_id[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> assert(snapshot_full_refresh_header30_message_read.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.last_msg_seq_num_processed[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> assert(snapshot_full_refresh_header30_message_read.tot_num_reports[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.tot_num_reports[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> assert(snapshot_full_refresh_header30_message_read.tot_num_bids[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.tot_num_bids[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> assert(snapshot_full_refresh_header30_message_read.tot_num_offers[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.tot_num_offers[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> assert(snapshot_full_refresh_header30_message_read.tot_num_stats[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.tot_num_stats[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> assert(snapshot_full_refresh_header30_message_read.offset_26_padding_2[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.offset_26_padding_2[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 4 -> assert(snapshot_full_refresh_header30_message_read.last_rpt_seq[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.last_rpt_seq[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
-  :: else -> break
-  od;
-  snapshot_full_refresh_header30_message_at = 0;
-  do
-  :: snapshot_full_refresh_header30_message_at < 2 -> assert(snapshot_full_refresh_header30_message_read.last_sequence_version[snapshot_full_refresh_header30_message_at] == snapshot_full_refresh_header30_message_written.last_sequence_version[snapshot_full_refresh_header30_message_at]); snapshot_full_refresh_header30_message_at = snapshot_full_refresh_header30_message_at + 1
+  :: snapshot_full_refresh_header_message_at < 2 -> wire[at] = snapshot_full_refresh_header_message_record.last_sequence_version[snapshot_full_refresh_header_message_at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* ---- Execution Summary 55 Message: 64 bytes ---------------------------------- */
+/* Snapshot Full Refresh Header Message off the wire, 34 bytes from where the cursor stands */
+inline decode_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_record) {
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 8 -> snapshot_full_refresh_header_message_record.security_id[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_reports[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_bids[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.tot_num_offers[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.tot_num_stats[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.offset_26_padding_2[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> snapshot_full_refresh_header_message_record.last_rpt_seq[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> snapshot_full_refresh_header_message_record.last_sequence_version[snapshot_full_refresh_header_message_at] = wire[at]; at = at + 1; snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Snapshot Full Refresh Header Message is what was written, byte for byte */
+inline equal_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_read, snapshot_full_refresh_header_message_written) {
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 8 -> assert(snapshot_full_refresh_header_message_read.security_id[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.security_id[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> assert(snapshot_full_refresh_header_message_read.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.last_msg_seq_num_processed[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> assert(snapshot_full_refresh_header_message_read.tot_num_reports[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.tot_num_reports[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> assert(snapshot_full_refresh_header_message_read.tot_num_bids[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.tot_num_bids[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> assert(snapshot_full_refresh_header_message_read.tot_num_offers[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.tot_num_offers[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> assert(snapshot_full_refresh_header_message_read.tot_num_stats[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.tot_num_stats[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> assert(snapshot_full_refresh_header_message_read.offset_26_padding_2[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.offset_26_padding_2[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 4 -> assert(snapshot_full_refresh_header_message_read.last_rpt_seq[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.last_rpt_seq[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  snapshot_full_refresh_header_message_at = 0;
+  do
+  :: snapshot_full_refresh_header_message_at < 2 -> assert(snapshot_full_refresh_header_message_read.last_sequence_version[snapshot_full_refresh_header_message_at] == snapshot_full_refresh_header_message_written.last_sequence_version[snapshot_full_refresh_header_message_at]); snapshot_full_refresh_header_message_at = snapshot_full_refresh_header_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* ---- Execution Summary Message: 64 bytes ------------------------------------- */
 
 /* ExecutionSummary_55Message */
-typedef ExecutionSummary55Message {
+typedef ExecutionSummaryMessage {
   byte security_id[8];
   byte offset_8_padding_2[2];
   byte aggressor_side;
@@ -941,263 +941,263 @@ typedef ExecutionSummary55Message {
   byte transact_time[8]
 };
 
-int execution_summary55_message_at;
+int execution_summary_message_at;
 
-/* every byte of Execution Summary 55 Message set to one value */
-inline fill_execution_summary55_message(execution_summary55_message_record, execution_summary55_message_value) {
-  execution_summary55_message_at = 0;
+/* every byte of Execution Summary Message set to one value */
+inline fill_execution_summary_message(execution_summary_message_record, execution_summary_message_value) {
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.security_id[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.security_id[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 2 -> execution_summary55_message_record.offset_8_padding_2[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 2 -> execution_summary_message_record.offset_8_padding_2[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_record.aggressor_side = execution_summary55_message_value;
-  execution_summary55_message_record.offset_11_padding_1 = execution_summary55_message_value;
-  execution_summary55_message_at = 0;
+  execution_summary_message_record.aggressor_side = execution_summary_message_value;
+  execution_summary_message_record.offset_11_padding_1 = execution_summary_message_value;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.last_px[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.last_px[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.fill_qty[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.fill_qty[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.traded_hidden_qty[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.traded_hidden_qty[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.cxl_qty[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.cxl_qty[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.aggressor_time[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.aggressor_time[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 4 -> execution_summary55_message_record.rpt_seq[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 4 -> execution_summary_message_record.rpt_seq[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.transact_time[execution_summary55_message_at] = execution_summary55_message_value; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.transact_time[execution_summary_message_at] = execution_summary_message_value; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* each byte of Execution Summary 55 Message set to where it lies, so a field read out of place says so */
-inline ramp_execution_summary55_message(execution_summary55_message_record, execution_summary55_message_base) {
-  execution_summary55_message_at = 0;
+/* each byte of Execution Summary Message set to where it lies, so a field read out of place says so */
+inline ramp_execution_summary_message(execution_summary_message_record, execution_summary_message_base) {
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.security_id[execution_summary55_message_at] = (execution_summary55_message_base + 0 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.security_id[execution_summary_message_at] = (execution_summary_message_base + 0 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 2 -> execution_summary55_message_record.offset_8_padding_2[execution_summary55_message_at] = (execution_summary55_message_base + 8 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 2 -> execution_summary_message_record.offset_8_padding_2[execution_summary_message_at] = (execution_summary_message_base + 8 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_record.aggressor_side = (execution_summary55_message_base + 10 + 1) % 256;
-  execution_summary55_message_record.offset_11_padding_1 = (execution_summary55_message_base + 11 + 1) % 256;
-  execution_summary55_message_at = 0;
+  execution_summary_message_record.aggressor_side = (execution_summary_message_base + 10 + 1) % 256;
+  execution_summary_message_record.offset_11_padding_1 = (execution_summary_message_base + 11 + 1) % 256;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.last_px[execution_summary55_message_at] = (execution_summary55_message_base + 12 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.last_px[execution_summary_message_at] = (execution_summary_message_base + 12 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.fill_qty[execution_summary55_message_at] = (execution_summary55_message_base + 20 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.fill_qty[execution_summary_message_at] = (execution_summary_message_base + 20 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.traded_hidden_qty[execution_summary55_message_at] = (execution_summary55_message_base + 28 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.traded_hidden_qty[execution_summary_message_at] = (execution_summary_message_base + 28 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.cxl_qty[execution_summary55_message_at] = (execution_summary55_message_base + 36 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.cxl_qty[execution_summary_message_at] = (execution_summary_message_base + 36 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.aggressor_time[execution_summary55_message_at] = (execution_summary55_message_base + 44 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.aggressor_time[execution_summary_message_at] = (execution_summary_message_base + 44 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 4 -> execution_summary55_message_record.rpt_seq[execution_summary55_message_at] = (execution_summary55_message_base + 52 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 4 -> execution_summary_message_record.rpt_seq[execution_summary_message_at] = (execution_summary_message_base + 52 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.transact_time[execution_summary55_message_at] = (execution_summary55_message_base + 56 + execution_summary55_message_at + 1) % 256; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Execution Summary 55 Message to the wire, 64 bytes from where the cursor stands */
-inline encode_execution_summary55_message(execution_summary55_message_record) {
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.security_id[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 2 -> wire[at] = execution_summary55_message_record.offset_8_padding_2[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  wire[at] = execution_summary55_message_record.aggressor_side; at = at + 1;
-  wire[at] = execution_summary55_message_record.offset_11_padding_1; at = at + 1;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.last_px[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.fill_qty[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.traded_hidden_qty[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.cxl_qty[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.aggressor_time[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 4 -> wire[at] = execution_summary55_message_record.rpt_seq[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
-  :: else -> break
-  od;
-  execution_summary55_message_at = 0;
-  do
-  :: execution_summary55_message_at < 8 -> wire[at] = execution_summary55_message_record.transact_time[execution_summary55_message_at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.transact_time[execution_summary_message_at] = (execution_summary_message_base + 56 + execution_summary_message_at + 1) % 256; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Execution Summary 55 Message off the wire, 64 bytes from where the cursor stands */
-inline decode_execution_summary55_message(execution_summary55_message_record) {
-  execution_summary55_message_at = 0;
+/* Execution Summary Message to the wire, 64 bytes from where the cursor stands */
+inline encode_execution_summary_message(execution_summary_message_record) {
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.security_id[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.security_id[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 2 -> execution_summary55_message_record.offset_8_padding_2[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 2 -> wire[at] = execution_summary_message_record.offset_8_padding_2[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_record.aggressor_side = wire[at]; at = at + 1;
-  execution_summary55_message_record.offset_11_padding_1 = wire[at]; at = at + 1;
-  execution_summary55_message_at = 0;
+  wire[at] = execution_summary_message_record.aggressor_side; at = at + 1;
+  wire[at] = execution_summary_message_record.offset_11_padding_1; at = at + 1;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.last_px[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.last_px[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.fill_qty[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.fill_qty[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.traded_hidden_qty[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.traded_hidden_qty[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.cxl_qty[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.cxl_qty[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.aggressor_time[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.aggressor_time[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 4 -> execution_summary55_message_record.rpt_seq[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 4 -> wire[at] = execution_summary_message_record.rpt_seq[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> execution_summary55_message_record.transact_time[execution_summary55_message_at] = wire[at]; at = at + 1; execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> wire[at] = execution_summary_message_record.transact_time[execution_summary_message_at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* what was read of Execution Summary 55 Message is what was written, byte for byte */
-inline equal_execution_summary55_message(execution_summary55_message_read, execution_summary55_message_written) {
-  execution_summary55_message_at = 0;
+/* Execution Summary Message off the wire, 64 bytes from where the cursor stands */
+inline decode_execution_summary_message(execution_summary_message_record) {
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.security_id[execution_summary55_message_at] == execution_summary55_message_written.security_id[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.security_id[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 2 -> assert(execution_summary55_message_read.offset_8_padding_2[execution_summary55_message_at] == execution_summary55_message_written.offset_8_padding_2[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 2 -> execution_summary_message_record.offset_8_padding_2[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  assert(execution_summary55_message_read.aggressor_side == execution_summary55_message_written.aggressor_side);
-  assert(execution_summary55_message_read.offset_11_padding_1 == execution_summary55_message_written.offset_11_padding_1);
-  execution_summary55_message_at = 0;
+  execution_summary_message_record.aggressor_side = wire[at]; at = at + 1;
+  execution_summary_message_record.offset_11_padding_1 = wire[at]; at = at + 1;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.last_px[execution_summary55_message_at] == execution_summary55_message_written.last_px[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.last_px[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.fill_qty[execution_summary55_message_at] == execution_summary55_message_written.fill_qty[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.fill_qty[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.traded_hidden_qty[execution_summary55_message_at] == execution_summary55_message_written.traded_hidden_qty[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.traded_hidden_qty[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.cxl_qty[execution_summary55_message_at] == execution_summary55_message_written.cxl_qty[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.cxl_qty[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.aggressor_time[execution_summary55_message_at] == execution_summary55_message_written.aggressor_time[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.aggressor_time[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 4 -> assert(execution_summary55_message_read.rpt_seq[execution_summary55_message_at] == execution_summary55_message_written.rpt_seq[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 4 -> execution_summary_message_record.rpt_seq[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
-  execution_summary55_message_at = 0;
+  execution_summary_message_at = 0;
   do
-  :: execution_summary55_message_at < 8 -> assert(execution_summary55_message_read.transact_time[execution_summary55_message_at] == execution_summary55_message_written.transact_time[execution_summary55_message_at]); execution_summary55_message_at = execution_summary55_message_at + 1
+  :: execution_summary_message_at < 8 -> execution_summary_message_record.transact_time[execution_summary_message_at] = wire[at]; at = at + 1; execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Execution Summary Message is what was written, byte for byte */
+inline equal_execution_summary_message(execution_summary_message_read, execution_summary_message_written) {
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.security_id[execution_summary_message_at] == execution_summary_message_written.security_id[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 2 -> assert(execution_summary_message_read.offset_8_padding_2[execution_summary_message_at] == execution_summary_message_written.offset_8_padding_2[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  assert(execution_summary_message_read.aggressor_side == execution_summary_message_written.aggressor_side);
+  assert(execution_summary_message_read.offset_11_padding_1 == execution_summary_message_written.offset_11_padding_1);
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.last_px[execution_summary_message_at] == execution_summary_message_written.last_px[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.fill_qty[execution_summary_message_at] == execution_summary_message_written.fill_qty[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.traded_hidden_qty[execution_summary_message_at] == execution_summary_message_written.traded_hidden_qty[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.cxl_qty[execution_summary_message_at] == execution_summary_message_written.cxl_qty[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.aggressor_time[execution_summary_message_at] == execution_summary_message_written.aggressor_time[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 4 -> assert(execution_summary_message_read.rpt_seq[execution_summary_message_at] == execution_summary_message_written.rpt_seq[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
+  :: else -> break
+  od;
+  execution_summary_message_at = 0;
+  do
+  :: execution_summary_message_at < 8 -> assert(execution_summary_message_read.transact_time[execution_summary_message_at] == execution_summary_message_written.transact_time[execution_summary_message_at]); execution_summary_message_at = execution_summary_message_at + 1
   :: else -> break
   od;
   skip
@@ -1422,10 +1422,10 @@ proctype check_group_size_encoding() {
   }
 }
 
-/* Snapshot Full Refresh Header 30 Message: encoded, read back, and compared */
-proctype check_snapshot_full_refresh_header30_message() {
-  SnapshotFullRefreshHeader30Message snapshot_full_refresh_header30_message_sent;
-  SnapshotFullRefreshHeader30Message snapshot_full_refresh_header30_message_got;
+/* Snapshot Full Refresh Header Message: encoded, read back, and compared */
+proctype check_snapshot_full_refresh_header_message() {
+  SnapshotFullRefreshHeaderMessage snapshot_full_refresh_header_message_sent;
+  SnapshotFullRefreshHeaderMessage snapshot_full_refresh_header_message_got;
   int pattern;
 
   if
@@ -1436,27 +1436,27 @@ proctype check_snapshot_full_refresh_header30_message() {
   fi;
 
   if
-  :: pattern == 0 -> fill_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_sent, 0)
-  :: pattern == 1 -> fill_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_sent, 32)
-  :: pattern == 2 -> fill_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_sent, 255)
-  :: else -> ramp_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_sent, 0)
+  :: pattern == 0 -> fill_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_sent, 0)
+  :: pattern == 1 -> fill_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_sent, 32)
+  :: pattern == 2 -> fill_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_sent, 255)
+  :: else -> ramp_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_sent);
+    encode_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_sent);
     assert(at == 34);
     at = 0;
-    decode_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_got);
+    decode_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_got);
     assert(at == 34);
-    equal_snapshot_full_refresh_header30_message(snapshot_full_refresh_header30_message_got, snapshot_full_refresh_header30_message_sent)
+    equal_snapshot_full_refresh_header_message(snapshot_full_refresh_header_message_got, snapshot_full_refresh_header_message_sent)
   }
 }
 
-/* Execution Summary 55 Message: encoded, read back, and compared */
-proctype check_execution_summary55_message() {
-  ExecutionSummary55Message execution_summary55_message_sent;
-  ExecutionSummary55Message execution_summary55_message_got;
+/* Execution Summary Message: encoded, read back, and compared */
+proctype check_execution_summary_message() {
+  ExecutionSummaryMessage execution_summary_message_sent;
+  ExecutionSummaryMessage execution_summary_message_got;
   int pattern;
 
   if
@@ -1467,20 +1467,20 @@ proctype check_execution_summary55_message() {
   fi;
 
   if
-  :: pattern == 0 -> fill_execution_summary55_message(execution_summary55_message_sent, 0)
-  :: pattern == 1 -> fill_execution_summary55_message(execution_summary55_message_sent, 32)
-  :: pattern == 2 -> fill_execution_summary55_message(execution_summary55_message_sent, 255)
-  :: else -> ramp_execution_summary55_message(execution_summary55_message_sent, 0)
+  :: pattern == 0 -> fill_execution_summary_message(execution_summary_message_sent, 0)
+  :: pattern == 1 -> fill_execution_summary_message(execution_summary_message_sent, 32)
+  :: pattern == 2 -> fill_execution_summary_message(execution_summary_message_sent, 255)
+  :: else -> ramp_execution_summary_message(execution_summary_message_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_execution_summary55_message(execution_summary55_message_sent);
+    encode_execution_summary_message(execution_summary_message_sent);
     assert(at == 64);
     at = 0;
-    decode_execution_summary55_message(execution_summary55_message_got);
+    decode_execution_summary_message(execution_summary_message_got);
     assert(at == 64);
-    equal_execution_summary55_message(execution_summary55_message_got, execution_summary55_message_sent)
+    equal_execution_summary_message(execution_summary_message_got, execution_summary_message_sent)
   }
 }
 
@@ -1494,7 +1494,7 @@ init {
   :: run check_maturity_month_year()
   :: run check_contract_settl_month()
   :: run check_group_size_encoding()
-  :: run check_snapshot_full_refresh_header30_message()
-  :: run check_execution_summary55_message()
+  :: run check_snapshot_full_refresh_header_message()
+  :: run check_execution_summary_message()
   fi
 }

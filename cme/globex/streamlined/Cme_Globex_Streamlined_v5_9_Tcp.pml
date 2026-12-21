@@ -1743,133 +1743,133 @@ inline equal_leg_contract_multiplier(leg_contract_multiplier_read, leg_contract_
   skip
 }
 
-/* ---- P V 01: 9 bytes --------------------------------------------------------- */
+/* ---- Pv 01: 9 bytes ---------------------------------------------------------- */
 
 /* Number of entries in Market Data message. */
-typedef PV01 {
+typedef Pv01 {
   byte mantissa[8];
   byte exponent_optional
 };
 
-int p_v01_at;
+int pv01_at;
 
-/* every byte of P V 01 set to one value */
-inline fill_p_v01(p_v01_record, p_v01_value) {
-  p_v01_at = 0;
+/* every byte of Pv 01 set to one value */
+inline fill_pv01(pv01_record, pv01_value) {
+  pv01_at = 0;
   do
-  :: p_v01_at < 8 -> p_v01_record.mantissa[p_v01_at] = p_v01_value; p_v01_at = p_v01_at + 1
+  :: pv01_at < 8 -> pv01_record.mantissa[pv01_at] = pv01_value; pv01_at = pv01_at + 1
   :: else -> break
   od;
-  p_v01_record.exponent_optional = p_v01_value;
+  pv01_record.exponent_optional = pv01_value;
   skip
 }
 
-/* each byte of P V 01 set to where it lies, so a field read out of place says so */
-inline ramp_p_v01(p_v01_record, p_v01_base) {
-  p_v01_at = 0;
+/* each byte of Pv 01 set to where it lies, so a field read out of place says so */
+inline ramp_pv01(pv01_record, pv01_base) {
+  pv01_at = 0;
   do
-  :: p_v01_at < 8 -> p_v01_record.mantissa[p_v01_at] = (p_v01_base + 0 + p_v01_at + 1) % 256; p_v01_at = p_v01_at + 1
+  :: pv01_at < 8 -> pv01_record.mantissa[pv01_at] = (pv01_base + 0 + pv01_at + 1) % 256; pv01_at = pv01_at + 1
   :: else -> break
   od;
-  p_v01_record.exponent_optional = (p_v01_base + 8 + 1) % 256;
+  pv01_record.exponent_optional = (pv01_base + 8 + 1) % 256;
   skip
 }
 
-/* P V 01 to the wire, 9 bytes from where the cursor stands */
-inline encode_p_v01(p_v01_record) {
-  p_v01_at = 0;
+/* Pv 01 to the wire, 9 bytes from where the cursor stands */
+inline encode_pv01(pv01_record) {
+  pv01_at = 0;
   do
-  :: p_v01_at < 8 -> wire[at] = p_v01_record.mantissa[p_v01_at]; at = at + 1; p_v01_at = p_v01_at + 1
+  :: pv01_at < 8 -> wire[at] = pv01_record.mantissa[pv01_at]; at = at + 1; pv01_at = pv01_at + 1
   :: else -> break
   od;
-  wire[at] = p_v01_record.exponent_optional; at = at + 1;
+  wire[at] = pv01_record.exponent_optional; at = at + 1;
   skip
 }
 
-/* P V 01 off the wire, 9 bytes from where the cursor stands */
-inline decode_p_v01(p_v01_record) {
-  p_v01_at = 0;
+/* Pv 01 off the wire, 9 bytes from where the cursor stands */
+inline decode_pv01(pv01_record) {
+  pv01_at = 0;
   do
-  :: p_v01_at < 8 -> p_v01_record.mantissa[p_v01_at] = wire[at]; at = at + 1; p_v01_at = p_v01_at + 1
+  :: pv01_at < 8 -> pv01_record.mantissa[pv01_at] = wire[at]; at = at + 1; pv01_at = pv01_at + 1
   :: else -> break
   od;
-  p_v01_record.exponent_optional = wire[at]; at = at + 1;
+  pv01_record.exponent_optional = wire[at]; at = at + 1;
   skip
 }
 
-/* what was read of P V 01 is what was written, byte for byte */
-inline equal_p_v01(p_v01_read, p_v01_written) {
-  p_v01_at = 0;
+/* what was read of Pv 01 is what was written, byte for byte */
+inline equal_pv01(pv01_read, pv01_written) {
+  pv01_at = 0;
   do
-  :: p_v01_at < 8 -> assert(p_v01_read.mantissa[p_v01_at] == p_v01_written.mantissa[p_v01_at]); p_v01_at = p_v01_at + 1
+  :: pv01_at < 8 -> assert(pv01_read.mantissa[pv01_at] == pv01_written.mantissa[pv01_at]); pv01_at = pv01_at + 1
   :: else -> break
   od;
-  assert(p_v01_read.exponent_optional == p_v01_written.exponent_optional);
+  assert(pv01_read.exponent_optional == pv01_written.exponent_optional);
   skip
 }
 
-/* ---- D V 01: 9 bytes --------------------------------------------------------- */
+/* ---- Dv 01: 9 bytes ---------------------------------------------------------- */
 
 /* Number of entries in Market Data message. */
-typedef DV01 {
+typedef Dv01 {
   byte mantissa[8];
   byte exponent_optional
 };
 
-int d_v01_at;
+int dv01_at;
 
-/* every byte of D V 01 set to one value */
-inline fill_d_v01(d_v01_record, d_v01_value) {
-  d_v01_at = 0;
+/* every byte of Dv 01 set to one value */
+inline fill_dv01(dv01_record, dv01_value) {
+  dv01_at = 0;
   do
-  :: d_v01_at < 8 -> d_v01_record.mantissa[d_v01_at] = d_v01_value; d_v01_at = d_v01_at + 1
+  :: dv01_at < 8 -> dv01_record.mantissa[dv01_at] = dv01_value; dv01_at = dv01_at + 1
   :: else -> break
   od;
-  d_v01_record.exponent_optional = d_v01_value;
+  dv01_record.exponent_optional = dv01_value;
   skip
 }
 
-/* each byte of D V 01 set to where it lies, so a field read out of place says so */
-inline ramp_d_v01(d_v01_record, d_v01_base) {
-  d_v01_at = 0;
+/* each byte of Dv 01 set to where it lies, so a field read out of place says so */
+inline ramp_dv01(dv01_record, dv01_base) {
+  dv01_at = 0;
   do
-  :: d_v01_at < 8 -> d_v01_record.mantissa[d_v01_at] = (d_v01_base + 0 + d_v01_at + 1) % 256; d_v01_at = d_v01_at + 1
+  :: dv01_at < 8 -> dv01_record.mantissa[dv01_at] = (dv01_base + 0 + dv01_at + 1) % 256; dv01_at = dv01_at + 1
   :: else -> break
   od;
-  d_v01_record.exponent_optional = (d_v01_base + 8 + 1) % 256;
+  dv01_record.exponent_optional = (dv01_base + 8 + 1) % 256;
   skip
 }
 
-/* D V 01 to the wire, 9 bytes from where the cursor stands */
-inline encode_d_v01(d_v01_record) {
-  d_v01_at = 0;
+/* Dv 01 to the wire, 9 bytes from where the cursor stands */
+inline encode_dv01(dv01_record) {
+  dv01_at = 0;
   do
-  :: d_v01_at < 8 -> wire[at] = d_v01_record.mantissa[d_v01_at]; at = at + 1; d_v01_at = d_v01_at + 1
+  :: dv01_at < 8 -> wire[at] = dv01_record.mantissa[dv01_at]; at = at + 1; dv01_at = dv01_at + 1
   :: else -> break
   od;
-  wire[at] = d_v01_record.exponent_optional; at = at + 1;
+  wire[at] = dv01_record.exponent_optional; at = at + 1;
   skip
 }
 
-/* D V 01 off the wire, 9 bytes from where the cursor stands */
-inline decode_d_v01(d_v01_record) {
-  d_v01_at = 0;
+/* Dv 01 off the wire, 9 bytes from where the cursor stands */
+inline decode_dv01(dv01_record) {
+  dv01_at = 0;
   do
-  :: d_v01_at < 8 -> d_v01_record.mantissa[d_v01_at] = wire[at]; at = at + 1; d_v01_at = d_v01_at + 1
+  :: dv01_at < 8 -> dv01_record.mantissa[dv01_at] = wire[at]; at = at + 1; dv01_at = dv01_at + 1
   :: else -> break
   od;
-  d_v01_record.exponent_optional = wire[at]; at = at + 1;
+  dv01_record.exponent_optional = wire[at]; at = at + 1;
   skip
 }
 
-/* what was read of D V 01 is what was written, byte for byte */
-inline equal_d_v01(d_v01_read, d_v01_written) {
-  d_v01_at = 0;
+/* what was read of Dv 01 is what was written, byte for byte */
+inline equal_dv01(dv01_read, dv01_written) {
+  dv01_at = 0;
   do
-  :: d_v01_at < 8 -> assert(d_v01_read.mantissa[d_v01_at] == d_v01_written.mantissa[d_v01_at]); d_v01_at = d_v01_at + 1
+  :: dv01_at < 8 -> assert(dv01_read.mantissa[dv01_at] == dv01_written.mantissa[dv01_at]); dv01_at = dv01_at + 1
   :: else -> break
   od;
-  assert(d_v01_read.exponent_optional == d_v01_written.exponent_optional);
+  assert(dv01_read.exponent_optional == dv01_written.exponent_optional);
   skip
 }
 
@@ -4136,10 +4136,10 @@ proctype check_leg_contract_multiplier() {
   }
 }
 
-/* P V 01: encoded, read back, and compared */
-proctype check_p_v01() {
-  PV01 p_v01_sent;
-  PV01 p_v01_got;
+/* Pv 01: encoded, read back, and compared */
+proctype check_pv01() {
+  Pv01 pv01_sent;
+  Pv01 pv01_got;
   int pattern;
 
   if
@@ -4150,27 +4150,27 @@ proctype check_p_v01() {
   fi;
 
   if
-  :: pattern == 0 -> fill_p_v01(p_v01_sent, 0)
-  :: pattern == 1 -> fill_p_v01(p_v01_sent, 32)
-  :: pattern == 2 -> fill_p_v01(p_v01_sent, 255)
-  :: else -> ramp_p_v01(p_v01_sent, 0)
+  :: pattern == 0 -> fill_pv01(pv01_sent, 0)
+  :: pattern == 1 -> fill_pv01(pv01_sent, 32)
+  :: pattern == 2 -> fill_pv01(pv01_sent, 255)
+  :: else -> ramp_pv01(pv01_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_p_v01(p_v01_sent);
+    encode_pv01(pv01_sent);
     assert(at == 9);
     at = 0;
-    decode_p_v01(p_v01_got);
+    decode_pv01(pv01_got);
     assert(at == 9);
-    equal_p_v01(p_v01_got, p_v01_sent)
+    equal_pv01(pv01_got, pv01_sent)
   }
 }
 
-/* D V 01: encoded, read back, and compared */
-proctype check_d_v01() {
-  DV01 d_v01_sent;
-  DV01 d_v01_got;
+/* Dv 01: encoded, read back, and compared */
+proctype check_dv01() {
+  Dv01 dv01_sent;
+  Dv01 dv01_got;
   int pattern;
 
   if
@@ -4181,20 +4181,20 @@ proctype check_d_v01() {
   fi;
 
   if
-  :: pattern == 0 -> fill_d_v01(d_v01_sent, 0)
-  :: pattern == 1 -> fill_d_v01(d_v01_sent, 32)
-  :: pattern == 2 -> fill_d_v01(d_v01_sent, 255)
-  :: else -> ramp_d_v01(d_v01_sent, 0)
+  :: pattern == 0 -> fill_dv01(dv01_sent, 0)
+  :: pattern == 1 -> fill_dv01(dv01_sent, 32)
+  :: pattern == 2 -> fill_dv01(dv01_sent, 255)
+  :: else -> ramp_dv01(dv01_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_d_v01(d_v01_sent);
+    encode_dv01(dv01_sent);
     assert(at == 9);
     at = 0;
-    decode_d_v01(d_v01_got);
+    decode_dv01(dv01_got);
     assert(at == 9);
-    equal_d_v01(d_v01_got, d_v01_sent)
+    equal_dv01(dv01_got, dv01_sent)
   }
 }
 
@@ -4908,8 +4908,8 @@ init {
   :: run check_next_floating_payment_amount()
   :: run check_previous_eris_pai()
   :: run check_leg_contract_multiplier()
-  :: run check_p_v01()
-  :: run check_d_v01()
+  :: run check_pv01()
+  :: run check_dv01()
   :: run check_settlement_npv()
   :: run check_final_settlement_futures_price()
   :: run check_maturity_month_year()

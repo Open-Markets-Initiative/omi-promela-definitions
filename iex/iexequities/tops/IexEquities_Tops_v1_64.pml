@@ -720,97 +720,6 @@ inline equal_short_sale_price_test_status_message(short_sale_price_test_status_m
   skip
 }
 
-/* ---- Security Event Message: 17 bytes ---------------------------------------- */
-
-/* The Security Event Message is used to indicate events that apply to a security */
-typedef SecurityEventMessage {
-  byte security_event;
-  byte timestamp[8];
-  byte symbol[8]
-};
-
-int security_event_message_at;
-
-/* every byte of Security Event Message set to one value */
-inline fill_security_event_message(security_event_message_record, security_event_message_value) {
-  security_event_message_record.security_event = security_event_message_value;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.timestamp[security_event_message_at] = security_event_message_value; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.symbol[security_event_message_at] = security_event_message_value; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* each byte of Security Event Message set to where it lies, so a field read out of place says so */
-inline ramp_security_event_message(security_event_message_record, security_event_message_base) {
-  security_event_message_record.security_event = (security_event_message_base + 0 + 1) % 256;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.timestamp[security_event_message_at] = (security_event_message_base + 1 + security_event_message_at + 1) % 256; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.symbol[security_event_message_at] = (security_event_message_base + 9 + security_event_message_at + 1) % 256; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Security Event Message to the wire, 17 bytes from where the cursor stands */
-inline encode_security_event_message(security_event_message_record) {
-  wire[at] = security_event_message_record.security_event; at = at + 1;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> wire[at] = security_event_message_record.timestamp[security_event_message_at]; at = at + 1; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> wire[at] = security_event_message_record.symbol[security_event_message_at]; at = at + 1; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Security Event Message off the wire, 17 bytes from where the cursor stands */
-inline decode_security_event_message(security_event_message_record) {
-  security_event_message_record.security_event = wire[at]; at = at + 1;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.timestamp[security_event_message_at] = wire[at]; at = at + 1; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> security_event_message_record.symbol[security_event_message_at] = wire[at]; at = at + 1; security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* what was read of Security Event Message is what was written, byte for byte */
-inline equal_security_event_message(security_event_message_read, security_event_message_written) {
-  assert(security_event_message_read.security_event == security_event_message_written.security_event);
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> assert(security_event_message_read.timestamp[security_event_message_at] == security_event_message_written.timestamp[security_event_message_at]); security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  security_event_message_at = 0;
-  do
-  :: security_event_message_at < 8 -> assert(security_event_message_read.symbol[security_event_message_at] == security_event_message_written.symbol[security_event_message_at]); security_event_message_at = security_event_message_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
 /* ---- Official Price Message: 25 bytes ---------------------------------------- */
 
 /* Official Price Messages are sent for each IEX-listed security to indicate the IEX Official Opening Price and IEX Official Closing Price. */
@@ -1453,37 +1362,6 @@ proctype check_short_sale_price_test_status_message() {
   }
 }
 
-/* Security Event Message: encoded, read back, and compared */
-proctype check_security_event_message() {
-  SecurityEventMessage security_event_message_sent;
-  SecurityEventMessage security_event_message_got;
-  int pattern;
-
-  if
-  :: pattern = 0
-  :: pattern = 1
-  :: pattern = 2
-  :: pattern = 3
-  fi;
-
-  if
-  :: pattern == 0 -> fill_security_event_message(security_event_message_sent, 0)
-  :: pattern == 1 -> fill_security_event_message(security_event_message_sent, 32)
-  :: pattern == 2 -> fill_security_event_message(security_event_message_sent, 255)
-  :: else -> ramp_security_event_message(security_event_message_sent, 0)
-  fi;
-
-  atomic {
-    at = 0;
-    encode_security_event_message(security_event_message_sent);
-    assert(at == 17);
-    at = 0;
-    decode_security_event_message(security_event_message_got);
-    assert(at == 17);
-    equal_security_event_message(security_event_message_got, security_event_message_sent)
-  }
-}
-
 /* Official Price Message: encoded, read back, and compared */
 proctype check_official_price_message() {
   OfficialPriceMessage official_price_message_sent;
@@ -1555,7 +1433,6 @@ init {
   :: run check_trading_status_message()
   :: run check_operational_halt_status_message()
   :: run check_short_sale_price_test_status_message()
-  :: run check_security_event_message()
   :: run check_official_price_message()
   :: run check_auction_information_message()
   fi

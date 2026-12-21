@@ -3606,11 +3606,11 @@ typedef OrderMassCancelRequestMessage {
   byte side_optional;
   byte symbol_optional[4];
   byte cl_ord_id[8];
-  byte market_type_i_d_optional[4];
+  byte market_type_id_optional[4];
   byte price_optional[8];
   byte mass_cancel_request_type;
   byte time_in_force_optional;
-  byte on_behalf_of_sub_i_d_optional[41]
+  byte on_behalf_of_sub_id_optional[41]
 };
 
 int order_mass_cancel_request_message_at;
@@ -3636,7 +3636,7 @@ inline fill_order_mass_cancel_request_message(order_mass_cancel_request_message_
   od;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_i_d_optional[order_mass_cancel_request_message_at] = order_mass_cancel_request_message_value; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_id_optional[order_mass_cancel_request_message_at] = order_mass_cancel_request_message_value; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_request_message_at = 0;
@@ -3648,7 +3648,7 @@ inline fill_order_mass_cancel_request_message(order_mass_cancel_request_message_
   order_mass_cancel_request_message_record.time_in_force_optional = order_mass_cancel_request_message_value;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at] = order_mass_cancel_request_message_value; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at] = order_mass_cancel_request_message_value; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   skip
@@ -3675,7 +3675,7 @@ inline ramp_order_mass_cancel_request_message(order_mass_cancel_request_message_
   od;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_i_d_optional[order_mass_cancel_request_message_at] = (order_mass_cancel_request_message_base + 34 + order_mass_cancel_request_message_at + 1) % 256; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_id_optional[order_mass_cancel_request_message_at] = (order_mass_cancel_request_message_base + 34 + order_mass_cancel_request_message_at + 1) % 256; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_request_message_at = 0;
@@ -3687,7 +3687,7 @@ inline ramp_order_mass_cancel_request_message(order_mass_cancel_request_message_
   order_mass_cancel_request_message_record.time_in_force_optional = (order_mass_cancel_request_message_base + 47 + 1) % 256;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at] = (order_mass_cancel_request_message_base + 48 + order_mass_cancel_request_message_at + 1) % 256; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at] = (order_mass_cancel_request_message_base + 48 + order_mass_cancel_request_message_at + 1) % 256; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   skip
@@ -3714,7 +3714,7 @@ inline encode_order_mass_cancel_request_message(order_mass_cancel_request_messag
   od;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 4 -> wire[at] = order_mass_cancel_request_message_record.market_type_i_d_optional[order_mass_cancel_request_message_at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 4 -> wire[at] = order_mass_cancel_request_message_record.market_type_id_optional[order_mass_cancel_request_message_at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_request_message_at = 0;
@@ -3726,7 +3726,7 @@ inline encode_order_mass_cancel_request_message(order_mass_cancel_request_messag
   wire[at] = order_mass_cancel_request_message_record.time_in_force_optional; at = at + 1;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 41 -> wire[at] = order_mass_cancel_request_message_record.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 41 -> wire[at] = order_mass_cancel_request_message_record.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   skip
@@ -3753,7 +3753,7 @@ inline decode_order_mass_cancel_request_message(order_mass_cancel_request_messag
   od;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_i_d_optional[order_mass_cancel_request_message_at] = wire[at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 4 -> order_mass_cancel_request_message_record.market_type_id_optional[order_mass_cancel_request_message_at] = wire[at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_request_message_at = 0;
@@ -3765,7 +3765,7 @@ inline decode_order_mass_cancel_request_message(order_mass_cancel_request_messag
   order_mass_cancel_request_message_record.time_in_force_optional = wire[at]; at = at + 1;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at] = wire[at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 41 -> order_mass_cancel_request_message_record.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at] = wire[at]; at = at + 1; order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   skip
@@ -3792,7 +3792,7 @@ inline equal_order_mass_cancel_request_message(order_mass_cancel_request_message
   od;
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 4 -> assert(order_mass_cancel_request_message_read.market_type_i_d_optional[order_mass_cancel_request_message_at] == order_mass_cancel_request_message_written.market_type_i_d_optional[order_mass_cancel_request_message_at]); order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 4 -> assert(order_mass_cancel_request_message_read.market_type_id_optional[order_mass_cancel_request_message_at] == order_mass_cancel_request_message_written.market_type_id_optional[order_mass_cancel_request_message_at]); order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_request_message_at = 0;
@@ -3804,7 +3804,7 @@ inline equal_order_mass_cancel_request_message(order_mass_cancel_request_message
   assert(order_mass_cancel_request_message_read.time_in_force_optional == order_mass_cancel_request_message_written.time_in_force_optional);
   order_mass_cancel_request_message_at = 0;
   do
-  :: order_mass_cancel_request_message_at < 41 -> assert(order_mass_cancel_request_message_read.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at] == order_mass_cancel_request_message_written.on_behalf_of_sub_i_d_optional[order_mass_cancel_request_message_at]); order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
+  :: order_mass_cancel_request_message_at < 41 -> assert(order_mass_cancel_request_message_read.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at] == order_mass_cancel_request_message_written.on_behalf_of_sub_id_optional[order_mass_cancel_request_message_at]); order_mass_cancel_request_message_at = order_mass_cancel_request_message_at + 1
   :: else -> break
   od;
   skip
@@ -3819,7 +3819,7 @@ typedef SecurityDefinitionRequestCreateFlexMessage {
   byte market_type_id[4];
   byte security_type;
   byte maturity_date[2];
-  byte product_i_d_optional[4];
+  byte product_id_optional[4];
   byte symbol_optional[4];
   byte strike_price[8]
 };
@@ -3847,7 +3847,7 @@ inline fill_security_definition_request_create_flex_message(security_definition_
   od;
   security_definition_request_create_flex_message_at = 0;
   do
-  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_i_d_optional[security_definition_request_create_flex_message_at] = security_definition_request_create_flex_message_value; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
+  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_id_optional[security_definition_request_create_flex_message_at] = security_definition_request_create_flex_message_value; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
   :: else -> break
   od;
   security_definition_request_create_flex_message_at = 0;
@@ -3884,7 +3884,7 @@ inline ramp_security_definition_request_create_flex_message(security_definition_
   od;
   security_definition_request_create_flex_message_at = 0;
   do
-  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_i_d_optional[security_definition_request_create_flex_message_at] = (security_definition_request_create_flex_message_base + 12 + security_definition_request_create_flex_message_at + 1) % 256; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
+  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_id_optional[security_definition_request_create_flex_message_at] = (security_definition_request_create_flex_message_base + 12 + security_definition_request_create_flex_message_at + 1) % 256; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
   :: else -> break
   od;
   security_definition_request_create_flex_message_at = 0;
@@ -3921,7 +3921,7 @@ inline encode_security_definition_request_create_flex_message(security_definitio
   od;
   security_definition_request_create_flex_message_at = 0;
   do
-  :: security_definition_request_create_flex_message_at < 4 -> wire[at] = security_definition_request_create_flex_message_record.product_i_d_optional[security_definition_request_create_flex_message_at]; at = at + 1; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
+  :: security_definition_request_create_flex_message_at < 4 -> wire[at] = security_definition_request_create_flex_message_record.product_id_optional[security_definition_request_create_flex_message_at]; at = at + 1; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
   :: else -> break
   od;
   security_definition_request_create_flex_message_at = 0;
@@ -3958,7 +3958,7 @@ inline decode_security_definition_request_create_flex_message(security_definitio
   od;
   security_definition_request_create_flex_message_at = 0;
   do
-  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_i_d_optional[security_definition_request_create_flex_message_at] = wire[at]; at = at + 1; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
+  :: security_definition_request_create_flex_message_at < 4 -> security_definition_request_create_flex_message_record.product_id_optional[security_definition_request_create_flex_message_at] = wire[at]; at = at + 1; security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
   :: else -> break
   od;
   security_definition_request_create_flex_message_at = 0;
@@ -3995,7 +3995,7 @@ inline equal_security_definition_request_create_flex_message(security_definition
   od;
   security_definition_request_create_flex_message_at = 0;
   do
-  :: security_definition_request_create_flex_message_at < 4 -> assert(security_definition_request_create_flex_message_read.product_i_d_optional[security_definition_request_create_flex_message_at] == security_definition_request_create_flex_message_written.product_i_d_optional[security_definition_request_create_flex_message_at]); security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
+  :: security_definition_request_create_flex_message_at < 4 -> assert(security_definition_request_create_flex_message_read.product_id_optional[security_definition_request_create_flex_message_at] == security_definition_request_create_flex_message_written.product_id_optional[security_definition_request_create_flex_message_at]); security_definition_request_create_flex_message_at = security_definition_request_create_flex_message_at + 1
   :: else -> break
   od;
   security_definition_request_create_flex_message_at = 0;
@@ -4011,112 +4011,112 @@ inline equal_security_definition_request_create_flex_message(security_definition
   skip
 }
 
-/* ---- Exec I D order Exec Id: 20 bytes ---------------------------------------- */
+/* ---- Exec Id order Exec Id: 20 bytes ----------------------------------------- */
 
 /* ExecutionReport_NewMessage */
-typedef ExecIDOrderExecId {
+typedef ExecIdOrderExecId {
   byte system_id[8];
   byte system_sequence_id[4];
   byte transact_time_utc_timestamp[8]
 };
 
-int exec_i_d_order_exec_id_at;
+int exec_id_order_exec_id_at;
 
-/* every byte of Exec I D order Exec Id set to one value */
-inline fill_exec_i_d_order_exec_id(exec_i_d_order_exec_id_record, exec_i_d_order_exec_id_value) {
-  exec_i_d_order_exec_id_at = 0;
+/* every byte of Exec Id order Exec Id set to one value */
+inline fill_exec_id_order_exec_id(exec_id_order_exec_id_record, exec_id_order_exec_id_value) {
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.system_id[exec_i_d_order_exec_id_at] = exec_i_d_order_exec_id_value; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.system_id[exec_id_order_exec_id_at] = exec_id_order_exec_id_value; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 4 -> exec_i_d_order_exec_id_record.system_sequence_id[exec_i_d_order_exec_id_at] = exec_i_d_order_exec_id_value; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 4 -> exec_id_order_exec_id_record.system_sequence_id[exec_id_order_exec_id_at] = exec_id_order_exec_id_value; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.transact_time_utc_timestamp[exec_i_d_order_exec_id_at] = exec_i_d_order_exec_id_value; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.transact_time_utc_timestamp[exec_id_order_exec_id_at] = exec_id_order_exec_id_value; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* each byte of Exec I D order Exec Id set to where it lies, so a field read out of place says so */
-inline ramp_exec_i_d_order_exec_id(exec_i_d_order_exec_id_record, exec_i_d_order_exec_id_base) {
-  exec_i_d_order_exec_id_at = 0;
+/* each byte of Exec Id order Exec Id set to where it lies, so a field read out of place says so */
+inline ramp_exec_id_order_exec_id(exec_id_order_exec_id_record, exec_id_order_exec_id_base) {
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.system_id[exec_i_d_order_exec_id_at] = (exec_i_d_order_exec_id_base + 0 + exec_i_d_order_exec_id_at + 1) % 256; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.system_id[exec_id_order_exec_id_at] = (exec_id_order_exec_id_base + 0 + exec_id_order_exec_id_at + 1) % 256; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 4 -> exec_i_d_order_exec_id_record.system_sequence_id[exec_i_d_order_exec_id_at] = (exec_i_d_order_exec_id_base + 8 + exec_i_d_order_exec_id_at + 1) % 256; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 4 -> exec_id_order_exec_id_record.system_sequence_id[exec_id_order_exec_id_at] = (exec_id_order_exec_id_base + 8 + exec_id_order_exec_id_at + 1) % 256; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.transact_time_utc_timestamp[exec_i_d_order_exec_id_at] = (exec_i_d_order_exec_id_base + 12 + exec_i_d_order_exec_id_at + 1) % 256; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
-  :: else -> break
-  od;
-  skip
-}
-
-/* Exec I D order Exec Id to the wire, 20 bytes from where the cursor stands */
-inline encode_exec_i_d_order_exec_id(exec_i_d_order_exec_id_record) {
-  exec_i_d_order_exec_id_at = 0;
-  do
-  :: exec_i_d_order_exec_id_at < 8 -> wire[at] = exec_i_d_order_exec_id_record.system_id[exec_i_d_order_exec_id_at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
-  :: else -> break
-  od;
-  exec_i_d_order_exec_id_at = 0;
-  do
-  :: exec_i_d_order_exec_id_at < 4 -> wire[at] = exec_i_d_order_exec_id_record.system_sequence_id[exec_i_d_order_exec_id_at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
-  :: else -> break
-  od;
-  exec_i_d_order_exec_id_at = 0;
-  do
-  :: exec_i_d_order_exec_id_at < 8 -> wire[at] = exec_i_d_order_exec_id_record.transact_time_utc_timestamp[exec_i_d_order_exec_id_at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.transact_time_utc_timestamp[exec_id_order_exec_id_at] = (exec_id_order_exec_id_base + 12 + exec_id_order_exec_id_at + 1) % 256; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* Exec I D order Exec Id off the wire, 20 bytes from where the cursor stands */
-inline decode_exec_i_d_order_exec_id(exec_i_d_order_exec_id_record) {
-  exec_i_d_order_exec_id_at = 0;
+/* Exec Id order Exec Id to the wire, 20 bytes from where the cursor stands */
+inline encode_exec_id_order_exec_id(exec_id_order_exec_id_record) {
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.system_id[exec_i_d_order_exec_id_at] = wire[at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> wire[at] = exec_id_order_exec_id_record.system_id[exec_id_order_exec_id_at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 4 -> exec_i_d_order_exec_id_record.system_sequence_id[exec_i_d_order_exec_id_at] = wire[at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 4 -> wire[at] = exec_id_order_exec_id_record.system_sequence_id[exec_id_order_exec_id_at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> exec_i_d_order_exec_id_record.transact_time_utc_timestamp[exec_i_d_order_exec_id_at] = wire[at]; at = at + 1; exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> wire[at] = exec_id_order_exec_id_record.transact_time_utc_timestamp[exec_id_order_exec_id_at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
   skip
 }
 
-/* what was read of Exec I D order Exec Id is what was written, byte for byte */
-inline equal_exec_i_d_order_exec_id(exec_i_d_order_exec_id_read, exec_i_d_order_exec_id_written) {
-  exec_i_d_order_exec_id_at = 0;
+/* Exec Id order Exec Id off the wire, 20 bytes from where the cursor stands */
+inline decode_exec_id_order_exec_id(exec_id_order_exec_id_record) {
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> assert(exec_i_d_order_exec_id_read.system_id[exec_i_d_order_exec_id_at] == exec_i_d_order_exec_id_written.system_id[exec_i_d_order_exec_id_at]); exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.system_id[exec_id_order_exec_id_at] = wire[at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 4 -> assert(exec_i_d_order_exec_id_read.system_sequence_id[exec_i_d_order_exec_id_at] == exec_i_d_order_exec_id_written.system_sequence_id[exec_i_d_order_exec_id_at]); exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 4 -> exec_id_order_exec_id_record.system_sequence_id[exec_id_order_exec_id_at] = wire[at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
-  exec_i_d_order_exec_id_at = 0;
+  exec_id_order_exec_id_at = 0;
   do
-  :: exec_i_d_order_exec_id_at < 8 -> assert(exec_i_d_order_exec_id_read.transact_time_utc_timestamp[exec_i_d_order_exec_id_at] == exec_i_d_order_exec_id_written.transact_time_utc_timestamp[exec_i_d_order_exec_id_at]); exec_i_d_order_exec_id_at = exec_i_d_order_exec_id_at + 1
+  :: exec_id_order_exec_id_at < 8 -> exec_id_order_exec_id_record.transact_time_utc_timestamp[exec_id_order_exec_id_at] = wire[at]; at = at + 1; exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
+  :: else -> break
+  od;
+  skip
+}
+
+/* what was read of Exec Id order Exec Id is what was written, byte for byte */
+inline equal_exec_id_order_exec_id(exec_id_order_exec_id_read, exec_id_order_exec_id_written) {
+  exec_id_order_exec_id_at = 0;
+  do
+  :: exec_id_order_exec_id_at < 8 -> assert(exec_id_order_exec_id_read.system_id[exec_id_order_exec_id_at] == exec_id_order_exec_id_written.system_id[exec_id_order_exec_id_at]); exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
+  :: else -> break
+  od;
+  exec_id_order_exec_id_at = 0;
+  do
+  :: exec_id_order_exec_id_at < 4 -> assert(exec_id_order_exec_id_read.system_sequence_id[exec_id_order_exec_id_at] == exec_id_order_exec_id_written.system_sequence_id[exec_id_order_exec_id_at]); exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
+  :: else -> break
+  od;
+  exec_id_order_exec_id_at = 0;
+  do
+  :: exec_id_order_exec_id_at < 8 -> assert(exec_id_order_exec_id_read.transact_time_utc_timestamp[exec_id_order_exec_id_at] == exec_id_order_exec_id_written.transact_time_utc_timestamp[exec_id_order_exec_id_at]); exec_id_order_exec_id_at = exec_id_order_exec_id_at + 1
   :: else -> break
   od;
   skip
@@ -4212,7 +4212,7 @@ inline equal_orig_order_id(orig_order_id_read, orig_order_id_written) {
 /* ExecutionReport_NewMessage */
 typedef ExecutionReportNewMessage {
   byte originator_user_id[20];
-  ExecIDOrderExecId exec_i_d_order_exec_id;
+  ExecIdOrderExecId exec_id_order_exec_id;
   byte cl_ord_id[8];
   byte symbol[4];
   byte ord_type;
@@ -4235,7 +4235,7 @@ inline fill_execution_report_new_message(execution_report_new_message_record, ex
   :: execution_report_new_message_at < 20 -> execution_report_new_message_record.originator_user_id[execution_report_new_message_at] = execution_report_new_message_value; execution_report_new_message_at = execution_report_new_message_at + 1
   :: else -> break
   od;
-  fill_exec_i_d_order_exec_id(execution_report_new_message_record.exec_i_d_order_exec_id, execution_report_new_message_value);
+  fill_exec_id_order_exec_id(execution_report_new_message_record.exec_id_order_exec_id, execution_report_new_message_value);
   execution_report_new_message_at = 0;
   do
   :: execution_report_new_message_at < 8 -> execution_report_new_message_record.cl_ord_id[execution_report_new_message_at] = execution_report_new_message_value; execution_report_new_message_at = execution_report_new_message_at + 1
@@ -4285,7 +4285,7 @@ inline ramp_execution_report_new_message(execution_report_new_message_record, ex
   :: execution_report_new_message_at < 20 -> execution_report_new_message_record.originator_user_id[execution_report_new_message_at] = (execution_report_new_message_base + 0 + execution_report_new_message_at + 1) % 256; execution_report_new_message_at = execution_report_new_message_at + 1
   :: else -> break
   od;
-  ramp_exec_i_d_order_exec_id(execution_report_new_message_record.exec_i_d_order_exec_id, execution_report_new_message_base + 20);
+  ramp_exec_id_order_exec_id(execution_report_new_message_record.exec_id_order_exec_id, execution_report_new_message_base + 20);
   execution_report_new_message_at = 0;
   do
   :: execution_report_new_message_at < 8 -> execution_report_new_message_record.cl_ord_id[execution_report_new_message_at] = (execution_report_new_message_base + 40 + execution_report_new_message_at + 1) % 256; execution_report_new_message_at = execution_report_new_message_at + 1
@@ -4335,7 +4335,7 @@ inline encode_execution_report_new_message(execution_report_new_message_record) 
   :: execution_report_new_message_at < 20 -> wire[at] = execution_report_new_message_record.originator_user_id[execution_report_new_message_at]; at = at + 1; execution_report_new_message_at = execution_report_new_message_at + 1
   :: else -> break
   od;
-  encode_exec_i_d_order_exec_id(execution_report_new_message_record.exec_i_d_order_exec_id);
+  encode_exec_id_order_exec_id(execution_report_new_message_record.exec_id_order_exec_id);
   execution_report_new_message_at = 0;
   do
   :: execution_report_new_message_at < 8 -> wire[at] = execution_report_new_message_record.cl_ord_id[execution_report_new_message_at]; at = at + 1; execution_report_new_message_at = execution_report_new_message_at + 1
@@ -4385,7 +4385,7 @@ inline decode_execution_report_new_message(execution_report_new_message_record) 
   :: execution_report_new_message_at < 20 -> execution_report_new_message_record.originator_user_id[execution_report_new_message_at] = wire[at]; at = at + 1; execution_report_new_message_at = execution_report_new_message_at + 1
   :: else -> break
   od;
-  decode_exec_i_d_order_exec_id(execution_report_new_message_record.exec_i_d_order_exec_id);
+  decode_exec_id_order_exec_id(execution_report_new_message_record.exec_id_order_exec_id);
   execution_report_new_message_at = 0;
   do
   :: execution_report_new_message_at < 8 -> execution_report_new_message_record.cl_ord_id[execution_report_new_message_at] = wire[at]; at = at + 1; execution_report_new_message_at = execution_report_new_message_at + 1
@@ -4435,7 +4435,7 @@ inline equal_execution_report_new_message(execution_report_new_message_read, exe
   :: execution_report_new_message_at < 20 -> assert(execution_report_new_message_read.originator_user_id[execution_report_new_message_at] == execution_report_new_message_written.originator_user_id[execution_report_new_message_at]); execution_report_new_message_at = execution_report_new_message_at + 1
   :: else -> break
   od;
-  equal_exec_i_d_order_exec_id(execution_report_new_message_read.exec_i_d_order_exec_id, execution_report_new_message_written.exec_i_d_order_exec_id);
+  equal_exec_id_order_exec_id(execution_report_new_message_read.exec_id_order_exec_id, execution_report_new_message_written.exec_id_order_exec_id);
   execution_report_new_message_at = 0;
   do
   :: execution_report_new_message_at < 8 -> assert(execution_report_new_message_read.cl_ord_id[execution_report_new_message_at] == execution_report_new_message_written.cl_ord_id[execution_report_new_message_at]); execution_report_new_message_at = execution_report_new_message_at + 1
@@ -4483,17 +4483,17 @@ inline equal_execution_report_new_message(execution_report_new_message_read, exe
 /* ExecutionReport_CancelMessage */
 typedef ExecutionReportCancelMessage {
   byte originator_user_id[20];
-  ExecIDOrderExecId exec_i_d_order_exec_id;
+  ExecIdOrderExecId exec_id_order_exec_id;
   byte cl_ord_id[8];
   byte symbol[4];
   byte ord_type;
   byte side;
   OrigOrderId orig_order_id;
-  byte orig_cl_ord_i_d_optional[8];
+  byte orig_cl_ord_id_optional[8];
   byte me_acceptance_time[8];
   byte exchange_code[4];
   byte cancel_reason;
-  byte cross_i_d_optional[8];
+  byte cross_id_optional[8];
   byte text[100]
 };
 
@@ -4506,7 +4506,7 @@ inline fill_execution_report_cancel_message(execution_report_cancel_message_reco
   :: execution_report_cancel_message_at < 20 -> execution_report_cancel_message_record.originator_user_id[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
-  fill_exec_i_d_order_exec_id(execution_report_cancel_message_record.exec_i_d_order_exec_id, execution_report_cancel_message_value);
+  fill_exec_id_order_exec_id(execution_report_cancel_message_record.exec_id_order_exec_id, execution_report_cancel_message_value);
   execution_report_cancel_message_at = 0;
   do
   :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cl_ord_id[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
@@ -4522,7 +4522,7 @@ inline fill_execution_report_cancel_message(execution_report_cancel_message_reco
   fill_orig_order_id(execution_report_cancel_message_record.orig_order_id, execution_report_cancel_message_value);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_i_d_optional[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_id_optional[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4538,7 +4538,7 @@ inline fill_execution_report_cancel_message(execution_report_cancel_message_reco
   execution_report_cancel_message_record.cancel_reason = execution_report_cancel_message_value;
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_i_d_optional[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_id_optional[execution_report_cancel_message_at] = execution_report_cancel_message_value; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4556,7 +4556,7 @@ inline ramp_execution_report_cancel_message(execution_report_cancel_message_reco
   :: execution_report_cancel_message_at < 20 -> execution_report_cancel_message_record.originator_user_id[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 0 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
-  ramp_exec_i_d_order_exec_id(execution_report_cancel_message_record.exec_i_d_order_exec_id, execution_report_cancel_message_base + 20);
+  ramp_exec_id_order_exec_id(execution_report_cancel_message_record.exec_id_order_exec_id, execution_report_cancel_message_base + 20);
   execution_report_cancel_message_at = 0;
   do
   :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cl_ord_id[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 40 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
@@ -4572,7 +4572,7 @@ inline ramp_execution_report_cancel_message(execution_report_cancel_message_reco
   ramp_orig_order_id(execution_report_cancel_message_record.orig_order_id, execution_report_cancel_message_base + 54);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_i_d_optional[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 70 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_id_optional[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 70 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4588,7 +4588,7 @@ inline ramp_execution_report_cancel_message(execution_report_cancel_message_reco
   execution_report_cancel_message_record.cancel_reason = (execution_report_cancel_message_base + 90 + 1) % 256;
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_i_d_optional[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 91 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_id_optional[execution_report_cancel_message_at] = (execution_report_cancel_message_base + 91 + execution_report_cancel_message_at + 1) % 256; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4606,7 +4606,7 @@ inline encode_execution_report_cancel_message(execution_report_cancel_message_re
   :: execution_report_cancel_message_at < 20 -> wire[at] = execution_report_cancel_message_record.originator_user_id[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
-  encode_exec_i_d_order_exec_id(execution_report_cancel_message_record.exec_i_d_order_exec_id);
+  encode_exec_id_order_exec_id(execution_report_cancel_message_record.exec_id_order_exec_id);
   execution_report_cancel_message_at = 0;
   do
   :: execution_report_cancel_message_at < 8 -> wire[at] = execution_report_cancel_message_record.cl_ord_id[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
@@ -4622,7 +4622,7 @@ inline encode_execution_report_cancel_message(execution_report_cancel_message_re
   encode_orig_order_id(execution_report_cancel_message_record.orig_order_id);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> wire[at] = execution_report_cancel_message_record.orig_cl_ord_i_d_optional[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> wire[at] = execution_report_cancel_message_record.orig_cl_ord_id_optional[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4638,7 +4638,7 @@ inline encode_execution_report_cancel_message(execution_report_cancel_message_re
   wire[at] = execution_report_cancel_message_record.cancel_reason; at = at + 1;
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> wire[at] = execution_report_cancel_message_record.cross_i_d_optional[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> wire[at] = execution_report_cancel_message_record.cross_id_optional[execution_report_cancel_message_at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4656,7 +4656,7 @@ inline decode_execution_report_cancel_message(execution_report_cancel_message_re
   :: execution_report_cancel_message_at < 20 -> execution_report_cancel_message_record.originator_user_id[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
-  decode_exec_i_d_order_exec_id(execution_report_cancel_message_record.exec_i_d_order_exec_id);
+  decode_exec_id_order_exec_id(execution_report_cancel_message_record.exec_id_order_exec_id);
   execution_report_cancel_message_at = 0;
   do
   :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cl_ord_id[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
@@ -4672,7 +4672,7 @@ inline decode_execution_report_cancel_message(execution_report_cancel_message_re
   decode_orig_order_id(execution_report_cancel_message_record.orig_order_id);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_i_d_optional[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.orig_cl_ord_id_optional[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4688,7 +4688,7 @@ inline decode_execution_report_cancel_message(execution_report_cancel_message_re
   execution_report_cancel_message_record.cancel_reason = wire[at]; at = at + 1;
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_i_d_optional[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> execution_report_cancel_message_record.cross_id_optional[execution_report_cancel_message_at] = wire[at]; at = at + 1; execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4706,7 +4706,7 @@ inline equal_execution_report_cancel_message(execution_report_cancel_message_rea
   :: execution_report_cancel_message_at < 20 -> assert(execution_report_cancel_message_read.originator_user_id[execution_report_cancel_message_at] == execution_report_cancel_message_written.originator_user_id[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
-  equal_exec_i_d_order_exec_id(execution_report_cancel_message_read.exec_i_d_order_exec_id, execution_report_cancel_message_written.exec_i_d_order_exec_id);
+  equal_exec_id_order_exec_id(execution_report_cancel_message_read.exec_id_order_exec_id, execution_report_cancel_message_written.exec_id_order_exec_id);
   execution_report_cancel_message_at = 0;
   do
   :: execution_report_cancel_message_at < 8 -> assert(execution_report_cancel_message_read.cl_ord_id[execution_report_cancel_message_at] == execution_report_cancel_message_written.cl_ord_id[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
@@ -4722,7 +4722,7 @@ inline equal_execution_report_cancel_message(execution_report_cancel_message_rea
   equal_orig_order_id(execution_report_cancel_message_read.orig_order_id, execution_report_cancel_message_written.orig_order_id);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> assert(execution_report_cancel_message_read.orig_cl_ord_i_d_optional[execution_report_cancel_message_at] == execution_report_cancel_message_written.orig_cl_ord_i_d_optional[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> assert(execution_report_cancel_message_read.orig_cl_ord_id_optional[execution_report_cancel_message_at] == execution_report_cancel_message_written.orig_cl_ord_id_optional[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4738,7 +4738,7 @@ inline equal_execution_report_cancel_message(execution_report_cancel_message_rea
   assert(execution_report_cancel_message_read.cancel_reason == execution_report_cancel_message_written.cancel_reason);
   execution_report_cancel_message_at = 0;
   do
-  :: execution_report_cancel_message_at < 8 -> assert(execution_report_cancel_message_read.cross_i_d_optional[execution_report_cancel_message_at] == execution_report_cancel_message_written.cross_i_d_optional[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
+  :: execution_report_cancel_message_at < 8 -> assert(execution_report_cancel_message_read.cross_id_optional[execution_report_cancel_message_at] == execution_report_cancel_message_written.cross_id_optional[execution_report_cancel_message_at]); execution_report_cancel_message_at = execution_report_cancel_message_at + 1
   :: else -> break
   od;
   execution_report_cancel_message_at = 0;
@@ -4754,13 +4754,13 @@ inline equal_execution_report_cancel_message(execution_report_cancel_message_rea
 /* ExecutionReport_RejectMessage */
 typedef ExecutionReportRejectMessage {
   byte originator_user_id[20];
-  ExecIDOrderExecId exec_i_d_order_exec_id;
+  ExecIdOrderExecId exec_id_order_exec_id;
   byte cl_ord_id[8];
   byte symbol[4];
   byte ord_type_optional;
   byte side;
   OrigOrderId orig_order_id;
-  byte orig_cl_ord_i_d_optional[8];
+  byte orig_cl_ord_id_optional[8];
   byte order_status;
   byte reject_response_to;
   byte reject_reason;
@@ -4778,7 +4778,7 @@ inline fill_execution_report_reject_message(execution_report_reject_message_reco
   :: execution_report_reject_message_at < 20 -> execution_report_reject_message_record.originator_user_id[execution_report_reject_message_at] = execution_report_reject_message_value; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
-  fill_exec_i_d_order_exec_id(execution_report_reject_message_record.exec_i_d_order_exec_id, execution_report_reject_message_value);
+  fill_exec_id_order_exec_id(execution_report_reject_message_record.exec_id_order_exec_id, execution_report_reject_message_value);
   execution_report_reject_message_at = 0;
   do
   :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.cl_ord_id[execution_report_reject_message_at] = execution_report_reject_message_value; execution_report_reject_message_at = execution_report_reject_message_at + 1
@@ -4794,7 +4794,7 @@ inline fill_execution_report_reject_message(execution_report_reject_message_reco
   fill_orig_order_id(execution_report_reject_message_record.orig_order_id, execution_report_reject_message_value);
   execution_report_reject_message_at = 0;
   do
-  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_i_d_optional[execution_report_reject_message_at] = execution_report_reject_message_value; execution_report_reject_message_at = execution_report_reject_message_at + 1
+  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_id_optional[execution_report_reject_message_at] = execution_report_reject_message_value; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
   execution_report_reject_message_record.order_status = execution_report_reject_message_value;
@@ -4825,7 +4825,7 @@ inline ramp_execution_report_reject_message(execution_report_reject_message_reco
   :: execution_report_reject_message_at < 20 -> execution_report_reject_message_record.originator_user_id[execution_report_reject_message_at] = (execution_report_reject_message_base + 0 + execution_report_reject_message_at + 1) % 256; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
-  ramp_exec_i_d_order_exec_id(execution_report_reject_message_record.exec_i_d_order_exec_id, execution_report_reject_message_base + 20);
+  ramp_exec_id_order_exec_id(execution_report_reject_message_record.exec_id_order_exec_id, execution_report_reject_message_base + 20);
   execution_report_reject_message_at = 0;
   do
   :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.cl_ord_id[execution_report_reject_message_at] = (execution_report_reject_message_base + 40 + execution_report_reject_message_at + 1) % 256; execution_report_reject_message_at = execution_report_reject_message_at + 1
@@ -4841,7 +4841,7 @@ inline ramp_execution_report_reject_message(execution_report_reject_message_reco
   ramp_orig_order_id(execution_report_reject_message_record.orig_order_id, execution_report_reject_message_base + 54);
   execution_report_reject_message_at = 0;
   do
-  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_i_d_optional[execution_report_reject_message_at] = (execution_report_reject_message_base + 70 + execution_report_reject_message_at + 1) % 256; execution_report_reject_message_at = execution_report_reject_message_at + 1
+  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_id_optional[execution_report_reject_message_at] = (execution_report_reject_message_base + 70 + execution_report_reject_message_at + 1) % 256; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
   execution_report_reject_message_record.order_status = (execution_report_reject_message_base + 78 + 1) % 256;
@@ -4872,7 +4872,7 @@ inline encode_execution_report_reject_message(execution_report_reject_message_re
   :: execution_report_reject_message_at < 20 -> wire[at] = execution_report_reject_message_record.originator_user_id[execution_report_reject_message_at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
-  encode_exec_i_d_order_exec_id(execution_report_reject_message_record.exec_i_d_order_exec_id);
+  encode_exec_id_order_exec_id(execution_report_reject_message_record.exec_id_order_exec_id);
   execution_report_reject_message_at = 0;
   do
   :: execution_report_reject_message_at < 8 -> wire[at] = execution_report_reject_message_record.cl_ord_id[execution_report_reject_message_at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
@@ -4888,7 +4888,7 @@ inline encode_execution_report_reject_message(execution_report_reject_message_re
   encode_orig_order_id(execution_report_reject_message_record.orig_order_id);
   execution_report_reject_message_at = 0;
   do
-  :: execution_report_reject_message_at < 8 -> wire[at] = execution_report_reject_message_record.orig_cl_ord_i_d_optional[execution_report_reject_message_at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
+  :: execution_report_reject_message_at < 8 -> wire[at] = execution_report_reject_message_record.orig_cl_ord_id_optional[execution_report_reject_message_at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
   wire[at] = execution_report_reject_message_record.order_status; at = at + 1;
@@ -4919,7 +4919,7 @@ inline decode_execution_report_reject_message(execution_report_reject_message_re
   :: execution_report_reject_message_at < 20 -> execution_report_reject_message_record.originator_user_id[execution_report_reject_message_at] = wire[at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
-  decode_exec_i_d_order_exec_id(execution_report_reject_message_record.exec_i_d_order_exec_id);
+  decode_exec_id_order_exec_id(execution_report_reject_message_record.exec_id_order_exec_id);
   execution_report_reject_message_at = 0;
   do
   :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.cl_ord_id[execution_report_reject_message_at] = wire[at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
@@ -4935,7 +4935,7 @@ inline decode_execution_report_reject_message(execution_report_reject_message_re
   decode_orig_order_id(execution_report_reject_message_record.orig_order_id);
   execution_report_reject_message_at = 0;
   do
-  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_i_d_optional[execution_report_reject_message_at] = wire[at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
+  :: execution_report_reject_message_at < 8 -> execution_report_reject_message_record.orig_cl_ord_id_optional[execution_report_reject_message_at] = wire[at]; at = at + 1; execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
   execution_report_reject_message_record.order_status = wire[at]; at = at + 1;
@@ -4966,7 +4966,7 @@ inline equal_execution_report_reject_message(execution_report_reject_message_rea
   :: execution_report_reject_message_at < 20 -> assert(execution_report_reject_message_read.originator_user_id[execution_report_reject_message_at] == execution_report_reject_message_written.originator_user_id[execution_report_reject_message_at]); execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
-  equal_exec_i_d_order_exec_id(execution_report_reject_message_read.exec_i_d_order_exec_id, execution_report_reject_message_written.exec_i_d_order_exec_id);
+  equal_exec_id_order_exec_id(execution_report_reject_message_read.exec_id_order_exec_id, execution_report_reject_message_written.exec_id_order_exec_id);
   execution_report_reject_message_at = 0;
   do
   :: execution_report_reject_message_at < 8 -> assert(execution_report_reject_message_read.cl_ord_id[execution_report_reject_message_at] == execution_report_reject_message_written.cl_ord_id[execution_report_reject_message_at]); execution_report_reject_message_at = execution_report_reject_message_at + 1
@@ -4982,7 +4982,7 @@ inline equal_execution_report_reject_message(execution_report_reject_message_rea
   equal_orig_order_id(execution_report_reject_message_read.orig_order_id, execution_report_reject_message_written.orig_order_id);
   execution_report_reject_message_at = 0;
   do
-  :: execution_report_reject_message_at < 8 -> assert(execution_report_reject_message_read.orig_cl_ord_i_d_optional[execution_report_reject_message_at] == execution_report_reject_message_written.orig_cl_ord_i_d_optional[execution_report_reject_message_at]); execution_report_reject_message_at = execution_report_reject_message_at + 1
+  :: execution_report_reject_message_at < 8 -> assert(execution_report_reject_message_read.orig_cl_ord_id_optional[execution_report_reject_message_at] == execution_report_reject_message_written.orig_cl_ord_id_optional[execution_report_reject_message_at]); execution_report_reject_message_at = execution_report_reject_message_at + 1
   :: else -> break
   od;
   assert(execution_report_reject_message_read.order_status == execution_report_reject_message_written.order_status);
@@ -5011,7 +5011,7 @@ inline equal_execution_report_reject_message(execution_report_reject_message_rea
 /* ExecutionReport_SnapshotMessage */
 typedef ExecutionReportSnapshotMessage {
   byte originator_user_id[20];
-  ExecIDOrderExecId exec_i_d_order_exec_id;
+  ExecIdOrderExecId exec_id_order_exec_id;
   byte cl_ord_id[8];
   byte symbol[4];
   byte ord_type;
@@ -5049,8 +5049,8 @@ typedef ExecutionReportSnapshotMessage {
   byte memo[30];
   byte allocation_account[20];
   byte on_behalf_of_comp_id[41];
-  byte on_behalf_of_sub_i_d_optional[41];
-  byte on_behalf_of_location_i_d_optional[41]
+  byte on_behalf_of_sub_id_optional[41];
+  byte on_behalf_of_location_id_optional[41]
 };
 
 int execution_report_snapshot_message_at;
@@ -5062,7 +5062,7 @@ inline fill_execution_report_snapshot_message(execution_report_snapshot_message_
   :: execution_report_snapshot_message_at < 20 -> execution_report_snapshot_message_record.originator_user_id[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
-  fill_exec_i_d_order_exec_id(execution_report_snapshot_message_record.exec_i_d_order_exec_id, execution_report_snapshot_message_value);
+  fill_exec_id_order_exec_id(execution_report_snapshot_message_record.exec_id_order_exec_id, execution_report_snapshot_message_value);
   execution_report_snapshot_message_at = 0;
   do
   :: execution_report_snapshot_message_at < 8 -> execution_report_snapshot_message_record.cl_ord_id[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
@@ -5186,12 +5186,12 @@ inline fill_execution_report_snapshot_message(execution_report_snapshot_message_
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_id_optional[execution_report_snapshot_message_at] = execution_report_snapshot_message_value; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   skip
@@ -5204,7 +5204,7 @@ inline ramp_execution_report_snapshot_message(execution_report_snapshot_message_
   :: execution_report_snapshot_message_at < 20 -> execution_report_snapshot_message_record.originator_user_id[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 0 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
-  ramp_exec_i_d_order_exec_id(execution_report_snapshot_message_record.exec_i_d_order_exec_id, execution_report_snapshot_message_base + 20);
+  ramp_exec_id_order_exec_id(execution_report_snapshot_message_record.exec_id_order_exec_id, execution_report_snapshot_message_base + 20);
   execution_report_snapshot_message_at = 0;
   do
   :: execution_report_snapshot_message_at < 8 -> execution_report_snapshot_message_record.cl_ord_id[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 40 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
@@ -5328,12 +5328,12 @@ inline ramp_execution_report_snapshot_message(execution_report_snapshot_message_
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 298 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 298 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 339 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_id_optional[execution_report_snapshot_message_at] = (execution_report_snapshot_message_base + 339 + execution_report_snapshot_message_at + 1) % 256; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   skip
@@ -5346,7 +5346,7 @@ inline encode_execution_report_snapshot_message(execution_report_snapshot_messag
   :: execution_report_snapshot_message_at < 20 -> wire[at] = execution_report_snapshot_message_record.originator_user_id[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
-  encode_exec_i_d_order_exec_id(execution_report_snapshot_message_record.exec_i_d_order_exec_id);
+  encode_exec_id_order_exec_id(execution_report_snapshot_message_record.exec_id_order_exec_id);
   execution_report_snapshot_message_at = 0;
   do
   :: execution_report_snapshot_message_at < 8 -> wire[at] = execution_report_snapshot_message_record.cl_ord_id[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
@@ -5470,12 +5470,12 @@ inline encode_execution_report_snapshot_message(execution_report_snapshot_messag
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> wire[at] = execution_report_snapshot_message_record.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> wire[at] = execution_report_snapshot_message_record.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> wire[at] = execution_report_snapshot_message_record.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> wire[at] = execution_report_snapshot_message_record.on_behalf_of_location_id_optional[execution_report_snapshot_message_at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   skip
@@ -5488,7 +5488,7 @@ inline decode_execution_report_snapshot_message(execution_report_snapshot_messag
   :: execution_report_snapshot_message_at < 20 -> execution_report_snapshot_message_record.originator_user_id[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
-  decode_exec_i_d_order_exec_id(execution_report_snapshot_message_record.exec_i_d_order_exec_id);
+  decode_exec_id_order_exec_id(execution_report_snapshot_message_record.exec_id_order_exec_id);
   execution_report_snapshot_message_at = 0;
   do
   :: execution_report_snapshot_message_at < 8 -> execution_report_snapshot_message_record.cl_ord_id[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
@@ -5612,12 +5612,12 @@ inline decode_execution_report_snapshot_message(execution_report_snapshot_messag
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> execution_report_snapshot_message_record.on_behalf_of_location_id_optional[execution_report_snapshot_message_at] = wire[at]; at = at + 1; execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   skip
@@ -5630,7 +5630,7 @@ inline equal_execution_report_snapshot_message(execution_report_snapshot_message
   :: execution_report_snapshot_message_at < 20 -> assert(execution_report_snapshot_message_read.originator_user_id[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.originator_user_id[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
-  equal_exec_i_d_order_exec_id(execution_report_snapshot_message_read.exec_i_d_order_exec_id, execution_report_snapshot_message_written.exec_i_d_order_exec_id);
+  equal_exec_id_order_exec_id(execution_report_snapshot_message_read.exec_id_order_exec_id, execution_report_snapshot_message_written.exec_id_order_exec_id);
   execution_report_snapshot_message_at = 0;
   do
   :: execution_report_snapshot_message_at < 8 -> assert(execution_report_snapshot_message_read.cl_ord_id[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.cl_ord_id[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
@@ -5754,12 +5754,12 @@ inline equal_execution_report_snapshot_message(execution_report_snapshot_message
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> assert(execution_report_snapshot_message_read.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.on_behalf_of_sub_i_d_optional[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> assert(execution_report_snapshot_message_read.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.on_behalf_of_sub_id_optional[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   execution_report_snapshot_message_at = 0;
   do
-  :: execution_report_snapshot_message_at < 41 -> assert(execution_report_snapshot_message_read.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.on_behalf_of_location_i_d_optional[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
+  :: execution_report_snapshot_message_at < 41 -> assert(execution_report_snapshot_message_read.on_behalf_of_location_id_optional[execution_report_snapshot_message_at] == execution_report_snapshot_message_written.on_behalf_of_location_id_optional[execution_report_snapshot_message_at]); execution_report_snapshot_message_at = execution_report_snapshot_message_at + 1
   :: else -> break
   od;
   skip
@@ -6195,7 +6195,7 @@ typedef OrderMassCancelReportMessage {
   byte symbol_optional[4];
   byte cl_ord_id[8];
   byte transact_time[8];
-  byte market_type_i_d_optional[4];
+  byte market_type_id_optional[4];
   byte mass_cancel_request_type;
   byte mass_cancel_response;
   byte mass_cancel_reject_reason;
@@ -6229,7 +6229,7 @@ inline fill_order_mass_cancel_report_message(order_mass_cancel_report_message_re
   od;
   order_mass_cancel_report_message_at = 0;
   do
-  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_i_d_optional[order_mass_cancel_report_message_at] = order_mass_cancel_report_message_value; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
+  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_id_optional[order_mass_cancel_report_message_at] = order_mass_cancel_report_message_value; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_report_message_record.mass_cancel_request_type = order_mass_cancel_report_message_value;
@@ -6272,7 +6272,7 @@ inline ramp_order_mass_cancel_report_message(order_mass_cancel_report_message_re
   od;
   order_mass_cancel_report_message_at = 0;
   do
-  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_i_d_optional[order_mass_cancel_report_message_at] = (order_mass_cancel_report_message_base + 40 + order_mass_cancel_report_message_at + 1) % 256; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
+  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_id_optional[order_mass_cancel_report_message_at] = (order_mass_cancel_report_message_base + 40 + order_mass_cancel_report_message_at + 1) % 256; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_report_message_record.mass_cancel_request_type = (order_mass_cancel_report_message_base + 44 + 1) % 256;
@@ -6315,7 +6315,7 @@ inline encode_order_mass_cancel_report_message(order_mass_cancel_report_message_
   od;
   order_mass_cancel_report_message_at = 0;
   do
-  :: order_mass_cancel_report_message_at < 4 -> wire[at] = order_mass_cancel_report_message_record.market_type_i_d_optional[order_mass_cancel_report_message_at]; at = at + 1; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
+  :: order_mass_cancel_report_message_at < 4 -> wire[at] = order_mass_cancel_report_message_record.market_type_id_optional[order_mass_cancel_report_message_at]; at = at + 1; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
   :: else -> break
   od;
   wire[at] = order_mass_cancel_report_message_record.mass_cancel_request_type; at = at + 1;
@@ -6358,7 +6358,7 @@ inline decode_order_mass_cancel_report_message(order_mass_cancel_report_message_
   od;
   order_mass_cancel_report_message_at = 0;
   do
-  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_i_d_optional[order_mass_cancel_report_message_at] = wire[at]; at = at + 1; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
+  :: order_mass_cancel_report_message_at < 4 -> order_mass_cancel_report_message_record.market_type_id_optional[order_mass_cancel_report_message_at] = wire[at]; at = at + 1; order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
   :: else -> break
   od;
   order_mass_cancel_report_message_record.mass_cancel_request_type = wire[at]; at = at + 1;
@@ -6401,7 +6401,7 @@ inline equal_order_mass_cancel_report_message(order_mass_cancel_report_message_r
   od;
   order_mass_cancel_report_message_at = 0;
   do
-  :: order_mass_cancel_report_message_at < 4 -> assert(order_mass_cancel_report_message_read.market_type_i_d_optional[order_mass_cancel_report_message_at] == order_mass_cancel_report_message_written.market_type_i_d_optional[order_mass_cancel_report_message_at]); order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
+  :: order_mass_cancel_report_message_at < 4 -> assert(order_mass_cancel_report_message_read.market_type_id_optional[order_mass_cancel_report_message_at] == order_mass_cancel_report_message_written.market_type_id_optional[order_mass_cancel_report_message_at]); order_mass_cancel_report_message_at = order_mass_cancel_report_message_at + 1
   :: else -> break
   od;
   assert(order_mass_cancel_report_message_read.mass_cancel_request_type == order_mass_cancel_report_message_written.mass_cancel_request_type);
@@ -7366,10 +7366,10 @@ proctype check_security_definition_request_create_flex_message() {
   }
 }
 
-/* Exec I D order Exec Id: encoded, read back, and compared */
-proctype check_exec_i_d_order_exec_id() {
-  ExecIDOrderExecId exec_i_d_order_exec_id_sent;
-  ExecIDOrderExecId exec_i_d_order_exec_id_got;
+/* Exec Id order Exec Id: encoded, read back, and compared */
+proctype check_exec_id_order_exec_id() {
+  ExecIdOrderExecId exec_id_order_exec_id_sent;
+  ExecIdOrderExecId exec_id_order_exec_id_got;
   int pattern;
 
   if
@@ -7380,20 +7380,20 @@ proctype check_exec_i_d_order_exec_id() {
   fi;
 
   if
-  :: pattern == 0 -> fill_exec_i_d_order_exec_id(exec_i_d_order_exec_id_sent, 0)
-  :: pattern == 1 -> fill_exec_i_d_order_exec_id(exec_i_d_order_exec_id_sent, 32)
-  :: pattern == 2 -> fill_exec_i_d_order_exec_id(exec_i_d_order_exec_id_sent, 255)
-  :: else -> ramp_exec_i_d_order_exec_id(exec_i_d_order_exec_id_sent, 0)
+  :: pattern == 0 -> fill_exec_id_order_exec_id(exec_id_order_exec_id_sent, 0)
+  :: pattern == 1 -> fill_exec_id_order_exec_id(exec_id_order_exec_id_sent, 32)
+  :: pattern == 2 -> fill_exec_id_order_exec_id(exec_id_order_exec_id_sent, 255)
+  :: else -> ramp_exec_id_order_exec_id(exec_id_order_exec_id_sent, 0)
   fi;
 
   atomic {
     at = 0;
-    encode_exec_i_d_order_exec_id(exec_i_d_order_exec_id_sent);
+    encode_exec_id_order_exec_id(exec_id_order_exec_id_sent);
     assert(at == 20);
     at = 0;
-    decode_exec_i_d_order_exec_id(exec_i_d_order_exec_id_got);
+    decode_exec_id_order_exec_id(exec_id_order_exec_id_got);
     assert(at == 20);
-    equal_exec_i_d_order_exec_id(exec_i_d_order_exec_id_got, exec_i_d_order_exec_id_sent)
+    equal_exec_id_order_exec_id(exec_id_order_exec_id_got, exec_id_order_exec_id_sent)
   }
 }
 
@@ -7762,7 +7762,7 @@ init {
   :: run check_quote_request_message()
   :: run check_order_mass_cancel_request_message()
   :: run check_security_definition_request_create_flex_message()
-  :: run check_exec_i_d_order_exec_id()
+  :: run check_exec_id_order_exec_id()
   :: run check_orig_order_id()
   :: run check_execution_report_new_message()
   :: run check_execution_report_cancel_message()
